@@ -1,0 +1,120 @@
+// Builds data/orgs.json for the Organisations tab: the list in orgs.json (hand-made, plus organisations
+// that added themselves through the issue form), then every organisation on Wikidata that Gandhi founded
+// or that is named after him (schools, hospitals and companies left out). Each gets a country, state
+// and district for browsing, named in English, Kannada and Hindi: data/regions.json first, then Wikidata labels.
+// Run: node scripts/orgs.mjs
+import { readFile, writeFile } from 'node:fs/promises';
+import { text, httpUrl } from './sources.mjs';
+
+const UA = 'GandhiSanchaya/1.0 (+https://github.com/sanchaya/gandhisanchaya)';
+const LANGS = ['en', 'kn', 'hi'];
+const values = (e, p) => (e?.claims?.[p] || []).filter(c => c.rank !== 'deprecated').map(c => c.mainsnak?.datavalue?.value).filter(Boolean);
+// "Wardha district" / "ವರ್ಧಾ ಜಿಲ್ಲೆ" / "वर्धा ज़िला" -> "Wardha", so Wikidata and the hand-made list name a district alike
+const bare = s => text(s).replace(/\s+(district|ಜಿಲ್ಲೆ|जिला|ज़िला|जनपद)$/i, '');
+const labels = e => Object.fromEntries(LANGS.map(l => [l, bare(e?.labels?.[l]?.value).slice(0, 150)]).filter(([, v]) => v));
+const https = u => httpUrl(u)?.replace(/^http:/, 'https:'); // the page links only https
+const slug = s => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+
+// Gandhi (Q1001) founded it, or it is named after him and is an organisation but not a school, hospital, company, party or club.
+export const SPARQL = `SELECT DISTINCT ?item WHERE {
+  { ?item wdt:P112 wd:Q1001 } UNION { ?item wdt:P138 wd:Q1001 .
+    FILTER NOT EXISTS { VALUES ?no { wd:Q2385804 wd:Q16917 wd:Q4830453 wd:Q7278 wd:Q847017 } ?item wdt:P31/wdt:P279* ?no } }
+  ?item wdt:P31/wdt:P279* wd:Q43229 ; wdt:P17 [] .
+}`;
+
+// Pure: walks "located in" (P131) up from an entity. get(qid) gives a fetched entity or undefined.
+// The top of the chain below the country is the state, the one under it (or one called "... district") the district.
+export function locate(e, get) {
+  const country = get(values(e, 'P17')[0]?.id), chain = [], seen = new Set([e.id]);
+  for (let cur = e; chain.length < 8;) {
+    const next = get(values(cur, 'P131')[0]?.id);
+    if (!next || seen.has(next.id) || next.id === country?.id) break;
+    seen.add(next.id); chain.push(next); cur = next;
+  }
+  const state = chain.at(-1), district = chain.slice(0, -1).find(x => /\sdistrict$/i.test(x.labels?.en?.value || '')) || chain.at(-2);
+  return { country: labels(country), state: labels(state), district: labels(district), place: chain[0] && chain[0] !== district && chain[0] !== state ? labels(chain[0]) : {} };
+}
+
+// Pure: a hand-made orgs.json entry, with its Wikidata entity when it has one -> an organisation for the page.
+export function fromList(o, e, get) {
+  const w = e ? locate(e, get) : { country: {}, state: {}, district: {}, place: {} };
+  const name = { ...labels(e), en: o.name }, about = Object.fromEntries(LANGS.map(l => [l, text(e?.descriptions?.[l]?.value).slice(0, 200)]).filter(([, v]) => v));
+  if (o.about) about.en = o.about;
+  const url = https(o.url) || https(values(e, 'P856')[0]), wiki = https(e?.sitelinks?.enwiki?.url);
+  return { id: e?.id || 'list-' + slug(o.name), name, ...(Object.keys(about).length && { about }), ...(url && { url }), ...(wiki && { wiki }),
+    loc: [o.country || w.country.en || '', o.state || w.state.en || '', o.district || w.district.en || ''],
+    ...(o.place ? { place: { en: o.place } } : w.place.en && { place: w.place }), list: true, _regions: [w.country, w.state, w.district] };
+}
+
+// Pure: an entity Wikidata found -> an organisation, or null without an English name or a country.
+export function fromWikidata(e, get) {
+  const o = fromList({ name: bare(e.labels?.en?.value) }, e, get);
+  delete o.list;
+  return o.name.en && o.loc[0] ? o : null;
+}
+
+// Pure: English region name -> its Kannada and Hindi names, the hand-made ones winning over Wikidata's.
+export function regionNames(orgs, hand) {
+  const names = {};
+  for (const o of orgs) for (const r of o._regions || []) if (r.en && (r.kn || r.hi)) names[r.en] = { ...r, ...names[r.en] };
+  for (const v of Object.values(names)) delete v.en;
+  return { ...names, ...hand };
+}
+
+async function getJson(url) {
+  const r = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(120000) });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+
+const cache = new Map(), get = id => cache.get(id);
+async function fetchEntities(params) {
+  const q = new URLSearchParams({ action: 'wbgetentities', props: 'labels|descriptions|claims|sitelinks/urls', languages: LANGS.join('|'), sitefilter: 'enwiki', format: 'json', ...params });
+  const found = Object.values((await getJson(`https://www.wikidata.org/w/api.php?${q}`)).entities || {}).filter(e => !e.missing && e.id);
+  for (const e of found) cache.set(e.id, e);
+  return found;
+}
+// fetches the entities, then the places they are in, level by level, so locate() finds them all in the cache
+async function withPlaces(ids) {
+  for (let level = 0, want = ids; want.length && level < 8; level++) {
+    for (let i = 0; i < want.length; i += 50) await fetchEntities({ ids: want.slice(i, i + 50).join('|') });
+    const got = want.map(get).filter(Boolean);
+    want = [...new Set(got.flatMap(e => [...values(e, 'P131'), ...values(e, 'P17')].map(v => v.id)))].filter(id => id && !cache.has(id));
+  }
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const list = JSON.parse(await readFile('orgs.json', 'utf8')), hand = JSON.parse(await readFile('data/regions.json', 'utf8'));
+  const old = JSON.parse(await readFile('data/orgs.json', 'utf8').catch(() => '{"orgs":[]}'));
+  const byTitle = {};
+  try {
+    const titles = list.filter(o => o.wiki).map(o => o.wiki);
+    for (let i = 0; i < titles.length; i += 50) {
+      for (const e of await fetchEntities({ sites: 'enwiki', titles: titles.slice(i, i + 50).join('|'), normalize: '1' })) {
+        const t = e.sitelinks?.enwiki?.title;
+        if (t) byTitle[t] = e;
+      }
+    }
+    await withPlaces(Object.values(byTitle).map(e => e.id));
+  } catch (err) { console.log(`listed organisations on Wikidata: FAILED ${err.message}`); }
+  for (const o of list) if (o.wiki && !byTitle[o.wiki]) console.log(`${o.wiki}: not on Wikidata under this English Wikipedia title`);
+  const orgs = list.map(o => fromList(o, byTitle[o.wiki], get)), seen = new Set(orgs.map(o => o.id)), urls = new Set(orgs.map(o => o.url).filter(Boolean));
+  try {
+    const ids = (await getJson(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(SPARQL)}`)).results.bindings
+      .map(b => b.item.value.split('/').pop()).filter(id => /^Q\d+$/.test(id) && !seen.has(id));
+    await withPlaces(ids);
+    const found = ids.map(id => get(id) && fromWikidata(get(id), get)).filter(o => o && !urls.has(o.url));
+    orgs.push(...found);
+    console.log(`from Wikidata: ${found.length} more`);
+  } catch (err) {
+    const keep = old.orgs.filter(o => !o.list && !seen.has(o.id));
+    orgs.push(...keep);
+    console.log(`Wikidata query FAILED ${err.message}; kept the ${keep.length} found last time`);
+  }
+  const names = { ...old.names, ...regionNames(orgs, hand) };
+  for (const o of orgs) delete o._regions;
+  const per = Object.groupBy(orgs, o => o.loc[0]); // countries with most organisations first (India), then by state and district
+  orgs.sort((a, b) => per[b.loc[0]].length - per[a.loc[0]].length || a.loc.join('|').localeCompare(b.loc.join('|')) || a.name.en.localeCompare(b.name.en));
+  await writeFile('data/orgs.json', '{"names":' + JSON.stringify(names) + ',\n"orgs":[\n' + orgs.map(o => JSON.stringify(o)).join(',\n') + '\n]}\n');
+  console.log(`${orgs.length} organisations in ${new Set(orgs.map(o => o.loc[0])).size} countries`);
+}

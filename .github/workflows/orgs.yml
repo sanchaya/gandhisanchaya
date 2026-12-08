@@ -1,0 +1,24 @@
+name: Build the Organisations tab
+on:
+  schedule:
+    - cron: '40 22 * * 0' # weekly, Sundays: new organisations on Wikidata
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [orgs.json, data/regions.json, scripts/orgs.mjs] # a new or self-added organisation shows up right away
+permissions:
+  contents: write
+concurrency: orgs-data
+jobs:
+  orgs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node test/orgs.test.mjs
+      - run: node scripts/orgs.mjs
+      - name: Commit orgs data if it changed
+        run: scripts/commit.sh "Update organisations from Wikidata" data/orgs.json

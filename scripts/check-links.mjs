@@ -35,11 +35,11 @@ export async function check(urls, perHost = 3) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const cat = JSON.parse(await readFile('data/catalog.json', 'utf8')), orgs = JSON.parse(await readFile('orgs.json', 'utf8'));
+  const cat = JSON.parse(await readFile('data/catalog.json', 'utf8')), { orgs } = JSON.parse(await readFile('data/orgs.json', 'utf8'));
   const items = [...new Set(cat.items.map(i => i.u))];
   // archive.org/services/img always answers (with a placeholder), so only other thumbnails are worth asking
   const thumbs = [...new Set(cat.items.map(i => i.i).filter(u => u && !u.startsWith('https://archive.org/services/img/')))];
-  const sites = orgs.map(o => o.url);
+  const sites = orgs.map(o => o.url).filter(Boolean);
   const dead = await check([...items, ...thumbs, ...sites]);
   const out = { checked: new Date().toISOString(), items: items.filter(u => dead.has(u)), thumbs: thumbs.filter(u => dead.has(u)), orgs: sites.filter(u => dead.has(u)) };
   await writeFile('data/dead.json', JSON.stringify(out, null, 1) + '\n');

@@ -23,10 +23,25 @@ body:
     validations:
       required: true
   - type: input
+    id: country
+    attributes:
+      label: Country
+      placeholder: India
+  - type: input
+    id: state
+    attributes:
+      label: State or province
+      placeholder: Maharashtra
+  - type: input
+    id: district
+    attributes:
+      label: District
+      placeholder: Wardha
+  - type: input
     id: place
     attributes:
       label: City or place
-      placeholder: Wardha
+      placeholder: Sevagram
   - type: dropdown
     id: where
     attributes:

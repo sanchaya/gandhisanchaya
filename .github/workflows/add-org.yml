@@ -1,0 +1,43 @@
+name: Add a submitted organisation
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency: orgs-json # one writer to orgs.json at a time
+jobs:
+  add:
+    if: contains(github.event.issue.labels.*.name, 'org-submission') && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate the form
+        id: add
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }} # untrusted: only ever read from the environment
+        run: |
+          set +e
+          node scripts/add-org.mjs
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Commit and rebuild the Organisations tab
+        if: steps.add.outputs.code == '0'
+        env:
+          N: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          scripts/commit.sh "Add organisation from issue #$N" orgs.json
+          gh workflow run orgs.yml --repo "$GITHUB_REPOSITORY" # pushes made with this token do not start other workflows
+      - name: Reply, and close if added
+        if: always() && steps.add.outputs.code != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.issue.number }}
+          CODE: ${{ steps.add.outputs.code }}
+        run: |
+          gh issue comment "$N" --repo "$GITHUB_REPOSITORY" --body-file reply.md
+          if [ "$CODE" = "0" ]; then gh issue close "$N" --repo "$GITHUB_REPOSITORY" --reason completed; fi
