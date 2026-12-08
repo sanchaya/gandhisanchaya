@@ -1,0 +1,20 @@
+name: Screenshots for the funder guide
+on:
+  push:
+    branches: [claude/project-thread-zyk7q0]
+    paths: [tools/shoot.cjs, .github/workflows/shots.yml]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - run: mkdir -p shots && node tools/shoot.cjs
+      - run: |
+          git config user.name Omshivaprakash
+          git config user.email 115216+omshivaprakash@users.noreply.github.com
+          git add shots && git commit -m "Screenshots of the live site" && git push
