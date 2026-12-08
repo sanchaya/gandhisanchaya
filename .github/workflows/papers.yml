@@ -4,8 +4,8 @@ on:
     - cron: '55 22 * * 0' # weekly, Sundays; new scans appear slowly
   workflow_dispatch:
   push:
-    branches: [main]
-    paths: [scripts/papers.mjs]
+    branches: [main, claude/project-thread-3xeeyr] # TEMP: test run on the branch
+    paths: [scripts/papers.mjs, .github/workflows/papers.yml]
 permissions:
   contents: write
 concurrency: papers
