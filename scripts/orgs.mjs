@@ -43,8 +43,9 @@ export function fromList(o, e, get) {
   const name = { ...labels(e), en: o.name }, about = Object.fromEntries(LANGS.map(l => [l, text(e?.descriptions?.[l]?.value).slice(0, 200)]).filter(([, v]) => v));
   if (o.about) about.en = o.about;
   const url = https(o.url) || https(values(e, 'P856')[0]), wiki = https(e?.sitelinks?.enwiki?.url);
+  const c = values(e, 'P625')[0], ll = o.ll || (Number.isFinite(c?.latitude) && [+c.latitude.toFixed(4), +c.longitude.toFixed(4)]);
   const photo = [o.photo, values(e, 'P154')[0], values(e, 'P18')[0]].find(v => typeof v === 'string'); // a Commons file: logo, else a picture
-  return { id: e?.id || 'list-' + slug(o.name), name, ...(Object.keys(about).length && { about }), ...(url && { url }), ...(wiki && { wiki }), ...(photo && { photo: text(photo) }),
+  return { id: e?.id || 'list-' + slug(o.name), name, ...(Object.keys(about).length && { about }), ...(url && { url }), ...(wiki && { wiki }), ...(photo && { photo: text(photo) }), ...(ll && { ll }),
     loc: [o.country || w.country.en || '', o.state || w.state.en || '', o.district || w.district.en || ''],
     ...(o.place ? { place: { en: o.place } } : w.place.en && { place: w.place }), list: true, _regions: [w.country, w.state, w.district] };
 }
@@ -143,8 +144,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     orgs.push(...keep);
     console.log(`Wikidata query FAILED ${err.message}; kept the ${keep.length} found last time`);
   }
+  // for the map: organisations with no location of their own sit at their town or district, when data/places.json knows it
+  const gaz = JSON.parse(await readFile('data/places.json', 'utf8'));
+  for (const o of orgs) if (!o.ll) { const g = [o.place?.en, o.loc[2]].map(k => gaz[k]).find(Array.isArray); if (g) o.ll = g.slice(0, 2); }
   await addPictures(orgs);
-  console.log(`pictures: ${orgs.filter(o => o.photo).length} from Commons, ${orgs.filter(o => o.pic).length} from websites`);
+  console.log(`on the map: ${orgs.filter(o => o.ll).length}; pictures: ${orgs.filter(o => o.photo).length} from Commons, ${orgs.filter(o => o.pic).length} from websites`);
   const names = { ...old.names, ...regionNames(orgs, hand) };
   for (const o of orgs) delete o._regions;
   const per = Object.groupBy(orgs, o => o.loc[0]); // countries with most organisations first (India), then by state and district

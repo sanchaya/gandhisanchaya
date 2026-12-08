@@ -139,6 +139,34 @@ function orgFilter(id, level, pool) {
   $(id).hidden = !by.length;
   return $(id).value ? pool.filter(o => o.loc[level] === $(id).value) : pool;
 }
+// The map on the Organisations tab: the home map's key-free outlines (Natural Earth, India's official boundary), one dot per organisation.
+const SHAPE = { land: { stroke: false, fillColor: '#f1efe8', fillOpacity: 1 }, border: { color: '#c9c6bd', weight: 0.7, fill: false },
+  claimed: { stroke: false, fillColor: '#f1efe8', fillOpacity: 1 }, outline: { color: '#7d7a72', weight: 1.1, fill: false }, state: { color: '#dad7cf', weight: 0.6, fill: false } };
+let omap, opins, onMap = [];
+async function orgMap() {
+  if (omap || !window.L) return;
+  omap = L.map('orgmap', { worldCopyJump: true, scrollWheelZoom: false, minZoom: 2, maxZoom: 12, zoomSnap: 0.5 }).setView([20, 40], 2);
+  omap.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+  omap.attributionControl.addAttribution('<a href="https://www.naturalearthdata.com" title="India’s boundary as on the official map of India">Natural Earth</a>');
+  const get = u => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  const [world, india, states] = await Promise.all(['data/world.geojson', 'data/india-boundary.geojson', 'data/south-asia-states.geojson'].map(get));
+  const outline = (gj, kind) => gj && L.geoJSON(gj, { interactive: false, style: f => SHAPE[kind || f.properties.kind] || SHAPE.state }).addTo(omap);
+  outline(world);
+  outline(states && { ...states, features: states.features.filter(f => f.properties.country === 'IN') }, 'state');
+  outline(india);
+  opins = L.layerGroup().addTo(omap);
+  pinOrgs(onMap);
+}
+function pinOrgs(list) {
+  onMap = list;
+  if (!opins) return;
+  omap.invalidateSize();
+  opins.clearLayers();
+  const at = list.filter(([o]) => o.ll);
+  for (const [o, li] of at) L.circleMarker(o.ll, { radius: 5, color: '#fff', weight: 1.5, fillColor: '#b3261e', fillOpacity: 1 })
+    .bindTooltip(here(o.name)).on('click', () => { li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); li.classList.add('hit'); setTimeout(() => li.classList.remove('hit'), 1600); }).addTo(opins);
+  if (at.length) omap.fitBounds(at.map(([o]) => o.ll), { padding: [24, 24], maxZoom: 9 }); // follows the country, state and district picked
+}
 function showOrgs() {
   const n = Object.groupBy(cat.sources, s => s.org);
   const total = o => (n[o.name.en] || []).reduce((a, s) => a + s.n, 0);
@@ -150,13 +178,16 @@ function showOrgs() {
   $('orgcount').textContent = t('n_orgs', { n: num(pool.length) });
   const pic = o => (o.photo ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(o.photo.replace(/ /g, '_'))}?width=320` : safe(o.pic));
   const link = (u, label) => safe(u) && el('a', { href: safe(u), target: '_blank', rel: 'noopener', textContent: label });
-  $('orglist').replaceChildren(...pool.map(o => el('li', {},
+  const cards = pool.map(o => [o, el('li', {},
     pic(o) ? el('img', { className: 'orgpic', src: pic(o), alt: '', loading: 'lazy', onerror() { this.remove(); } }) : null,
     el('h3', {}, el('a', { href: safe(o.url) || safe(o.wiki), target: '_blank', rel: 'noopener', textContent: here(o.name) })),
     el('p', { textContent: [here(o.place), ...o.loc.slice(0, 3).reverse().map(region)].filter((x, i, a) => x && a.indexOf(x) === i).join(', ') }),
     total(o) || o.gone ? el('p', { textContent: [total(o) && t('n_indexed', { n: num(total(o)) }), o.gone && t('site_gone')].filter(Boolean).join(' · ') }) : null,
     o.about ? el('p', { textContent: here(o.about) }) : null,
-    o.url || o.wiki ? el('p', { className: 'links' }, link(o.url, `${t('website')} ↗`), link(o.wiki, 'Wikipedia ↗')) : null)));
+    o.url || o.wiki ? el('p', { className: 'links' }, link(o.url, `${t('website')} ↗`), link(o.wiki, 'Wikipedia ↗')) : null)]);
+  $('orglist').replaceChildren(...cards.map(([, li]) => li));
+  pinOrgs(cards);
+  orgMap();
   $('srclist').replaceChildren(...cat.sources.map(s => el('li', {},
     el('a', { href: safe(s.home), target: '_blank', rel: 'noopener', textContent: s.name }),
     el('span', { className: 'n' + (s.ok ? '' : ' bad'), title: s.err || '', textContent: (s.ok ? '' : t('not_responding') + ' · ') + num(s.n) }))));
