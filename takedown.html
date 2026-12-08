@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copyright and takedown requests – Gandhi Sanchaya</title>
+<meta name="description" content="Gandhi Sanchaya links to items kept elsewhere. Rights holders can ask for an entry to be removed.">
+<meta property="og:title" content="Copyright and takedown requests – Gandhi Sanchaya">
+<meta property="og:image" content="img/charkha.svg">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/charkha.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Kannada:wght@500;700&family=Noto+Serif+Devanagari:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+<div class="rule"></div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Gandhi Sanchaya home">
+    <img src="img/charkha.svg" alt="" width="40" height="40">
+    <span>
+      <span class="name" data-i18n="name">Gandhi Sanchaya</span>
+      <span class="deva quote"><span data-i18n="quote">“My life is my message.”</span> <span class="by" data-i18n="quote_by">— M. K. Gandhi</span></span>
+    </span>
+  </a>
+  <p class="tagline" data-i18n="eyebrow">Gandhian resources from many archives, in one place</p>
+  <nav class="langs" data-langs></nav>
+</header>
+
+<main id="main" class="prose page">
+  <h1 data-i18n="takedown_h"></h1>
+  <p data-i18n="takedown_p1"></p>
+  <p data-i18n="takedown_p2"></p>
+  <h2 data-i18n="takedown_how_h"></h2>
+  <ul>
+    <li data-i18n-html="takedown_how_gh"></li>
+    <li id="byemail" hidden></li>
+  </ul>
+  <h2 data-i18n="takedown_include_h"></h2>
+  <p data-i18n="takedown_include"></p>
+  <h2 data-i18n="takedown_after_h"></h2>
+  <p data-i18n="takedown_after"></p>
+</main>
+
+<footer>
+  <span data-i18n-html="footer_by"></span>
+</footer>
+
+<script type="module">
+import { t, apply, switcher } from './i18n/i18n.js';
+// shortcut: no email yet; set it here and the "without GitHub" line appears
+const EMAIL = '';
+apply(); switcher();
+document.title = t('takedown_title');
+if (EMAIL) { const li = document.getElementById('byemail'); li.innerHTML = t('takedown_how_email', { email: EMAIL }); li.hidden = false; }
+</script>
+</body>
+</html>

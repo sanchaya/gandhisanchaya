@@ -70,3 +70,12 @@ console.log('ok');
     ['Glimpses of Gandhiji', 'Satyache Prayog Khanda 1', 'Mahatma Gandhi 1869-1948 (1968)']);
   console.log('ok');
 }
+
+// Takedown block list
+{
+  const { blocker } = await import('../scripts/sources.mjs');
+  const b = blocker([{ url: 'https://archive.org/details/abc' }, { url: 'https://example.org/coll/*' }]);
+  assert.ok(b('https://archive.org/details/abc') && b('https://example.org/coll/1'));
+  assert.ok(!b('https://archive.org/details/abcd') && !b('https://example.org/other'), 'exact unless the entry ends in *');
+  console.log('ok');
+}

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [news-sources.json, scripts/news.mjs]
+    paths: [news-sources.json, data/blocklist.json, scripts/news.mjs]
 permissions:
   contents: write
 concurrency: news-json
