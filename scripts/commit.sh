@@ -7,7 +7,10 @@ set -eu
 msg=$1; shift
 git add -- "$@"
 git diff --cached --quiet && { echo "no changes"; exit 0; }
-git -c user.name="Omshivaprakash" -c user.email="115216+omshivaprakash@users.noreply.github.com" commit -q -m "$msg" -- "$@"
+# set for the repository, not just the commit: the rebase below rewrites commits and needs a committer too
+git config user.name "Omshivaprakash"
+git config user.email "115216+omshivaprakash@users.noreply.github.com"
+git commit -q -m "$msg" -- "$@"
 for try in 1 2 3 4 5; do
   git pull --rebase -X theirs -q && git push -q && exit 0 # in a rebase, "theirs" is this run's commit
   git rebase --abort 2>/dev/null || true
