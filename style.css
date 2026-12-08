@@ -43,7 +43,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .menu.here > .mbtn, .menu.here > a { color: var(--ink); border-bottom-color: var(--ink); }
 .drop { position: absolute; top: calc(100% + 1px); left: 0; z-index: 50; list-style: none; margin: 0; padding: 10px; min-width: 280px; background: #fff;
   border: 1px solid var(--line); border-top: 0; box-shadow: 0 14px 30px rgba(0,0,0,.10); }
-.drop:has(> li:nth-child(6)) { display: grid; grid-template-columns: 1fr 1fr; min-width: 480px; } /* long lists in two columns */
+@media (min-width: 641px) { .drop:has(> li:nth-child(6)) { display: grid; grid-template-columns: 1fr 1fr; min-width: 480px; } } /* long lists in two columns; not on phones, where it made the sheet scroll sideways */
 .drop a { display: flex; align-items: center; gap: 12px; padding: 11px 14px; color: var(--ink); text-decoration: none; font-size: 1rem; border-radius: 6px; }
 .drop a .icon { width: 22px; height: 22px; color: #555; }
 .drop a .ml { flex: 1; }
@@ -115,7 +115,7 @@ footer { text-align: center; padding: 18px 16px 26px; font: 12px/1.8 var(--mono)
   .tabs { justify-content: space-between; }
   .menubtn { display: flex; gap: 8px; align-items: center; font: inherit; font-size: .92rem; background: none; border: 0; padding: 10px 4px; min-height: 44px; color: var(--ink); cursor: pointer; }
   .menus { display: none; position: fixed; top: var(--drawer-top, 100px); bottom: 0; left: 0; right: 0; z-index: 50; flex-direction: column; background: #fff;
-    border-top: 1px solid var(--line); overflow: auto; overscroll-behavior: contain; padding: 4px 0 24px; }
+    border-top: 1px solid var(--line); overflow: hidden auto; overscroll-behavior: contain; padding: 4px 0 24px; }
   body:has(.tabs.open) { overflow: hidden; }
   .tabs.open .menus { display: flex; }
   .menus .drop { display: block !important; position: static; border: 0; box-shadow: none; padding: 0 0 4px; min-width: 0; }
