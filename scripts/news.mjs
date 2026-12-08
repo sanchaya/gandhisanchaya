@@ -24,7 +24,7 @@ export function day(v) {
   return Number.isNaN(t) ? /\b(1[89]\d\d|20\d\d)\b/.exec(s)?.[1] : new Date(t).toISOString().slice(0, 10);
 }
 
-const relevant = t => MUST.test(t) && !OFF.test(t) && !NAMED.test(t);
+export const relevant = t => MUST.test(t) && !OFF.test(t) && !NAMED.test(t);
 
 // o: { t, u, d, c (publisher), l, i }. Returns a catalogue item of kind "news" with d (date), h: 1 if historical.
 export function newsItem(o, src, today = new Date().toISOString().slice(0, 10)) {

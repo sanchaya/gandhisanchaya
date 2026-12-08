@@ -217,5 +217,21 @@
  "takedown_include_h": "What to include",
  "takedown_include": "The link to the entry on Gandhi Sanchaya, or to the item at its source · who you are and how the item concerns you (for example, you hold the copyright) · how we can reach you.",
  "takedown_after_h": "What happens next",
- "takedown_after": "We review each request and usually remove the entry within 15 days. Removing it here does not remove the item from its source; for that, please also contact the site that hosts it, such as Internet Archive or Wikimedia Commons."
+ "takedown_after": "We review each request and usually remove the entry within 15 days. Removing it here does not remove the item from its source; for that, please also contact the site that hosts it, such as Internet Archive or Wikimedia Commons.",
+ "tab_watch": "Watch & listen",
+ "watch_title": "Watch & listen – Gandhi Sanchaya",
+ "watch_h": "Films, series, channels, podcasts and websites on Gandhi",
+ "watch_p": "Films and series about Gandhi, YouTube channels with his newsreels, podcasts and the main Gandhi websites. Kept up to date every week; films with a free copy also play on TV.",
+ "watch_films": "Films",
+ "watch_series": "TV series",
+ "watch_youtube": "YouTube",
+ "watch_podcasts": "Podcasts",
+ "watch_sites": "Websites",
+ "watch_free": "Watch free",
+ "watch_wiki": "Wikipedia",
+ "watch_visit": "Open",
+ "watch_channel": "Channel",
+ "watch_latest": "Latest Gandhi videos from these channels",
+ "watch_more_eps": "More Gandhi episodes",
+ "watch_updated": "Updated {d}"
 }

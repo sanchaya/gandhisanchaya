@@ -1,0 +1,8 @@
+/* Watch & listen: shop.css's chips and cards; the list scrolls inside its panel, with a grid per group. */
+.wl { flex: 1; min-height: 0; overflow: auto; margin-top: 12px; }
+.wl .grid { margin: 0 0 14px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; align-content: start; }
+.wl h3 { font: 600 .8rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--mute); margin: 6px 0 10px; }
+.book .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; }
+.book .links a { margin-top: 0; }
+.book .links a.free { background: var(--ink); color: #fff; }
+.book img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #f6f5f1; border-radius: 6px; }
