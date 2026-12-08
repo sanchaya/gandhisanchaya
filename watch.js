@@ -28,7 +28,7 @@ const card = (meta, title, text, links, pic) => el('li', { className: 'book' }, 
   meta ? el('small', {}, meta) : null, el('h2', {}, title), text ? el('p', {}, text) : null, el('div', { className: 'links' }, ...links));
 const grid = (items, h) => [h ? el('h3', {}, h) : null, el('ul', { className: 'grid' }, ...items)];
 const film = f => card(f.y, name(f), about(f), [link(f.ia || f.commons || f.yt, t('watch_free'), 'free'), link(f.wiki, t('watch_wiki'))]);
-const listed = x => card(x.y || x.show, x.name, x.show && x.y ? `${x.show}. ${x.about || ''}` : x.about, [link(x.url, t('watch_visit'))]);
+const listed = x => card(x.y || x.show, x.name, x.show && x.y ? [x.show, x.about].filter(Boolean).join('. ') : x.about, [link(x.url, t('watch_visit'))]);
 const live = list => (list || []).filter(x => !x.gone);
 
 const SHOW = {
