@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gandhi through the years, in photographs – Gandhi Sanchaya</title>
+<meta name="description" content="How Mahatma Gandhi looked across his life, from a boy of seven in 1876 to 1948: dated photographs from Wikimedia Commons, in English, Kannada and Hindi.">
+<meta property="og:title" content="Gandhi through the years, in photographs – Gandhi Sanchaya">
+<meta property="og:image" content="img/charkha.svg">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/charkha.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Kannada:wght@500;700&family=Noto+Serif+Devanagari:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="photos.css?v=1">
+</head>
+<body>
+<div class="rule"></div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Gandhi Sanchaya home">
+    <img src="img/charkha.svg" alt="" width="40" height="40">
+    <span>
+      <span class="name" data-i18n="name">Gandhi Sanchaya</span>
+      <span class="deva quote"><span data-i18n="quote">“My life is my message.”</span> <span class="by" data-i18n="quote_by">— M. K. Gandhi</span></span>
+    </span>
+  </a>
+  <p class="tagline" data-i18n="eyebrow">Gandhian resources from many archives, in one place</p>
+  <nav class="langs" data-langs></nav>
+</header>
+
+<nav class="tabs" aria-label="Sections" id="tabs"></nav>
+
+<main id="main">
+  <h1 class="sr-only" data-i18n="photos_h">Gandhi through the years</h1>
+  <div class="stage">
+    <button id="prev" class="btn" type="button" data-i18n-attr="aria-label:photos_prev">‹</button>
+    <article id="card" class="pcard" aria-live="polite"></article>
+    <button id="next" class="btn" type="button" data-i18n-attr="aria-label:photos_next">›</button>
+  </div>
+  <p id="count" class="count"></p>
+  <nav id="strip" class="strip" data-i18n-attr="aria-label:photos_h"></nav>
+</main>
+
+<footer>
+  <span data-i18n-html="footer_by"></span>
+</footer>
+
+<script src="photos.js?v=1" type="module"></script>
+<script src="player.js" type="module"></script>
+</body>
+</html>
