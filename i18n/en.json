@@ -36,7 +36,6 @@
  "first_run": "The collection is being gathered for the first time. Please check back in an hour.",
  "n_items": "{n} items",
  "updated": "updated {date}",
- "more": "Show more ({n} left)",
  "orgs_h": "Gandhian organisations",
  "orgs_p": "Ashrams, museums, trusts and archives keeping Gandhi's work. Organisations whose collections are indexed here show how many items we list from them.",
  "n_indexed": "{n} items indexed",
@@ -56,5 +55,7 @@
  "translate_p": "The site is in English, Kannada and Hindi. The words are kept in simple files in the <a href=\"https://github.com/sanchaya/gandhisanchaya/tree/main/i18n\">i18n folder</a>; corrections and new languages are welcome.",
  "footer_add": "Index your collection",
  "footer_by": "© <a href=\"https://sanchaya.org\">Sanchaya</a> and <a href=\"https://sanchifoundation.org\">Sanchi Foundation</a>",
- "see_all": "See all"
+ "see_all": "See all",
+ "prev": "Previous page",
+ "next": "Next page"
 }

@@ -3,12 +3,11 @@
 import { t, num, date, apply, switcher } from './i18n/i18n.js';
 const $ = id => document.getElementById(id);
 const TABS = ['', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
-const PAGE = 48;
 const safe = u => (/^https:\/\//.test(u || '') ? u : null);
 const fold = s => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const el = (tag, { href, ...props } = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); if (href) e.href = href; e.append(...kids.filter(k => k != null)); return e; };
 
-let cat = { items: [], sources: [] }, orgs = [], srcById = {}, tab = '', shown = [], count = 0;
+let cat = { items: [], sources: [] }, orgs = [], srcById = {}, tab = '', shown = [];
 
 async function load() {
   try {
@@ -48,12 +47,11 @@ function fillFilters() {
   [$('source').value, $('lang').value] = keep; // a value not in this tab falls back to "All"
 }
 
-// Home ("All", nothing searched or filtered): one shelf per kind, each with its first few items.
-function shelves() {
-  const by = Object.groupBy(shown, i => i.k);
-  $('shelves').replaceChildren(...TABS.filter(k => by[k]).map(k => el('section', { className: 'shelf' },
-    el('header', {}, el('h2', {}, t(`tab_${k}`), el('small', {}, num(by[k].length))), el('a', { href: '#' + k }, t('see_all') + ' →')),
-    el('ul', { className: 'cards' }, ...by[k].slice(0, 12).map(card)))));
+// Home ("All", nothing searched or filtered): one panel per kind, each a strip of covers.
+function panel([k, list]) {
+  return el('li', { className: 'panel' },
+    el('header', {}, el('h2', {}, el('a', { href: '#' + k }, t(`tab_${k}`)), el('small', {}, num(list.length))), el('a', { href: '#' + k }, t('see_all') + ' →')),
+    el('ul', { className: 'strip' }, ...list.slice(0, 14).map(i => el('li', {}, cover(i, true)))));
 }
 
 function render() {
@@ -66,31 +64,53 @@ function render() {
   $('status').textContent = !cat.items.length
     ? t('first_run')
     : t('n_items', { n: num(shown.length) }) + (cat.updated ? ' · ' + t('updated', { date: date(cat.updated) }) : '');
-  $('list').replaceChildren();
   const home = !tab && !words.length && !src && !lang && !sort;
-  $('shelves').hidden = !home;
-  $('list').hidden = home;
-  count = 0;
-  if (home) { shelves(); $('more').hidden = true; } else more();
+  if (home) { const by = Object.groupBy(shown, i => i.k); pool = TABS.filter(k => by[k]).map(k => [k, by[k]]); make = panel; }
+  else { pool = shown; make = card; }
+  $('list').className = home ? 'panels' : 'cards';
+  start = 0; back = [];
+  fill();
 }
 
-function more() {
-  $('list').append(...shown.slice(count, count + PAGE).map(card));
-  count = Math.min(count + PAGE, shown.length);
-  $('more').hidden = count >= shown.length;
-  $('more').textContent = t('more', { n: num(shown.length - count) });
+// No page scroll: show only what fits the list's height, then page with the buttons, arrow keys or a swipe.
+let pool = [], make = card, start = 0, end = 0, back = [];
+function fill() {
+  const box = $('list');
+  box.replaceChildren();
+  let i = start;
+  for (; i < pool.length; i++) {
+    const n = make(pool[i]);
+    box.append(n);
+    if (i > start && box.scrollHeight > box.clientHeight + 1) { n.remove(); break; }
+  }
+  end = i;
+  $('prev').disabled = start === 0;
+  $('next').disabled = end >= pool.length;
+  $('range').textContent = pool.length ? `${num(start + 1)}–${num(end)} / ${num(pool.length)}` : '';
+}
+function page(dir) {
+  if (dir > 0 && end < pool.length) { back.push(start); start = end; }
+  else if (dir < 0 && back.length) start = back.pop();
+  else return;
+  fill();
 }
 
-function card(i) {
-  const href = safe(i.u.replace(/^http:/, 'https:')), img = safe(i.i), s = srcById[i.s];
-  const cover = el('a', { className: 'cover' + (['photo', 'stamp', 'video', 'audio'].includes(i.k) ? ' wide' : ''), href, target: '_blank', rel: 'noopener', tabIndex: -1, ariaHidden: 'true' },
+function cover(i, mini) {
+  const href = safe(i.u.replace(/^http:/, 'https:')), img = safe(i.i);
+  const a = el('a', { className: 'cover' + (['photo', 'stamp', 'video', 'audio'].includes(i.k) ? ' wide' : ''), href, target: '_blank', rel: 'noopener',
+    ...(mini ? { title: i.t, ariaLabel: i.t } : { tabIndex: -1, ariaHidden: 'true' }) },
     el('span', { className: 'ph', textContent: i.t.slice(0, 90) }));
   if (img) {
     const im = el('img', { src: img, alt: '', loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' });
     im.onerror = () => im.remove(); // the title placeholder underneath shows instead
-    cover.append(im);
+    a.append(im);
   }
-  return el('li', { className: 'card' }, cover,
+  return a;
+}
+
+function card(i) {
+  const href = safe(i.u.replace(/^http:/, 'https:')), s = srcById[i.s];
+  return el('li', { className: 'card' }, cover(i),
     el('h3', {}, el('a', { href, target: '_blank', rel: 'noopener', textContent: i.t })),
     el('p', { className: 'meta' }, el('span', { className: 'tag', textContent: t(`kind_${i.k}`) }), [i.c, i.y, i.l].filter(Boolean).join(' · ')),
     el('p', { className: 'meta', textContent: s?.org || s?.name || '' }));
@@ -111,7 +131,21 @@ function showOrgs() {
 let timer;
 $('q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 200); });
 for (const id of ['source', 'lang', 'sort']) $(id).addEventListener('change', render);
-$('more').addEventListener('click', more);
+$('prev').addEventListener('click', () => page(-1));
+$('next').addEventListener('click', () => page(1));
+addEventListener('keydown', e => {
+  if (e.target.closest('input, select, textarea') || $('browse').hidden) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') page(1);
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') page(-1);
+});
+let touch = null; // swipe left for the next page, right for the previous
+$('list').addEventListener('touchstart', e => { touch = e.touches[0]; }, { passive: true });
+$('list').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touch?.clientX, dy = e.changedTouches[0].clientY - touch?.clientY;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) page(dx < 0 ? 1 : -1);
+});
+let resized;
+addEventListener('resize', () => { clearTimeout(resized); resized = setTimeout(() => { if (!$('browse').hidden) { back = []; fill(); } }, 150); });
 addEventListener('hashchange', route);
 apply();
 switcher();
