@@ -47,6 +47,19 @@ The News tab shows reports about Gandhi from the press worldwide, and old newspa
 
 Sources marked `"old": true` are historical and are read afresh each run. Today's news piles up run after run, the same headline from two editions is shown once, and reports older than 60 days drop out. A headline must name Gandhi; headlines about other Gandhis, the rural jobs scheme, MG Road or places named after him are left out. Stories that come without a picture get the preview image their own page gives for sharing, where it has one. Test: `node test/news.test.mjs`.
 
+## Scheduled updates (GitHub Actions)
+
+| Workflow | When | Updates |
+|----------|------|---------|
+| `harvest.yml` | daily, and when `sources.json` or a script changes | `data/catalog.json`: every source, with fresh thumbnails |
+| `news.yml` | every 3 hours | `data/news.json` |
+| `life.yml` | monthly | `data/life.json`: the life map from the Collected Works |
+| `check-links.yml` | weekly | `data/dead.json`: item pages, pictures and organisation sites that are gone; the page hides them |
+| `add-collection.yml` | when an organisation opens an issue | `sources.json`, `orgs.json` |
+| `test.yml` | every push and pull request | runs all tests |
+
+Each workflow writes only its own files and commits through `scripts/commit.sh`, which retries the push when another workflow pushed first, so they never overwrite each other. GitHub emails the repository owner when a scheduled run fails.
+
 ## Index a collection
 
 Gandhian organisations open an [Index your collection](https://github.com/sanchaya/gandhisanchaya/issues/new?template=add-collection.yml) issue. The `add-collection.yml` workflow validates it, reads the collection once, adds it to `sources.json` and the organisation to `orgs.json`, replies and closes the issue. To remove a source, delete its line from `sources.json`.

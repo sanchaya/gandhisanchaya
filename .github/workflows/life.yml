@@ -21,11 +21,4 @@ jobs:
       - run: node test/life.test.mjs
       - run: node scripts/life.mjs
       - name: Commit life.json if it changed
-        run: |
-          git add data/life.json
-          git diff --cached --quiet && exit 0
-          git config user.name "Omshivaprakash"
-          git config user.email "115216+omshivaprakash@users.noreply.github.com"
-          git commit -q -m "Update the life map from the Collected Works"
-          git pull --rebase -q || { git rebase --abort; echo "main changed meanwhile; skipping"; exit 0; }
-          git push
+        run: scripts/commit.sh "Update the life map from the Collected Works" data/life.json

@@ -23,11 +23,4 @@ jobs:
         env:
           EUROPEANA_KEY: ${{ secrets.EUROPEANA_KEY }} # optional; the shared demo key is used without it
       - name: Commit the news if it changed
-        run: |
-          git add data/news.json
-          git diff --cached --quiet && exit 0
-          git config user.name "Omshivaprakash"
-          git config user.email "115216+omshivaprakash@users.noreply.github.com"
-          git commit -q -m "Update the news" data/news.json
-          git pull --rebase -q || { git rebase --abort; echo "repo changed meanwhile; skipping"; exit 0; }
-          git push
+        run: scripts/commit.sh "Update the news" data/news.json

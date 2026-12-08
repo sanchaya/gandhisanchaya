@@ -1,0 +1,21 @@
+name: Check links
+on:
+  schedule:
+    - cron: '30 23 * * 0' # Mondays 05:00 IST, weekly
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: dead-json
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node test/check-links.test.mjs
+      - run: node scripts/check-links.mjs
+      - name: Commit dead.json if it changed
+        run: scripts/commit.sh "Weekly link check" data/dead.json

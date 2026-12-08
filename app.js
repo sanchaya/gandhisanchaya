@@ -12,10 +12,15 @@ let cat = { items: [], sources: [] }, orgs = [], srcById = {}, tab = '', shown =
 async function load() {
   try {
     const get = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : Promise.reject()));
-    let news;
-    [cat, orgs, news] = await Promise.all([get('data/catalog.json'), get('orgs.json'), get('data/news.json').catch(() => ({ items: [], sources: [] }))]);
+    let news, dead;
+    [cat, orgs, news, dead] = await Promise.all([get('data/catalog.json'), get('orgs.json'), get('data/news.json').catch(() => ({ items: [], sources: [] })), get('data/dead.json').catch(() => ({}))]);
     cat.items.push(...news.items); // news items are kind "news", so they get their own tab
     cat.sources.push(...news.sources);
+    // the weekly link check (scripts/check-links.mjs) lists pages and pictures that are gone
+    const goneItem = new Set(dead.items), goneThumb = new Set(dead.thumbs), goneOrg = new Set(dead.orgs);
+    cat.items = cat.items.filter(i => !goneItem.has(i.u));
+    for (const i of cat.items) if (goneThumb.has(i.i)) delete i.i;
+    for (const o of orgs) o.gone = goneOrg.has(o.url);
   } catch {
     $('status').textContent = t('load_failed');
     return;
@@ -127,7 +132,7 @@ function showOrgs() {
   const total = o => (n[o.name] || []).reduce((a, s) => a + s.n, 0);
   $('orglist').replaceChildren(...orgs.map(o => el('li', {},
     el('h3', {}, el('a', { href: safe(o.url), target: '_blank', rel: 'noopener', textContent: o.name })),
-    el('p', { textContent: [o.place, total(o) ? t('n_indexed', { n: num(total(o)) }) : t('not_indexed')].filter(Boolean).join(' · ') }),
+    el('p', { textContent: [o.place, total(o) ? t('n_indexed', { n: num(total(o)) }) : t('not_indexed'), o.gone && t('site_gone')].filter(Boolean).join(' · ') }),
     o.about && el('p', { textContent: o.about }))));
   $('srclist').replaceChildren(...cat.sources.map(s => el('li', {},
     el('a', { href: safe(s.home), target: '_blank', rel: 'noopener', textContent: s.name }),
