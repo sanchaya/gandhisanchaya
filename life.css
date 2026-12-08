@@ -74,3 +74,21 @@ main .toolbar .chip { flex: none; }
 }
 .detail .share { color: var(--mute); }
 .detail > .chip { display: inline-flex; align-items: center; text-decoration: none; margin-top: 6px; }
+
+/* Full-screen map: it fills the whole page body below the menu; ruler, tools and cards float on it. */
+main.lifemap { position: relative; max-width: none; padding: 0; }
+main.lifemap .mapwrap { position: absolute; inset: 0; margin: 0; }
+main.lifemap .map { border: 0; border-radius: 0; }
+main.lifemap > :not(.mapwrap, .sr-only) { position: relative; z-index: 600; pointer-events: none; }
+main.lifemap > :not(.mapwrap, .sr-only) > * { pointer-events: auto; }
+main.lifemap .time-ruler { background: rgba(255,255,255,.88); border-radius: 0 0 10px 10px; padding: 6px 12px 0; box-sizing: border-box; }
+main.lifemap .time-ruler > * { pointer-events: auto; }
+main.lifemap .toolbar { width: min(980px, calc(100% - 24px)); margin: 0 auto; }
+main.lifemap .status { width: min(980px, calc(100% - 24px)); margin: 4px auto 0; }
+main.lifemap .status:not(:empty) { pointer-events: auto; }
+main.lifemap .rail { margin-top: auto; padding: 10px 12px; }
+main.lifemap .rail button { box-shadow: 0 1px 6px rgba(0,0,0,.12); }
+main.lifemap .detail { z-index: 700; }
+main.lifemap .leaflet-bottom.leaflet-right { bottom: 140px; }
+:fullscreen body:has(main.lifemap) > .top { display: none; }
+@media (max-width: 640px) { #fullscreen { display: none; } main .toolbar input { min-width: 90px; } main .toolbar select { min-width: 0; max-width: 42%; flex: 0 1 auto; } }

@@ -57,9 +57,28 @@ $('visit').replaceChildren(new Option(`${t('visit_all')} (${num(visit?.length ||
 const showVisit = () => { const k = $('visit').value; visitLayer.clearLayers(); for (const [kind, m] of pins) if (k === 'all' || k === kind) visitLayer.addLayer(m); };
 $('visit').addEventListener('change', showVisit);
 showVisit();
+// The ruler, tools and cards float over the full-screen map: fit places into the part left clear.
+const fitOpts = () => { const r = $('map').getBoundingClientRect(), top = $('status').getBoundingClientRect().bottom - r.top, bottom = r.bottom - $('rail').getBoundingClientRect().top;
+  return { paddingTopLeft: [40, Math.max(40, top + 20)], paddingBottomRight: [40, Math.max(40, bottom + 20)], maxZoom: 6 }; };
 let lastFit = null; // the map's box settles after fonts and the ruler load: fit the year's places again when it does
-new ResizeObserver(() => { map.invalidateSize(); if (lastFit && !picked) map.fitBounds(lastFit, { padding: [40, 40], maxZoom: 6 }); }).observe($('map'));
+new ResizeObserver(() => { map.invalidateSize(); if (lastFit && !picked) map.fitBounds(lastFit, fitOpts()); }).observe($('map'));
 map.on('dragstart', () => { lastFit = null; });
+map.zoomControl.setPosition('bottomright');
+// Arrow keys pan and +/- zoom from anywhere on the page, except while typing, on the year ruler
+// (its arrows change the year) or on the map itself (Leaflet already handles keys there).
+const STEP = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+document.addEventListener('keydown', e => {
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, select, textarea, [contenteditable], [role="slider"], #map')) return;
+  if (e.key in STEP) { e.preventDefault(); lastFit = null; map.panBy(STEP[e.key].map(v => v * 150)); }
+  else if (e.key === '+' || e.key === '=') map.zoomIn();
+  else if (e.key === '-' || e.key === '_') map.zoomOut();
+});
+const fs = $('fullscreen');
+if (document.fullscreenEnabled) {
+  fs.hidden = false;
+  fs.onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  document.addEventListener('fullscreenchange', () => fs.setAttribute('aria-pressed', !!document.fullscreenElement));
+}
 
 let timer;
 $('q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { picked = null; render(true); }, 250); });
@@ -191,7 +210,7 @@ function drawMap(st, counts, ms, fit) {
   }
   const focus = picked && (picked.visit?.ll || places[picked.p]);
   if (focus) map.setView(focus, Math.max(map.getZoom(), 5));
-  else if (fit && pts.length) { lastFit = pts; map.invalidateSize().fitBounds(pts, { padding: [40, 40], maxZoom: 6 }); }
+  else if (fit && pts.length) { lastFit = pts; map.invalidateSize().fitBounds(pts, fitOpts()); }
 }
 
 function popup(p, n, from, to) {
