@@ -111,3 +111,19 @@ main.lifemap .yearev { width: min(980px, calc(100% - 24px)); margin: 8px auto 0;
   .yearev .ev img { width: 44px; height: 44px; }
   .yearev strong { font-size: .98rem; }
 }
+
+/* Play his story: the controls take the cards' place at the bottom. */
+.chip.play { color: #fff; background: #b3261e; border-color: #b3261e; }
+main.lifemap .storybar { margin-top: auto; align-self: center; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; margin-bottom: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.15); }
+main.lifemap .storybar[hidden] { display: none; }
+.storybar .chip { min-width: 40px; font-size: 1rem; }
+.storybar .chip:disabled { opacity: .4; cursor: default; }
+.storybar .sinfo { font: 12px var(--mono); color: var(--mute); padding: 0 6px; }
+body.storymode main.lifemap .rail { display: none; }
+body.storymode main.lifemap .toolbar > :not(#q) { display: none; }
+@media (max-width: 640px) { main.lifemap .storybar { border-radius: 12px; margin: auto 8px 8px; } .chip.play { font-size: 0; padding: 4px 10px; } .chip.play::first-letter { font-size: .9rem; } }
+body.storymode .detail { display: none; }
+body.storymode .yearev .ev { max-width: 560px; }
+body.storymode .yearev .ev img { width: 160px; height: 120px; }
+body.storymode .yearev strong { font-size: 1.3rem; -webkit-line-clamp: 3; line-clamp: 3; }
+@media (max-width: 640px) { body.storymode .yearev .ev img { width: 96px; height: 72px; } body.storymode .yearev strong { font-size: 1.05rem; } }
