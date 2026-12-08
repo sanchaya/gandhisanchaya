@@ -59,3 +59,14 @@ for (const s of known) {
 assert.equal(new Set(known.map(s => s.id)).size, known.length, 'source ids are unique');
 
 console.log('ok');
+
+// Title filters for noisy audio and video searches
+{
+  const { keep } = await import('../scripts/sources.mjs');
+  const src = JSON.parse(readFileSync(new URL('../sources.json', import.meta.url))).find(s => s.id === 'ia-video');
+  const t = ts => keep(ts.map(t => ({ t, u: 'https://x/' + t })), src).map(i => i.t);
+  assert.deepEqual(t(['Glimpses of Gandhiji', 'Książę Małżonek królem Zjednoczonego Królestwa!', 'Rahul Gandhi On Mahatma Gandhi', 'Gandhi Nagar, Bangalore (2024) 01',
+    'KALW 91.7 FM : October 02, 2019', 'Satyache Prayog Khanda 1', 'Mahatma Gandhi 1869-1948 (1968)']),
+    ['Glimpses of Gandhiji', 'Satyache Prayog Khanda 1', 'Mahatma Gandhi 1869-1948 (1968)']);
+  console.log('ok');
+}

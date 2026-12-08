@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { place, fromRow } from '../scripts/visit.mjs';
+import { place, kindOf } from '../scripts/visit.mjs';
 
 const e = {
   id: 'Q1', labels: { en: { value: 'Sabarmati Ashram' }, hi: { value: 'साबरमती आश्रम' } }, descriptions: { en: { value: 'ashram <b>in</b> Ahmedabad' } },
@@ -14,11 +14,11 @@ assert.deepEqual(place(e, { wiki: 'Sabarmati Ashram', kind: 'ashram' }), {
 }, 'text made plain, only http(s) links kept');
 assert.equal(place({ ...e, claims: {} }, { wiki: 'x', kind: 'museum' }), null, 'no location, no place');
 
-const row = { item: { value: 'http://www.wikidata.org/entity/Q123' }, coord: { value: 'Point(-0.1291 51.5246)' }, kind: { value: 'http://www.wikidata.org/entity/Q179700' },
-  image: { value: 'http://commons.wikimedia.org/wiki/Special:FilePath/Gandhi%20statue_Tavistock.jpg' }, name_en: { value: 'Statue of Mahatma Gandhi, Tavistock Square' }, about_en: { value: 'statue in London' } };
-assert.deepEqual(fromRow(row), { id: 'Q123', kind: 'statue', ll: [51.5246, -0.1291], name: { en: 'Statue of Mahatma Gandhi, Tavistock Square' }, about: { en: 'statue in London' }, photo: 'Gandhi statue Tavistock.jpg', wiki: {} }, 'WKT is longitude first');
-assert.equal(fromRow({ ...row, name_en: undefined }), null, 'no English name, not shown');
-assert.equal(fromRow({ ...row, coord: { value: 'nonsense' } }), null);
+const P31 = (...ids) => ({ claims: { P31: ids.map(id => ({ mainsnak: { datavalue: { value: { id } } } })) } });
+assert.equal(kindOf(P31('Q5', 'Q241045')), 'statue', 'first known kind wins');
+assert.equal(kindOf(P31('Q33506')), 'museum');
+assert.equal(kindOf({}), 'memorial', 'unknown kind is a memorial');
+assert.equal(place({ ...e, labels: {} }, { wiki: undefined, kind: 'statue' }).name.en, undefined, 'no English name: the caller drops it');
 
 const kinds = ['ashram', 'museum', 'archive', 'memorial'], list = JSON.parse(readFileSync(new URL('../data/visit-places.json', import.meta.url)));
 for (const p of list) assert.ok(p.wiki && kinds.includes(p.kind), JSON.stringify(p));
