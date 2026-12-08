@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gandhi's life on a map and a timeline – Gandhi Sanchaya</title>
+<meta name="description" content="Where Mahatma Gandhi was, day by day, from 1869 to 1948: a map and a timeline read from the dated letters, speeches and articles in The Collected Works of Mahatma Gandhi.">
+<meta property="og:title" content="Gandhi's life on a map and a timeline – Gandhi Sanchaya">
+<meta property="og:image" content="img/charkha.svg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/charkha.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Kannada:wght@500;700&family=Noto+Serif+Devanagari:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="life.css?v=2">
+</head>
+<body>
+<div class="rule"></div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Gandhi Sanchaya home">
+    <img src="img/charkha.svg" alt="" width="40" height="40">
+    <span>
+      <span class="name" data-i18n="name">Gandhi Sanchaya</span>
+      <span class="deva quote"><span data-i18n="quote">“My life is my message.”</span> <span class="by" data-i18n="quote_by">— M. K. Gandhi</span></span>
+    </span>
+  </a>
+  <nav class="langs" data-langs></nav>
+</header>
+
+<nav class="tabs" aria-label="Sections" id="tabs"></nav>
+
+<main id="main">
+  <h2 class="life-h" data-i18n="life_h">Gandhi's life, place by place</h2>
+  <p class="lede life-lede" data-i18n="life_p"></p>
+  <div class="eras" id="eras" role="group"></div>
+  <div class="toolbar">
+    <input id="q" type="search" data-i18n-attr="placeholder:life_search aria-label:life_search" autocomplete="off">
+    <button id="placeoff" class="btn chip" hidden></button>
+  </div>
+  <p id="status" class="status" role="status"></p>
+  <div id="map" class="map" role="region" data-i18n-attr="aria-label:life_map"></div>
+  <ol id="tl" class="tl"></ol>
+</main>
+
+<footer>
+  <span data-i18n-html="footer_by"></span>
+</footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="life.js?v=1" type="module"></script>
+</body>
+</html>

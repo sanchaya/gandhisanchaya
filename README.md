@@ -22,6 +22,15 @@ Source kinds (`scripts/sources.mjs`):
 
 Every source also has `id`, `name`, `org`, `home`, optional `type` (`book, manuscript, audio, video, photo, stamp, article, other`) and `max`. Source data is treated as untrusted: text is stripped to plain text, links must be `http(s)`, and the page renders everything as text.
 
+## Life & travels
+
+`life.html` shows where Gandhi was, on a map and a timeline. Two files feed it:
+
+- `data/milestones.json`, the main events of his life, written by hand.
+- `data/life.json`, built by `scripts/life.mjs` (Action `.github/workflows/life.yml`, monthly and when the script or the place list changes). It reads the OCR text of every public scan of *The Collected Works of Mahatma Gandhi* on Internet Archive and takes each document's header (number, title, place, date) as one dated event. When several scans of one volume exist, the one that yields the most dated documents is kept.
+
+Places are matched against `data/places.json` (name, latitude, longitude, other spellings). The run log and `life.json`'s `unmatched` list name the places it could not match, most common first; add a line to `places.json` for each and they appear on the map at the next run. Test: `node test/life.test.mjs`. Map: [Leaflet](https://leafletjs.com) (in `vendor/`) with CARTO light tiles from OpenStreetMap data.
+
 ## News
 
 The News tab shows reports about Gandhi from the press worldwide, and old newspapers. `news-sources.json` lists the news sources; `.github/workflows/news.yml` runs `scripts/news.mjs` every three hours and writes `data/news.json`.

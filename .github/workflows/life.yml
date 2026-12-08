@@ -1,0 +1,31 @@
+name: Read the Collected Works for the life map
+on:
+  schedule:
+    - cron: '10 22 1 * *' # monthly; the Collected Works rarely change
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/life.mjs, data/places.json] # a fixed reader or a new place shows up right away
+permissions:
+  contents: write
+concurrency: life-json
+jobs:
+  life:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node test/life.test.mjs
+      - run: node scripts/life.mjs
+      - name: Commit life.json if it changed
+        run: |
+          git add data/life.json
+          git diff --cached --quiet && exit 0
+          git config user.name "Omshivaprakash"
+          git config user.email "115216+omshivaprakash@users.noreply.github.com"
+          git commit -q -m "Update the life map from the Collected Works"
+          git pull --rebase -q || { git rebase --abort; echo "main changed meanwhile; skipping"; exit 0; }
+          git push
