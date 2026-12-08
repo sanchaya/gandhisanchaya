@@ -1,0 +1,21 @@
+/* Gandhi's newspapers: the papers as chips, the chosen paper, its years, then its scans (paged, no page scroll). */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.papers, .years { flex: none; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; padding: 2px 0 6px; }
+.papers a, .years a { flex: none; display: inline-flex; flex-direction: column; align-items: flex-start; padding: 5px 13px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--mute); background: #fff; line-height: 1.25; }
+.papers a small, .years a small { font: 11px var(--mono); }
+.papers a:hover, .years a:hover { color: var(--ink); border-color: #999; }
+.papers a[aria-current], .years a[aria-current] { color: #fff; background: var(--ink); border-color: var(--ink); }
+.papers a { font: 600 .92rem var(--serif); border-radius: 8px; }
+.years a { flex-direction: row; gap: 5px; align-items: baseline; font: 12px var(--mono); padding: 3px 11px; }
+.paper { flex: none; margin: 6px 0 4px; }
+.paper h2 { font: 700 1.5rem/1.2 var(--serif); margin: 0; }
+.paper h2 small { font-weight: 500; font-size: 1rem; color: var(--mute); margin-left: 8px; }
+.paper p { margin: 4px 0 0; }
+.paper .meta { font: 12px var(--mono); letter-spacing: .04em; color: var(--mute); text-transform: uppercase; }
+:lang(kn) .paper .meta, :lang(hi) .paper .meta { font: .9rem var(--serif); letter-spacing: 0; text-transform: none; }
+.paper .links a { margin-right: 14px; font-size: .9rem; }
+#list { margin-top: 8px; }
+@media (max-width: 640px) {
+  .paper h2 { font-size: 1.2rem; }
+  .paper .about { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .9rem; }
+}

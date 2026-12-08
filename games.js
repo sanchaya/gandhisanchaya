@@ -17,7 +17,7 @@ const say = el('p', { className: 'say', role: 'status' });
 apply(); switcher();
 document.title = t('games_title');
 $('tabs').replaceChildren(el('a', { href: 'life' }, t('tab_life'), el('small', {}, '1869–1948')),
-  el('a', { href: 'photos' }, t('tab_photos'), el('small', {}, '')),
+  el('a', { href: 'photos' }, t('tab_photos'), el('small', {}, '')), el('a', { href: 'papers' }, t('tab_papers'), el('small', {}, '1903–1956')),
   el('a', { href: 'day' }, t('tab_day'), el('small', {}, '')),
   el('a', { href: 'games', ariaCurrent: 'page' }, t('tab_games'), el('small', {}, '')), el('a', { href: 'watch' }, t('tab_watch'), el('small', {}, '')), el('a', { href: 'shop' }, t('tab_shop'), el('small', {}, '')),
   ...TABS.map(id => el('a', { href: './#' + (id || 'all') }, t(`tab_${id || 'all'}`), el('small', {}, ''))));
