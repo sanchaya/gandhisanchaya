@@ -36,7 +36,7 @@ export function nav(here, notes = {}) {
   }));
   const toggle = el('button', { type: 'button', className: 'menubtn' }, icon('menu'), t('menu'));
   toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-controls', 'menus');
-  toggle.addEventListener('click', () => { const open = !bar.classList.contains('open'); bar.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open); });
+  toggle.addEventListener('click', () => { const open = !bar.classList.contains('open'); bar.style.setProperty('--drawer-top', `${bar.getBoundingClientRect().bottom}px`); bar.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open); });
   const current = list.querySelector('[aria-current]');
   if (current) toggle.append(el('small', {}, current.querySelector('.ml').textContent));
   // search the collection from any page; the collection page has its own search box

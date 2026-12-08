@@ -30,7 +30,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .ilink:hover { border-color: var(--ink); }
 .org { display: inline-flex; align-items: center; gap: 5px; } .org .icon { width: 15px; height: 15px; opacity: .75; }
 /* Menus (nav.js): five menus with icons in one bar; each opens a panel below it. On phones, one Menu button opens them all as a list. */
-.tabs { position: relative; z-index: 30; background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+.tabs { position: relative; z-index: 1100; /* above the home map's floating tools and Leaflet's panes */ background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
   display: flex; align-items: center; justify-content: center; gap: 20px; padding: 0 16px; }
 .menus { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
 .menu { position: relative; }
@@ -114,8 +114,9 @@ footer { text-align: center; padding: 18px 16px 26px; font: 12px/1.8 var(--mono)
   main { padding: 14px 14px 30px; }
   .tabs { justify-content: space-between; }
   .menubtn { display: flex; gap: 8px; align-items: center; font: inherit; font-size: .92rem; background: none; border: 0; padding: 10px 4px; min-height: 44px; color: var(--ink); cursor: pointer; }
-  .menus { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 50; flex-direction: column; background: #fff;
-    border-bottom: 1px solid var(--line); box-shadow: 0 8px 18px rgba(0,0,0,.08); max-height: 75dvh; overflow: auto; padding: 4px 0 10px; }
+  .menus { display: none; position: fixed; top: var(--drawer-top, 100px); bottom: 0; left: 0; right: 0; z-index: 50; flex-direction: column; background: #fff;
+    border-top: 1px solid var(--line); overflow: auto; overscroll-behavior: contain; padding: 4px 0 24px; }
+  body:has(.tabs.open) { overflow: hidden; }
   .tabs.open .menus { display: flex; }
   .menus .drop { display: block !important; position: static; border: 0; box-shadow: none; padding: 0 0 4px; min-width: 0; }
   .mbtn { pointer-events: none; padding: 12px 16px 2px; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; min-height: 0; border: 0; background: none; }
@@ -206,9 +207,16 @@ footer { padding: 6px 16px 8px; line-height: 1.5; }
 .rt:hover { text-decoration: underline; }
 .rm { font-size: .75rem; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 640px) {
-  .onair { order: 3; }
-  .tagline { flex: 1 1 50%; }
-  .air { padding: 2px 9px; font-size: .74rem; min-height: 28px; }
+  /* phones: one row for the name and TV/Radio (icons only), one row for the languages */
+  .tagline { display: none; }
+  .brand { flex: 1; min-width: 0; }
+  .onair { order: 2; }
+  .langs { order: 3; flex-basis: 100%; }
+  .langs button { min-height: 32px; font-size: .82rem; }
+  .air { padding: 0; width: 38px; height: 38px; justify-content: center; gap: 0; position: relative; }
+  .air .icon { width: 20px; height: 20px; }
+  .air .dot { position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; }
+  .air .al { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .radiobar img { display: none; }
 }
 /* Text pages (takedown): the text scrolls inside, the header stays */
