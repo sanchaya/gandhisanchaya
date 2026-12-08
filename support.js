@@ -20,5 +20,5 @@ $('groups').replaceChildren(...data.groups.map(g => el('section', {},
     el('h3', { textContent: it.t[lang] || it.t.en }),
     el('p', { className: 'price', textContent: it.price }),
     el('p', { textContent: it.d[lang] || it.d.en }),
-    el('p', { className: 'goal', textContent: `${t('support_goal')}: ${it.goal}` }),
+    el('p', { className: 'goal', textContent: it.goal ? `${t('support_goal')}: ${it.goal}` : it.note[lang] || it.note.en }), // running costs have a note, not a goal
     el('a', { className: 'btn', href: mail(it), textContent: t('support_contact') })))))));
