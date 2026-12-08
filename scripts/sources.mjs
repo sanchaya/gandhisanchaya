@@ -19,7 +19,7 @@ const year = v => { const m = /\b(1[5-9]\d\d|20\d\d)\b/.exec(text(first(v))); re
 const kindOf = (k, fallback) => (KINDS.includes(String(k).toLowerCase()) ? String(k).toLowerCase() : fallback);
 
 // Language codes and names sources use, shown as one name.
-const LANGS = { en: 'English', eng: 'English', hi: 'Hindi', hin: 'Hindi', gu: 'Gujarati', guj: 'Gujarati', kn: 'Kannada', kan: 'Kannada', ta: 'Tamil', tam: 'Tamil', te: 'Telugu', tel: 'Telugu', ml: 'Malayalam', mal: 'Malayalam', mr: 'Marathi', mar: 'Marathi', bn: 'Bengali', ben: 'Bengali', ur: 'Urdu', urd: 'Urdu', or: 'Odia', ori: 'Odia', pa: 'Punjabi', pan: 'Punjabi', sa: 'Sanskrit', san: 'Sanskrit', fr: 'French', fre: 'French', fra: 'French', de: 'German', ger: 'German', deu: 'German' };
+const LANGS = { es: 'Spanish', spa: 'Spanish', pt: 'Portuguese', por: 'Portuguese', it: 'Italian', ita: 'Italian', nl: 'Dutch', dut: 'Dutch', nld: 'Dutch', ja: 'Japanese', jpn: 'Japanese', en: 'English', eng: 'English', hi: 'Hindi', hin: 'Hindi', gu: 'Gujarati', guj: 'Gujarati', kn: 'Kannada', kan: 'Kannada', ta: 'Tamil', tam: 'Tamil', te: 'Telugu', tel: 'Telugu', ml: 'Malayalam', mal: 'Malayalam', mr: 'Marathi', mar: 'Marathi', bn: 'Bengali', ben: 'Bengali', ur: 'Urdu', urd: 'Urdu', or: 'Odia', ori: 'Odia', pa: 'Punjabi', pan: 'Punjabi', sa: 'Sanskrit', san: 'Sanskrit', fr: 'French', fre: 'French', fra: 'French', de: 'German', ger: 'German', deu: 'German' };
 export const lang = v => { const s = text(first(v)); if (!s) return undefined; return LANGS[s.toLowerCase()] || s.replace(/^./, c => c.toUpperCase()).slice(0, 24); };
 
 export function item(o) {
@@ -33,7 +33,7 @@ export function item(o) {
   return r;
 }
 
-async function get(url, as = 'json') {
+export async function get(url, as = 'json') {
   const r = await fetch(url, { headers: { 'user-agent': UA, accept: as === 'json' ? 'application/json' : '*/*' }, signal: AbortSignal.timeout(60000) });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return as === 'json' ? r.json() : r.text();

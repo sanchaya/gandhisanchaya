@@ -1,8 +1,8 @@
-// Gandhi Sanchaya: loads data/catalog.json (built by scripts/harvest.mjs) and lets people browse it.
+// Gandhi Sanchaya: loads data/catalog.json (built by scripts/harvest.mjs) and data/news.json (scripts/news.mjs) and lets people browse them.
 // Catalogue text is untrusted, so it only ever goes into the page as text, and links only as http(s).
 import { t, num, date, apply, switcher } from './i18n/i18n.js';
 const $ = id => document.getElementById(id);
-const TABS = ['', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
+const TABS = ['', 'news', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
 const safe = u => (/^https:\/\//.test(u || '') ? u : null);
 const fold = s => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const el = (tag, { href, ...props } = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); if (href) e.href = href; e.append(...kids.filter(k => k != null)); return e; };
@@ -11,7 +11,11 @@ let cat = { items: [], sources: [] }, orgs = [], srcById = {}, tab = '', shown =
 
 async function load() {
   try {
-    [cat, orgs] = await Promise.all(['data/catalog.json', 'orgs.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : Promise.reject()))));
+    const get = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : Promise.reject()));
+    let news;
+    [cat, orgs, news] = await Promise.all([get('data/catalog.json'), get('orgs.json'), get('data/news.json').catch(() => ({ items: [], sources: [] }))]);
+    cat.items.push(...news.items); // news items are kind "news", so they get their own tab
+    cat.sources.push(...news.sources);
   } catch {
     $('status').textContent = t('load_failed');
     return;
@@ -44,7 +48,8 @@ function fillFilters() {
   const by = (key) => Object.entries(Object.groupBy(pool, i => i[key] || '')).filter(([k]) => k).sort((a, b) => b[1].length - a[1].length);
   $('source').replaceChildren(new Option(t('all_sources'), ''), ...by('s').map(([id, l]) => new Option(`${srcById[id]?.name || id} (${num(l.length)})`, id)));
   $('lang').replaceChildren(new Option(t('all_langs'), ''), ...by('l').map(([l, x]) => new Option(`${l} (${num(x.length)})`, l)));
-  [$('source').value, $('lang').value] = keep; // a value not in this tab falls back to "All"
+  [$('source').value, $('lang').value] = keep;
+  $('sort').options[0].textContent = t(tab === 'news' ? 'sort_latest' : 'sort_read'); // news.json is already newest first // a value not in this tab falls back to "All"
 }
 
 // Home ("All", nothing searched or filtered): one panel per kind, each a strip of covers.
@@ -97,9 +102,9 @@ function page(dir) {
 
 function cover(i, mini) {
   const href = safe(i.u.replace(/^http:/, 'https:')), img = safe(i.i);
-  const a = el('a', { className: 'cover' + (['photo', 'stamp', 'video', 'audio'].includes(i.k) ? ' wide' : ''), href, target: '_blank', rel: 'noopener',
+  const a = el('a', { className: 'cover' + (['photo', 'stamp', 'video', 'audio', 'news'].includes(i.k) ? ' wide' : ''), href, target: '_blank', rel: 'noopener',
     ...(mini ? { title: i.t, ariaLabel: i.t } : { tabIndex: -1, ariaHidden: 'true' }) },
-    el('span', { className: 'ph', textContent: i.t.slice(0, 90) }));
+    el('span', { className: 'ph', textContent: ((!mini && i.k === 'news' && i.c) || i.t).slice(0, 90) }));
   if (img) {
     const im = el('img', { src: img, alt: '', loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' });
     im.onerror = () => im.remove(); // the title placeholder underneath shows instead
@@ -112,7 +117,7 @@ function card(i) {
   const href = safe(i.u.replace(/^http:/, 'https:')), s = srcById[i.s];
   return el('li', { className: 'card' }, cover(i),
     el('h3', {}, el('a', { href, target: '_blank', rel: 'noopener', textContent: i.t })),
-    el('p', { className: 'meta' }, el('span', { className: 'tag', textContent: t(`kind_${i.k}`) }), [i.c, i.y, i.l].filter(Boolean).join(' · ')),
+    el('p', { className: 'meta' }, el('span', { className: 'tag', textContent: t(`kind_${i.k}`) }), (i.d ? [i.d.length > 4 ? date(i.d + 'T12:00:00') : i.d, i.c, i.l] : [i.c, i.y, i.l]).filter(Boolean).join(' · ')),
     el('p', { className: 'meta', textContent: s?.org || s?.name || '' }));
 }
 

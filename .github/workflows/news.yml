@@ -1,0 +1,33 @@
+name: Gather the news
+on:
+  schedule:
+    - cron: '25 */3 * * *' # every three hours
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [news-sources.json, scripts/news.mjs]
+permissions:
+  contents: write
+concurrency: news-json
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node test/news.test.mjs
+      - run: node scripts/news.mjs
+        env:
+          EUROPEANA_KEY: ${{ secrets.EUROPEANA_KEY }} # optional; the shared demo key is used without it
+      - name: Commit the news if it changed
+        run: |
+          git add data/news.json
+          git diff --cached --quiet && exit 0
+          git config user.name "Omshivaprakash"
+          git config user.email "115216+omshivaprakash@users.noreply.github.com"
+          git commit -q -m "Update the news" data/news.json
+          git pull --rebase -q || { git rebase --abort; echo "repo changed meanwhile; skipping"; exit 0; }
+          git push
