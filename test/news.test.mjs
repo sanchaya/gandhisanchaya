@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { day, newsItem, rssItems, gdeltItems, locItems, gallicaItems, europeanaItems, build } from '../scripts/news.mjs';
+import { day, newsItem, rssItems, pagePicture, gdeltItems, locItems, gallicaItems, europeanaItems, build } from '../scripts/news.mjs';
 
 const now = { l: 'en' }, old = { old: true };
 assert.equal(day('Mon, 08 Dec 2026 06:30:00 GMT'), '2026-12-08');
@@ -25,6 +25,12 @@ assert.deepEqual(newsItem({ t: 'Gandhi’s Sabarmati Ashram reopens', u: 'https:
 const rss = `<rss><channel><title>x</title><item><title><![CDATA[Gandhi Jayanti &amp; peace march - The Hindu]]></title><link>https://news.google.com/rss/articles/ABC?oc=5</link><pubDate>Sun, 07 Dec 2026 10:00:00 GMT</pubDate><source url="https://www.thehindu.com">The Hindu</source></item><item><title>Sonia Gandhi speaks - X</title><link>https://n.in/s</link></item></channel></rss>`;
 assert.deepEqual(rssItems(rss, { l: 'en' }), [{ t: 'Gandhi Jayanti & peace march', u: 'https://news.google.com/rss/articles/ABC?oc=5', k: 'news', c: 'The Hindu', l: 'English', d: '2026-12-07', y: 2026 }]);
 
+const bingRss = `<rss xmlns:News="https://www.bing.com/news/search?q=x&amp;format=rss"><channel><item><title>Gandhi statue unveiled in Durban</title><link>http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=1&amp;url=https%3a%2f%2fwww.iol.co.za%2fnews%2fgandhi&amp;c=1&amp;mkt=en-za</link><pubDate>Mon, 08 Dec 2026 07:00:00 GMT</pubDate><News:Source>IOL</News:Source><News:Image>http://www.bing.com/th?id=OVFT.abc&amp;pid=News</News:Image></item></channel></rss>`;
+assert.deepEqual(rssItems(bingRss, { l: 'en' }), [{ t: 'Gandhi statue unveiled in Durban', u: 'https://www.iol.co.za/news/gandhi', k: 'news', i: 'https://www.bing.com/th?id=OVFT.abc&pid=News', c: 'IOL', l: 'English', d: '2026-12-08', y: 2026 }]);
+assert.equal(pagePicture('<meta name="x" content="y"><meta content="/img/a.jpg?w=1&amp;h=2" property="og:image">', 'https://p.in/story/1'), 'https://p.in/img/a.jpg?w=1&h=2');
+assert.equal(pagePicture(`<meta name='twitter:image' content='https://c.in/t.png'>`, 'https://p.in/'), 'https://c.in/t.png');
+assert.equal(pagePicture('<meta property="og:image" content="javascript:alert(1)">', 'https://p.in/'), undefined);
+
 assert.deepEqual(gdeltItems({ articles: [{ url: 'https://lemonde.fr/a', title: 'Gandhi, la non-violence', seendate: '20261208T103000Z', socialimage: '', domain: 'lemonde.fr', language: 'French', sourcecountry: 'France' }] }, {}),
   [{ t: 'Gandhi, la non-violence', u: 'https://lemonde.fr/a', k: 'news', c: 'lemonde.fr · France', l: 'French', d: '2026-12-08', y: 2026 }]);
 
@@ -42,7 +48,7 @@ const prev = { items: [
   { t: 'Earlier Gandhi story', u: 'https://x/1', k: 'news', d: '2026-12-01', s: 'a' },
   { t: 'Stale Gandhi story', u: 'https://x/2', k: 'news', d: '2026-09-01', s: 'a' },
   { t: 'Paper 1931', u: 'https://x/o', k: 'news', d: '1931', h: 1, s: 'o' }] };
-const out = build(srcs, { a: [{ t: 'New Gandhi story', u: 'https://x/3', k: 'news', d: '2026-12-08' }], b: [{ t: 'new GANDHI story', u: 'https://y/3', k: 'news', d: '2026-12-08' }], o: new Error('HTTP 503') }, prev, Date.parse('2026-12-08'));
-assert.deepEqual(out.items.map(i => i.u), ['https://x/3', 'https://x/1', 'https://x/o']);
-assert.deepEqual(out.sources.map(s => [s.id, s.n, s.ok]), [['a', 2, true], ['b', 0, true], ['o', 1, false]]);
+const out = build(srcs, { a: [{ t: 'New Gandhi story', u: 'https://x/3', k: 'news', d: '2026-12-08' }], b: [{ t: 'new GANDHI story', u: 'https://y/3', k: 'news', d: '2026-12-08', i: 'https://y/p.jpg' }], o: new Error('HTTP 503') }, prev, Date.parse('2026-12-08'));
+assert.deepEqual(out.items.map(i => i.u), ['https://y/3', 'https://x/1', 'https://x/o'], 'the copy with a picture wins');
+assert.deepEqual(out.sources.map(s => [s.id, s.n, s.ok]), [['a', 1, true], ['b', 1, true], ['o', 1, false]]);
 console.log('ok');
