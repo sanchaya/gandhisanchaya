@@ -28,9 +28,9 @@ export function fromWikidata(e) {
   if (!name.en && mul) name.en = mul; // Wikidata keeps a name shared by many languages, such as "Gandhi", only under "mul"
   if (!name.en) return null;
   const year = values(e, 'P577').map(v => +/^[+-]?(\d{4})/.exec(v.time)?.[1]).filter(Boolean).sort()[0];
-  const ia = values(e, 'P724')[0], commons = values(e, 'P10')[0], yt = values(e, 'P1651')[0];
+  const imdb = values(e, 'P345')[0], ia = values(e, 'P724')[0], commons = values(e, 'P10')[0], yt = values(e, 'P1651')[0];
   const about = tr(e, 'descriptions', 200), wiki = https(e.sitelinks?.enwiki?.url);
-  return { id: e.id, name, ...(Object.keys(about).length && { about }), ...(year && { y: String(year) }), ...(wiki && { wiki }),
+  return { id: e.id, name, ...(Object.keys(about).length && { about }), ...(year && { y: String(year) }), ...(wiki && { wiki }), ...(/^tt\d+$/.test(imdb || '') && { imdb: `https://www.imdb.com/title/${imdb}/` }),
     ...(/^[\w.-]+$/.test(ia || '') && { ia: `https://archive.org/details/${ia}` }),
     ...(typeof commons === 'string' && { commons: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(commons.replace(/ /g, '_'))}` }),
     ...(/^[\w-]{11}$/.test(yt || '') && { yt: `https://www.youtube.com/watch?v=${yt}` }) };
