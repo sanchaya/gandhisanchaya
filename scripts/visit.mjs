@@ -27,14 +27,15 @@ export function place(e, { wiki, kind }) {
 }
 
 // Every Gandhi statue, memorial, museum, monument and garden in the world that Wikidata knows with a location:
-// things that commemorate (P547) Mahatma Gandhi (Q1001), statues that depict him (P180), and museums,
+// anything that commemorates (P547) or depicts (P180) Mahatma Gandhi (Q1001), and museums,
 // memorials, monuments, parks and gardens named after him (P138). Roads, schools and the like are left out.
-const KIND = { Q179700: 'statue', Q33506: 'museum', Q22698: 'garden', Q1107656: 'garden', Q4989906: 'memorial', Q5003624: 'memorial' };
+const KIND = { Q179700: 'statue', Q860861: 'statue', Q241045: 'statue', Q33506: 'museum', Q22698: 'garden', Q1107656: 'garden', Q4989906: 'memorial', Q5003624: 'memorial' };
 export const SPARQL = `SELECT ?item (SAMPLE(?c) AS ?coord) (SAMPLE(?k) AS ?kind) (SAMPLE(?img) AS ?image) (SAMPLE(?web) AS ?site)
   (SAMPLE(?en) AS ?name_en) (SAMPLE(?kn) AS ?name_kn) (SAMPLE(?hi) AS ?name_hi) (SAMPLE(?den) AS ?about_en) (SAMPLE(?dkn) AS ?about_kn) (SAMPLE(?dhi) AS ?about_hi) (SAMPLE(?wen) AS ?wiki_en) WHERE {
-  VALUES ?k { ${Object.keys(KIND).map(q => 'wd:' + q).join(' ')} }
-  { ?item wdt:P547 wd:Q1001 } UNION { ?item wdt:P180 wd:Q1001 } UNION { ?item wdt:P138 wd:Q1001 }
-  ?item wdt:P31/wdt:P279* ?k ; wdt:P625 ?c .
+  { ?item wdt:P547 wd:Q1001 } UNION { ?item wdt:P180 wd:Q1001 }
+  UNION { ?item wdt:P138 wd:Q1001 . VALUES ?k0 { ${Object.keys(KIND).map(q => 'wd:' + q).join(' ')} } ?item wdt:P31/wdt:P279* ?k0 }
+  ?item wdt:P625 ?c .
+  OPTIONAL { VALUES ?k { ${Object.keys(KIND).map(q => 'wd:' + q).join(' ')} } ?item wdt:P31/wdt:P279* ?k }
   OPTIONAL { ?item wdt:P18 ?img } OPTIONAL { ?item wdt:P856 ?web }
   OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en) = "en") } OPTIONAL { ?item rdfs:label ?kn FILTER(LANG(?kn) = "kn") } OPTIONAL { ?item rdfs:label ?hi FILTER(LANG(?hi) = "hi") }
   OPTIONAL { ?item schema:description ?den FILTER(LANG(?den) = "en") } OPTIONAL { ?item schema:description ?dkn FILTER(LANG(?dkn) = "kn") } OPTIONAL { ?item schema:description ?dhi FILTER(LANG(?dhi) = "hi") }
