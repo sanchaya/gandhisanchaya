@@ -17,6 +17,10 @@ const at = d => { const [y, m = 1, day = 1] = d.split('-').map(Number); return y
 const writings = n => (n === 1 ? t('life_writing1') : t('life_writings', { n: num(n) }));
 const SHAPE = { land: { stroke: false, fillColor: '#f1efe8', fillOpacity: 1 }, border: { color: '#c9c6bd', weight: 0.7, fill: false },
   claimed: { stroke: false, fillColor: '#f1efe8', fillOpacity: 1 }, outline: { color: '#7d7a72', weight: 1.1, fill: false }, state: { color: '#dad7cf', weight: 0.6, fill: false } };
+// A life event's photo is a Wikimedia Commons file name in milestones.json ("photo"); Commons serves it at any width.
+const commons = name => `https://commons.wikimedia.org/wiki/${encodeURIComponent(`File:${name}`.replace(/ /g, '_'))}`;
+const photo = (name, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(name.replace(/ /g, '_'))}?width=${w}`;
+const img = (name, w) => { const i = el('img', { src: photo(name, w), alt: '', loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' }); i.onerror = () => i.remove(); return i; };
 const HALF = w => Math.max(8, Math.min(40, w * 0.028)); // years either side of the needle grow with the ruler's width
 
 let life = { events: [], places: {}, volumes: [] }, milestones = [], places = {};
@@ -24,8 +28,8 @@ let year = Math.min(MAX, Math.max(MIN, +location.hash.slice(1) || 1930)), whole 
 
 apply(); switcher();
 document.title = t('life_title');
-$('tabs').replaceChildren(...TABS.map(id => el('a', { href: './#' + id }, t(`tab_${id || 'all'}`), el('small', {}, ''))),
-  el('a', { href: 'life.html', ariaCurrent: 'page' }, t('tab_life'), el('small', {}, '1869–1948')));
+$('tabs').replaceChildren(el('a', { href: 'life.html', ariaCurrent: 'page' }, t('tab_life'), el('small', {}, '1869–1948')),
+  ...TABS.map(id => el('a', { href: './#' + (id || 'all') }, t(`tab_${id || 'all'}`), el('small', {}, ''))));
 $('tabs').querySelector('[aria-current]').scrollIntoView({ inline: 'center', block: 'nearest' });
 
 const get = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
@@ -44,11 +48,15 @@ outline(world);
 outline(states && { ...states, features: states.features.filter(f => f.properties.country === 'IN') }, 'state');
 outline(india);
 layer = L.layerGroup().addTo(map);
+let lastFit = null; // the map's box settles after fonts and the ruler load: fit the year's places again when it does
+new ResizeObserver(() => { map.invalidateSize(); if (lastFit && !picked) map.fitBounds(lastFit, { padding: [40, 40], maxZoom: 6 }); }).observe($('map'));
+map.on('dragstart', () => { lastFit = null; });
 
 let timer;
 $('q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { picked = null; render(true); }, 250); });
 $('whole').addEventListener('click', () => { whole = !whole; picked = null; render(true); });
 $('placeoff').addEventListener('click', () => { place = ''; picked = null; render(true); });
+addEventListener('hashchange', () => { const y = +location.hash.slice(1); if (y >= MIN && y <= MAX && y !== year) { year = y; whole = false; picked = null; render(true); } });
 ruler();
 render(true);
 
@@ -167,13 +175,14 @@ function drawMap(st, counts, ms, fit) {
   }
   for (const x of ms) if (places[x.p]) {
     pts.push(places[x.p]);
-    L.circleMarker(places[x.p], { radius: 4.5, color: '#fff', weight: 1.5, fillColor: '#b3261e', fillOpacity: 1 })
-      .bindTooltip(`${x.d.length > 4 ? fmt(x.d) + ' ' : ''}${x.d.slice(0, 4)}: ${x.t}`.replace(/[<>&]/g, ''), { direction: 'top' }).addTo(layer);
+    L.circleMarker(places[x.p], { radius: x.photo ? 6 : 4.5, color: '#fff', weight: 1.5, fillColor: '#b3261e', fillOpacity: 1 })
+      .bindTooltip(el('div', {}, x.photo ? img(x.photo, 320) : null, `${x.d.length > 4 ? fmt(x.d) + ' ' : ''}${x.d.slice(0, 4)}: ${x.t}`), { direction: 'top' })
+      .on('click', () => { picked = { ms: x, p: x.p }; render(false); }).addTo(layer);
     if (!counts[x.p] && (!whole || ms.length < 12)) label(places[x.p], x.p, [5, 0]);
   }
   const focus = picked && places[picked.p];
   if (focus) map.setView(focus, Math.max(map.getZoom(), 5));
-  else if (fit && pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 6 });
+  else if (fit && pts.length) { lastFit = pts; map.invalidateSize().fitBounds(pts, { padding: [40, 40], maxZoom: 6 }); }
 }
 
 function popup(p, n, from, to) {
@@ -194,7 +203,7 @@ function drawRail(st, ms) {
 function card({ ms, s }) {
   const on = !!picked && (ms ? picked.ms === ms : picked === s);
   if (ms) return el('button', { type: 'button', className: 'ms', role: 'listitem', ariaPressed: String(on), onclick: () => { picked = { ms, p: ms.p }; render(false); } },
-    el('span', { className: 'when', textContent: `${fmt(ms.d)}${ms.d.length > 4 ? ' ' + ms.d.slice(0, 4) : ''}` }), el('strong', { textContent: ms.t }), ms.p ? el('em', { textContent: ms.p }) : null);
+    ms.photo ? img(ms.photo, 320) : null, el('span', { className: 'when', textContent: `${fmt(ms.d)}${ms.d.length > 4 ? ' ' + ms.d.slice(0, 4) : ''}` }), el('strong', { textContent: ms.t }), ms.p ? el('em', { textContent: ms.p }) : null);
   const when = s.from === s.to ? fmt(s.from) : `${fmt(s.from)} – ${fmt(s.to)}`;
   return el('button', { type: 'button', role: 'listitem', ariaPressed: String(on), onclick: () => { picked = s; render(false); } },
     el('span', { className: 'when', textContent: `${when} ${s.from.slice(0, 4)}` }), el('strong', { textContent: s.p || '—' }), el('em', { textContent: writings(s.list.length) }));
@@ -204,9 +213,12 @@ function showDetail() {
   const d = $('detail');
   d.hidden = !picked;
   if (!picked) return;
-  if (picked.ms) return d.replaceChildren(el('h3', { textContent: `${fmt(picked.ms.d)}${picked.ms.d.length > 4 ? ' ' + picked.ms.d.slice(0, 4) : ''} · ${picked.ms.t}` }));
+  const close = el('button', { type: 'button', className: 'close', ariaLabel: t('life_close'), textContent: '×', onclick: () => { picked = null; render(false); } });
+  const ms = picked.ms;
+  if (ms) return d.replaceChildren(close, ms.photo ? el('figure', {}, el('a', { href: commons(ms.photo), target: '_blank', rel: 'noopener' }, img(ms.photo, 760)), el('figcaption', {}, el('a', { href: commons(ms.photo), target: '_blank', rel: 'noopener', textContent: t('life_photo') }))) : null,
+    el('h3', { textContent: `${fmt(ms.d)}${ms.d.length > 4 ? ' ' + ms.d.slice(0, 4) : ''} · ${ms.t}` }), ms.p ? el('p', { className: 'when', textContent: ms.p }) : null);
   const s = picked, vols = life.volumes;
-  d.replaceChildren(el('h3', { textContent: `${s.p || '—'} · ${writings(s.list.length)}` }), el('ul', {}, ...s.list.map(e => {
+  d.replaceChildren(close, el('h3', { textContent: `${s.p || '—'} · ${writings(s.list.length)}` }), el('ul', {}, ...s.list.map(e => {
     const v = vols[e[3]], href = v && `https://archive.org/details/${encodeURIComponent(v.id)}/mode/1up?q=${encodeURIComponent(`"${e[2]}"`)}`;
     return el('li', {}, el('span', { className: 'when', textContent: `${fmt(e[0])} ${e[0].slice(0, 4)}` }), href ? el('a', { href, target: '_blank', rel: 'noopener', textContent: e[2], title: v.title }) : e[2]);
   })));

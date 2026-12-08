@@ -12,7 +12,8 @@ const UA = 'GandhiSanchaya/1.0 (+https://github.com/sanchaya/gandhisanchaya)';
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 const DATE = new RegExp(`^(.*?)\\b(?:(?:on or )?(?:before|after|about|circa|c\\.)\\s+)?(${MONTHS.join('|')})\\.?\\s+(?:(\\d{1,2})\\s*,?\\s+)?(1[89]\\d\\d)\\b`, 'i');
 const TITLE = /^\s*(\d{1,4})\s*[.,]\s+(.{4,})$/;
-const MOVING = /\b(TRAIN|BOARD|S\.\s?S\.|STEAMER|EN ROUTE|ON THE WAY|AT SEA)\b/i;
+const MOVING = /\b(TRAIN|BOARD|S\.\s?S\.|STEAMER|EN ROUTE|ON (THE )?WAY|AT SEA)\b/i;
+const NOT_PLACE = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|silence day|prior to|on or|end of|post|unrevised|not revised|morning|evening|night|diwali|first|second|chaitra|vaishakha?|jeth|jyaishtha|ashadha?|shravana?|bhadrapada?|aso|ashvin|kartika?|magshar|margashirsha|posh|pausha|magha?|phagan|phalguna?|sud|vad|krishna|shukla|\d+)\b[,^]?/gi;
 const SMALL = new Set(['a', 'an', 'the', 'to', 'of', 'at', 'in', 'on', 'and', 'or', 'for', 'by', 'from', 'with']);
 
 const letters = s => s.replace(/[^A-Za-z]/g, '');
@@ -22,15 +23,30 @@ const clean = s => s.replace(/[[\]{}()|_*"“”]/g, ' ').replace(/\s+/g, ' ').r
 const pad = n => String(n).padStart(2, '0');
 
 // Gazetteer lookup: the longest known name or spelling that occurs as whole words in the place text.
+// Edit distance between two strings (OCR reads SEGAON as SEOAON, SABARMATI as SABARMATT).
+export function near(text, pat) {
+  let prev = Array.from({ length: text.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= pat.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= text.length; j++) row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (pat[i - 1] === text[j - 1] ? 0 : 1));
+    prev = row;
+  }
+  return prev[text.length];
+}
+
+// Gazetteer lookup: the longest known name or spelling that occurs as whole words in the place text;
+// failing that, a part of the place text that is a name of 6 letters or more misread by a letter (two for 9 or more), spaces ignored.
 export function gazetteer(places) {
   const names = [];
-  for (const [key, v] of Object.entries(places)) if (Array.isArray(v)) for (const n of [key, ...v.slice(2)]) names.push([n.toUpperCase(), key]);
+  for (const [key, v] of Object.entries(places)) if (Array.isArray(v)) for (const n of [key, ...v.slice(2)]) names.push([n.toUpperCase().replace(/[^A-Z]+/g, ' ').trim(), key]);
   names.sort((a, b) => b[0].length - a[0].length);
-  return raw => {
-    const s = ` ${String(raw).toUpperCase().replace(/[^A-Z]+/g, ' ')} `;
-    if (!s.trim() || MOVING.test(raw)) return '';
-    return names.find(([n]) => s.includes(` ${n.replace(/[^A-Z]+/g, ' ')} `))?.[1] || '';
+  const fuzzy = names.map(([n, key]) => [n.replace(/ /g, ''), key]).filter(([n]) => n.length >= 6);
+  const one = part => {
+    const s = ` ${part.toUpperCase().replace(/[^A-Z]+/g, ' ')} `, flat = s.replace(/ /g, '');
+    return names.find(([n]) => s.includes(` ${n} `))?.[1] || fuzzy.find(([n]) => near(flat, n) <= (n.length >= 9 ? 2 : 1))?.[1] || '';
   };
+  // "SEGAON, WARDHA": the first part that names a place wins, so the village beats the district after it.
+  return raw => (!String(raw).trim() || MOVING.test(raw) ? '' : String(raw).split(',').map(one).find(Boolean) || '');
 }
 
 // Pure: text of one volume -> [{ d, t, p }] (date yyyy-mm[-dd], title, raw place text).
@@ -49,9 +65,12 @@ export function parseVolume(txt) {
       if (d) {
         const day = +d[3], mon = MONTHS.indexOf(d[2].toLowerCase()) + 1, yr = +d[4];
         if (yr < 1869 || yr > 1948 || day > 31) break;
-        // the place sits just before the date, on its line or the line above; lines between it and the title continue the title
-        const place = d[1] && letters(d[1]).length > 1 ? d[1] : mid.pop() || '';
-        out.push({ d: `${yr}-${pad(mon)}${day ? '-' + pad(day) : ''}`, t: titleCase(clean([title, ...mid].join(' '))), p: clean(place) });
+        // The place sits just before the date, on its line or the lines above (each ending in a comma, or the last one);
+        // other lines between it and the title continue the title. Weekdays and notes before the date are not places.
+        const before = d[1].replace(NOT_PLACE, ' ');
+        const place = letters(before).length > 1 ? [before] : [];
+        while (mid.length && (!place.length || /,\s*\]?$/.test(mid.at(-1)))) place.unshift(mid.pop().replace(NOT_PLACE, ' '));
+        out.push({ d: `${yr}-${pad(mon)}${day ? '-' + pad(day) : ''}`, t: titleCase(clean([title, ...mid].join(' ').replace(/\b(un|not )revised\b/gi, ' '))), p: clean(place.join(' ')) });
         break;
       }
       if (l.length > 60 || /^[a-z]/.test(l)) break; // body text: this was not a header
