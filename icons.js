@@ -6,6 +6,7 @@ const P = {
   watch: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="m10 8.5 4.5 2.5-4.5 2.5zM8 21h8"/>',
   news: '<path d="M4 5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM17 9h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/>',
   join: '<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19a5.5 5.5 0 0 1 11 0M13.5 14.5a4.5 4.5 0 0 1 8 3.5"/>',
+  language: '<text x="1" y="13" font-size="12" font-family="Noto Sans Devanagari,Nirmala UI,sans-serif" fill="currentColor" stroke="none">अ</text><text x="11" y="22" font-size="12" font-weight="700" font-family="Arial,Helvetica,sans-serif" fill="currentColor" stroke="none">A</text><path d="M13 3.5h6a2 2 0 0 1 2 2v4M3 15v3.5a2 2 0 0 0 2 2h4"/>', // the language switch: अ and A
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
   tv: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 2.5 4 3.5 4-3.5"/>',

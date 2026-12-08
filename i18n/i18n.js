@@ -8,6 +8,7 @@ if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.p
 export const LANGS = { en: 'English', kn: 'ಕನ್ನಡ', hi: 'हिन्दी' };
 const LOCALE = { en: 'en-IN', kn: 'kn-IN', hi: 'hi-IN' };
 const base = new URL('.', import.meta.url);
+import { icon } from '../icons.js';
 
 const pick = () => {
   const saved = (() => { try { return localStorage.getItem('gs-lang'); } catch { return null; } })();
@@ -38,16 +39,28 @@ export function apply(root = document) {
   if (strings.title) document.title = t('title');
 }
 
-// A row of language links; put <nav class="langs" data-langs></nav> anywhere on a page.
+// The language switch: put <nav class="langs" data-langs></nav> anywhere on a page. One button (अ/A mark + the current
+// language) opens a short list of the three languages, each in its own script.
+const SHORT = { en: 'EN', kn: 'ಕ', hi: 'हि' };
 export function switcher(root = document) {
   for (const nav of root.querySelectorAll('[data-langs]')) {
-    nav.setAttribute('aria-label', 'Language · ಭಾಷೆ · भाषा');
-    nav.replaceChildren(...Object.entries(LANGS).map(([code, name]) => {
+    const label = 'Language · ಭಾಷೆ · भाषा';
+    nav.setAttribute('aria-label', label);
+    const btn = document.createElement('button'), list = document.createElement('ul');
+    btn.type = 'button'; btn.className = 'langbtn'; btn.title = label; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', `${label}: ${LANGS[lang]}`);
+    btn.append(icon('language'), Object.assign(document.createElement('span'), { className: 'lname', textContent: LANGS[lang] }), Object.assign(document.createElement('span'), { className: 'lshort', textContent: SHORT[lang] }));
+    list.className = 'langlist'; list.hidden = true;
+    list.append(...Object.entries(LANGS).map(([code, name]) => {
       const b = document.createElement('button');
       b.type = 'button'; b.lang = code; b.textContent = name;
       if (code === lang) b.setAttribute('aria-current', 'true');
-      b.addEventListener('click', () => code !== lang && setLang(code));
-      return b;
+      b.addEventListener('click', () => (code !== lang ? setLang(code) : toggle(false)));
+      const li = document.createElement('li'); li.append(b); return li;
     }));
+    const toggle = open => { btn.setAttribute('aria-expanded', open); list.hidden = !open; if (open) list.querySelector('[aria-current]').focus(); };
+    btn.addEventListener('click', () => toggle(list.hidden));
+    document.addEventListener('click', e => { if (!nav.contains(e.target)) toggle(false); });
+    nav.addEventListener('keydown', e => { if (e.key === 'Escape' && !list.hidden) { toggle(false); btn.focus(); } });
+    nav.replaceChildren(btn, list);
   }
 }
