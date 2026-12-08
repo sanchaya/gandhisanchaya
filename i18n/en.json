@@ -57,7 +57,7 @@
  "translate_h": "Help translate",
  "translate_p": "The site is in English, Kannada and Hindi. The words are kept in simple files in the <a href=\"https://github.com/sanchaya/gandhisanchaya/tree/main/i18n\">i18n folder</a>; corrections and new languages are welcome.",
  "footer_add": "Index your collection",
- "footer_by": "© <a href=\"https://sanchaya.org\">Sanchaya</a> and <a href=\"https://sanchifoundation.org\">Sanchi Foundation</a>",
+ "footer_by": "A collaborative initiative of <a href=\"https://servantsofknowledge.in\">Servants of Knowledge</a> and <a href=\"https://sanchaya.org\">Sanchaya</a> · Ideated by Omshivaprakash",
  "tab_life": "Life & travels",
  "life_title": "Gandhi's life on a map and a timeline – Gandhi Sanchaya",
  "life_h": "Gandhi's life, place by place",
@@ -87,5 +87,8 @@
  "see_all": "See all",
  "prev": "Previous page",
  "next": "Next page",
- "site_gone": "website not responding"
+ "site_gone": "website not responding",
+ "footer_host": "",
+ "about_h": "About this initiative",
+ "about_p": "Gandhi Sanchaya is a collaborative initiative of <a href=\"https://servantsofknowledge.in\">Servants of Knowledge</a> and <a href=\"https://sanchaya.org\">Sanchaya</a>, ideated by Omshivaprakash. It is open to every Gandhian organisation that wants to make its collection easier to find."
 }
