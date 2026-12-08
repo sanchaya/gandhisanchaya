@@ -1,79 +1,79 @@
 {
- "checked": "2026-12-08T15:17:45.697Z",
- "query": "((subject:(\"Gandhi, Mahatma\") OR creator:(\"Gandhi, Mahatma\") OR creator:(\"Gandhi, M. K.\") OR title:(\"mahatma gandhi\") OR subject:(\"mahatma gandhi\") OR title:(gandhiji) OR title:(bapu)) AND mediatype:texts AND NOT collection:(tvarchive) AND NOT title:(asaram)) OR (title:(गांधी OR गाँधी OR ગાંધી OR ಗಾಂಧಿ OR காந்தி OR గాంధీ OR ഗാന്ധി OR গান্ধী OR \"हिंद स्वराज\" OR \"सत्य के प्रयोग\") AND mediatype:texts)",
+ "checked": "2026-12-08T15:23:21.924Z",
+ "query": "(((subject:(\"Gandhi, Mahatma\") OR creator:(\"Gandhi, Mahatma\") OR creator:(\"Gandhi, M. K.\") OR title:(\"mahatma gandhi\") OR subject:(\"mahatma gandhi\") OR title:(gandhiji) OR title:(bapu)) AND mediatype:texts AND NOT collection:(tvarchive) AND NOT title:(asaram)) OR (title:(गांधी OR गाँधी OR ગાંધી OR ಗಾಂಧಿ OR காந்தி OR గాంధీ OR ഗാന്ധി OR গান্ধী OR \"हिंद स्वराज\" OR \"सत्य के प्रयोग\") AND mediatype:texts)) OR (title:(गांधी OR गाँधी OR ગાંધી OR ಗಾಂಧಿ OR காந்தி OR గాంధీ OR ഗാന്ധി OR গান্ধী OR \"हिंद स्वराज\" OR \"सत्य के प्रयोग\") AND mediatype:texts)",
  "total": 3602,
- "inCatalogue": 3026,
+ "inCatalogue": 3447,
  "collections": [
   {
    "id": "JaiGyan",
    "n": 1774,
-   "have": 1513,
+   "have": 1753,
    "title": "JaiGyan: Bharat Ek Khoj"
   },
   {
    "id": "digitallibraryindia",
    "n": 907,
-   "have": 863,
+   "have": 907,
    "title": "Public Library of India"
   },
   {
    "id": "internetarchivebooks",
    "n": 740,
-   "have": 682,
+   "have": 739,
    "title": "Internet Archive Books"
   },
   {
    "id": "printdisabled",
    "n": 713,
-   "have": 655,
+   "have": 712,
    "title": "Books for People with Print Disabilities"
   },
   {
    "id": "inlibrary",
    "n": 586,
-   "have": 528,
+   "have": 585,
    "title": "Texts to Borrow"
   },
   {
    "id": "TamilVirtualAcademy",
    "n": 448,
-   "have": 314,
+   "have": 448,
    "title": "Tamil Virtual Academy"
   },
   {
    "id": "government-documents",
    "n": 420,
-   "have": 293,
+   "have": 364,
    "title": "Government Documents (Worldwide)"
   },
   {
    "id": "legislaturesofindia",
    "n": 347,
-   "have": 222,
+   "have": 291,
    "title": "Legislatures of India Mirrored Documents"
   },
   {
    "id": "opensource",
    "n": 180,
-   "have": 111,
+   "have": 180,
    "title": "Community Texts"
   },
   {
    "id": "GandhiBhavan",
    "n": 162,
-   "have": 137,
+   "have": 162,
    "title": "Gandhi Bhavan Collection"
   },
   {
    "id": "fav-lucke133",
    "n": 134,
-   "have": 116,
+   "have": 133,
    "title": "lucke133 Favorites"
   },
   {
    "id": "booksbylanguage",
    "n": 109,
-   "have": 88,
+   "have": 108,
    "title": "Books by Language"
   },
   {
@@ -85,19 +85,19 @@
   {
    "id": "ArvindGupta",
    "n": 106,
-   "have": 75,
+   "have": 106,
    "title": "The Arvind Gupta Collection"
   },
   {
    "id": "vonter_stacks",
    "n": 105,
-   "have": 102,
+   "have": 33,
    "title": "The Vonter Stacks"
   },
   {
    "id": "the_stacks",
    "n": 105,
-   "have": 102,
+   "have": 33,
    "title": "The Stacks: Collections of Incoming Contributions"
   },
   {
@@ -109,13 +109,13 @@
   {
    "id": "patron-library-collection",
    "n": 98,
-   "have": 60,
+   "have": 98,
    "title": "Patron Libraries (Libraries from Patrons)"
   },
   {
    "id": "karnatakalegislature",
    "n": 95,
-   "have": 6,
+   "have": 95,
    "title": "Documents from the Karnataka Legislature"
   },
   {
@@ -139,7 +139,7 @@
   {
    "id": "ServantsOfKnowledge",
    "n": 75,
-   "have": 36,
+   "have": 75,
    "title": "Servants Of Knowledge"
   },
   {
@@ -151,7 +151,7 @@
   {
    "id": "fav-www_jupiter2saturn_com",
    "n": 71,
-   "have": 70,
+   "have": 71,
    "title": "www.jupiter2saturn.com Favorites"
   },
   {
@@ -229,7 +229,7 @@
   {
    "id": "community",
    "n": 49,
-   "have": 46
+   "have": 49
   },
   {
    "id": "uni-ol",
@@ -246,7 +246,7 @@
   {
    "id": "booksbylanguage_hindi",
    "n": 43,
-   "have": 30,
+   "have": 42,
    "title": "Hindi : Books by Language"
   },
   {
@@ -257,8 +257,8 @@
   },
   {
    "id": "fav-ramap",
-   "n": 37,
-   "have": 32,
+   "n": 36,
+   "have": 36,
    "title": "RamaP Favorites"
   },
   {
@@ -282,7 +282,7 @@
   {
    "id": "fav-awanish_upadhyay",
    "n": 33,
-   "have": 30,
+   "have": 33,
    "title": "Awanish Upadhyay Favorites"
   },
   {
@@ -306,7 +306,7 @@
   {
    "id": "koviloorandavarlibrary",
    "n": 32,
-   "have": 0,
+   "have": 32,
    "title": "Koviloor Andavar Library"
   },
   {
@@ -323,31 +323,31 @@
   {
    "id": "journals",
    "n": 31,
-   "have": 31,
+   "have": 27,
    "title": "Journals"
   },
   {
    "id": "fav-gfdsa4800",
    "n": 31,
-   "have": 30,
+   "have": 31,
    "title": "gfdsa4800 Favorites"
   },
   {
    "id": "fav-jahanzeb_shah",
    "n": 26,
-   "have": 26,
+   "have": 25,
    "title": "JAHANZEB SHAH Favorites"
   },
   {
    "id": "shodhgangotri",
    "n": 26,
-   "have": 26,
+   "have": 16,
    "title": "Shodhgangotri"
   },
   {
    "id": "fav-pat_indie",
    "n": 25,
-   "have": 24,
+   "have": 25,
    "title": "Pat.indie Favorites"
   },
   {
@@ -377,7 +377,7 @@
   {
    "id": "keralalegislature",
    "n": 25,
-   "have": 12,
+   "have": 11,
    "title": "Documents from the Kerala Legislature"
   },
   {
@@ -395,7 +395,7 @@
   {
    "id": "folkscanomy",
    "n": 23,
-   "have": 22,
+   "have": 23,
    "title": "Folkscanomy: A Library of Books"
   },
   {
@@ -419,7 +419,7 @@
   {
    "id": "fav-navendur",
    "n": 22,
-   "have": 18,
+   "have": 22,
    "title": "Navendur Favorites"
   },
   {
@@ -431,7 +431,7 @@
   {
    "id": "fav-prashant101094",
    "n": 21,
-   "have": 20,
+   "have": 21,
    "title": "Prashant101094 Favorites"
   },
   {
@@ -479,7 +479,7 @@
   {
    "id": "booksbylanguage_tamil",
    "n": 17,
-   "have": 15,
+   "have": 17,
    "title": "Tamil : Books by Language"
   },
   {
@@ -503,7 +503,7 @@
   {
    "id": "shodhganga",
    "n": 17,
-   "have": 17,
+   "have": 9,
    "title": "Shodhganga"
   },
   {
@@ -533,13 +533,13 @@
   {
    "id": "fav-pb2012",
    "n": 15,
-   "have": 12,
+   "have": 15,
    "title": "pb2012 Favorites"
   },
   {
    "id": "AzimPremjiUniversity",
    "n": 15,
-   "have": 0,
+   "have": 15,
    "title": "Azim Premji University"
   },
   {
@@ -551,7 +551,7 @@
   {
    "id": "fav-meenakshi_sundaram",
    "n": 14,
-   "have": 8,
+   "have": 14,
    "title": "meenakshi sundaram Favorites"
   },
   {
@@ -652,7 +652,7 @@
   {
    "id": "IJTSRD",
    "n": 10,
-   "have": 10,
+   "have": 7,
    "title": "International Journal of Trend in Scientific Research and Development"
   },
   {
@@ -664,7 +664,7 @@
   {
    "id": "fav-sureshpal360",
    "n": 10,
-   "have": 7,
+   "have": 10,
    "title": "sureshpal360 Favorites"
   },
   {
@@ -676,7 +676,7 @@
   {
    "id": "tamil-nadu-legislature",
    "n": 10,
-   "have": 10,
+   "have": 8,
    "title": "Documents from the Madras Presidency and Tamil Nadu Legislature"
   },
   {
@@ -700,19 +700,19 @@
   {
    "id": "fav-sairaga",
    "n": 10,
-   "have": 9,
+   "have": 10,
    "title": "sairaga Favorites"
   },
   {
    "id": "fav-laichar",
    "n": 9,
-   "have": 8,
+   "have": 9,
    "title": "laichar Favorites"
   },
   {
    "id": "Vishwakonkani",
    "n": 9,
-   "have": 7,
+   "have": 9,
    "title": "Vishwakonkani"
   },
   {
@@ -736,7 +736,7 @@
   {
    "id": "fav-rohit_soni214",
    "n": 9,
-   "have": 8,
+   "have": 9,
    "title": "Rohit Soni214 Favorites"
   },
   {
@@ -748,13 +748,13 @@
   {
    "id": "fav-bivas_ghosh671",
    "n": 9,
-   "have": 8,
+   "have": 9,
    "title": "Bivas Ghosh671 Favorites"
   },
   {
    "id": "fav-nirmal_pitchai",
    "n": 9,
-   "have": 8,
+   "have": 9,
    "title": "nirmal.pitchai Favorites"
   },
   {
@@ -784,7 +784,7 @@
   {
    "id": "fav-balachandar1976",
    "n": 8,
-   "have": 1,
+   "have": 8,
    "title": "BALACHANDAR1976 Favorites"
   },
   {
@@ -802,12 +802,12 @@
   {
    "id": "fav-hemendrakumar_rai",
    "n": 8,
-   "have": 2
+   "have": 7
   },
   {
    "id": "fav-madanrediff",
    "n": 8,
-   "have": 6,
+   "have": 8,
    "title": "Madanrediff Favorites"
   },
   {
@@ -831,7 +831,7 @@
   {
    "id": "RojaMuthiah",
    "n": 8,
-   "have": 6,
+   "have": 8,
    "title": "Roja Muthiah Research Library"
   },
   {
@@ -885,7 +885,7 @@
   {
    "id": "booksbylanguage_bengali",
    "n": 7,
-   "have": 2,
+   "have": 7,
    "title": "Bengali : Books by Language"
   },
   {
@@ -915,7 +915,7 @@
   {
    "id": "fav-nagaraj_madarkal",
    "n": 7,
-   "have": 1,
+   "have": 7,
    "title": "Nagaraj Madarkal Favorites"
   },
   {
@@ -962,19 +962,19 @@
   {
    "id": "fav-rajk1223",
    "n": 6,
-   "have": 5,
+   "have": 6,
    "title": "RajK1223 Favorites"
   },
   {
    "id": "fav-ambekar_dinesh",
    "n": 6,
-   "have": 5,
+   "have": 6,
    "title": "Ambekar Dinesh Favorites"
   },
   {
    "id": "fav-d_vilas_rao193",
    "n": 6,
-   "have": 5,
+   "have": 6,
    "title": "D Vilas Rao193 Favorites"
   },
   {
@@ -992,13 +992,13 @@
   {
    "id": "folkscanomy_miscellaneous",
    "n": 6,
-   "have": 5,
+   "have": 6,
    "title": "Folkscanomy Miscellaneous"
   },
   {
    "id": "fav-srinivasa_gopalan_v",
    "n": 6,
-   "have": 2,
+   "have": 6,
    "title": "Srinivasa Gopalan.V Favorites"
   },
   {
@@ -1088,13 +1088,13 @@
   {
    "id": "fav-josh69",
    "n": 5,
-   "have": 4,
+   "have": 5,
    "title": "Josh69 Favorites"
   },
   {
    "id": "fav-desertdestiny",
    "n": 5,
-   "have": 3,
+   "have": 5,
    "title": "desertdestiny Favorites"
   },
   {
@@ -1148,7 +1148,7 @@
   {
    "id": "fav-h_k_rai",
    "n": 5,
-   "have": 1,
+   "have": 4,
    "title": "H.k. Rai Favorites"
   },
   {
@@ -1279,7 +1279,7 @@
   {
    "id": "KannadaUniversity",
    "n": 5,
-   "have": 3,
+   "have": 5,
    "title": "Kannada University, Hampi | ಕನ್ನಡ ವಿಶ್ವವಿದ್ಯಾಲಯ, ಹಂಪಿ"
   },
   {
