@@ -69,3 +69,5 @@ main .toolbar .chip { flex: none; }
   .rail button { width: 160px; height: 104px; }
   .tr-name { display: none; }
 }
+.detail .share { color: var(--mute); }
+.detail > .chip { display: inline-flex; align-items: center; text-decoration: none; margin-top: 6px; }

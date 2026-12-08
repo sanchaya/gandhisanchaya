@@ -1,0 +1,23 @@
+name: On this day with Gandhi
+on:
+  schedule:
+    - cron: '35 18 * * *' # just after midnight in India: the feeds move to the new day
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/today.mjs, data/milestones.json]
+permissions:
+  contents: write
+concurrency: today
+jobs:
+  today:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node test/today.test.mjs
+      - run: node scripts/today.mjs
+      - name: Commit the day files and feeds if they changed
+        run: scripts/commit.sh "Update On this day" data/days feed.xml feed.json
