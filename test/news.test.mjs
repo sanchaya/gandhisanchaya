@@ -7,6 +7,8 @@ assert.equal(day('20261208T103000Z'), '2026-12-08');
 assert.equal(day('1930-03-12'), '1930-03-12');
 assert.equal(day('1930'), '1930');
 assert.equal(day(''), undefined);
+assert.equal(day('Le Temps 12'), undefined, 'no guessing');
+assert.equal(day('Dziennik 1937.04.04 R.79'), '1937-04-04');
 
 // Other Gandhis, the jobs scheme and MG Road stay out of today's news, not out of old papers
 assert.equal(newsItem({ t: 'Rahul Gandhi at rally', u: 'https://n.in/1' }, now), null);
@@ -15,7 +17,10 @@ assert.equal(newsItem({ t: 'Traffic on MG Road', u: 'https://n.in/3' }, now), nu
 assert.equal(newsItem({ t: 'राहुल गांधी ने कहा', u: 'https://n.in/4' }, now), null);
 assert.equal(newsItem({ t: 'Gandhi and Sanjay', u: 'https://n.in/5' }, old).h, 1);
 assert.equal(newsItem({ t: 'x', u: 'javascript:alert(1)' }, now), null);
-assert.deepEqual(newsItem({ t: 'Sabarmati Ashram reopens', u: 'https://n.in/6' }, now, '2026-12-08'), { t: 'Sabarmati Ashram reopens', u: 'https://n.in/6', k: 'news', d: '2026-12-08', y: 2026 });
+assert.equal(newsItem({ t: 'Om Birla inaugurates batch', u: 'https://n.in/7' }, now), null, 'headline must name Gandhi');
+assert.equal(newsItem({ t: 'महात्मा गांधी स्कूल में शिविर', u: 'https://n.in/8' }, now), null, 'named-after places are not news about him');
+assert.ok(newsItem({ t: 'ಗಾಂಧೀಜಿ ಕನಸಿನ ಗ್ರಾಮ ಸ್ವರಾಜ್ಯ', u: 'https://n.in/9' }, now));
+assert.deepEqual(newsItem({ t: 'Gandhi’s Sabarmati Ashram reopens', u: 'https://n.in/6' }, now, '2026-12-08'), { t: 'Gandhi’s Sabarmati Ashram reopens', u: 'https://n.in/6', k: 'news', d: '2026-12-08', y: 2026 });
 
 const rss = `<rss><channel><title>x</title><item><title><![CDATA[Gandhi Jayanti &amp; peace march - The Hindu]]></title><link>https://news.google.com/rss/articles/ABC?oc=5</link><pubDate>Sun, 07 Dec 2026 10:00:00 GMT</pubDate><source url="https://www.thehindu.com">The Hindu</source></item><item><title>Sonia Gandhi speaks - X</title><link>https://n.in/s</link></item></channel></rss>`;
 assert.deepEqual(rssItems(rss, { l: 'en' }), [{ t: 'Gandhi Jayanti & peace march', u: 'https://news.google.com/rss/articles/ABC?oc=5', k: 'news', c: 'The Hindu', l: 'English', d: '2026-12-07', y: 2026 }]);
@@ -23,21 +28,21 @@ assert.deepEqual(rssItems(rss, { l: 'en' }), [{ t: 'Gandhi Jayanti & peace march
 assert.deepEqual(gdeltItems({ articles: [{ url: 'https://lemonde.fr/a', title: 'Gandhi, la non-violence', seendate: '20261208T103000Z', socialimage: '', domain: 'lemonde.fr', language: 'French', sourcecountry: 'France' }] }, {}),
   [{ t: 'Gandhi, la non-violence', u: 'https://lemonde.fr/a', k: 'news', c: 'lemonde.fr · France', l: 'French', d: '2026-12-08', y: 2026 }]);
 
-assert.deepEqual(locItems({ results: [{ title: 'Evening star. March 12, 1930, Page 2', url: 'https://www.loc.gov/resource/sn83045462/1930-03-12/ed-1/?sp=2', date: '1930-03-12', partof_title: ['Evening star'], language: ['english'], image_url: ['//tile.loc.gov/x.jpg'] }] }, old),
+assert.deepEqual(locItems({ results: [{ title: 'Image 2 of Evening star. March 12, 1930, Page 2', url: 'https://www.loc.gov/resource/sn83045462/1930-03-12/ed-1/?sp=2', date: '1930-03-12', partof_title: ['Evening star'], language: ['english'], image_url: ['//tile.loc.gov/x.jpg'] }] }, old),
   [{ t: 'Evening star. March 12, 1930, Page 2', u: 'https://www.loc.gov/resource/sn83045462/1930-03-12/ed-1/?sp=2', k: 'news', i: 'https://tile.loc.gov/x.jpg', c: 'Evening star', l: 'English', d: '1930-03-12', y: 1930, h: 1 }]);
 
 const sru = `<srw:searchRetrieveResponse><srw:records><srw:record><srw:recordData><oai_dc:dc><dc:date>1931-09-12</dc:date><dc:identifier>https://gallica.bnf.fr/ark:/12148/bpt6k1</dc:identifier><dc:language>fre</dc:language><dc:title>Le Petit Parisien</dc:title></oai_dc:dc></srw:recordData></srw:record></srw:records></srw:searchRetrieveResponse>`;
 assert.deepEqual(gallicaItems(sru, old), [{ t: 'Le Petit Parisien', u: 'https://gallica.bnf.fr/ark:/12148/bpt6k1', k: 'news', i: 'https://gallica.bnf.fr/ark:/12148/bpt6k1.thumbnail', l: 'French', d: '1931-09-12', y: 1931, h: 1 }]);
 
-assert.equal(europeanaItems({ items: [{ title: ['Neue Freie Presse'], guid: 'https://www.europeana.eu/item/9200300/x', year: ['1931'], language: ['de'], dataProvider: ['ÖNB'] }] }, old)[0].l, 'German');
+assert.equal(europeanaItems({ items: [{ title: ['Neue Freie Presse 1931.04.04'], guid: 'https://www.europeana.eu/item/9200300/x', language: ['de'], dataProvider: ['ÖNB'] }] }, old)[0].d, '1931-04-04', 'date from the title when none is given');
 
 // Build: today's news piles up and ages out; duplicate headlines collapse; old papers are replaced or kept on failure
 const srcs = [{ id: 'a', name: 'A' }, { id: 'b', name: 'B' }, { id: 'o', name: 'O', old: true }];
 const prev = { items: [
-  { t: 'Earlier story', u: 'https://x/1', k: 'news', d: '2026-12-01', s: 'a' },
-  { t: 'Stale story', u: 'https://x/2', k: 'news', d: '2026-09-01', s: 'a' },
+  { t: 'Earlier Gandhi story', u: 'https://x/1', k: 'news', d: '2026-12-01', s: 'a' },
+  { t: 'Stale Gandhi story', u: 'https://x/2', k: 'news', d: '2026-09-01', s: 'a' },
   { t: 'Paper 1931', u: 'https://x/o', k: 'news', d: '1931', h: 1, s: 'o' }] };
-const out = build(srcs, { a: [{ t: 'New story', u: 'https://x/3', k: 'news', d: '2026-12-08' }], b: [{ t: 'new STORY', u: 'https://y/3', k: 'news', d: '2026-12-08' }], o: new Error('HTTP 503') }, prev, Date.parse('2026-12-08'));
+const out = build(srcs, { a: [{ t: 'New Gandhi story', u: 'https://x/3', k: 'news', d: '2026-12-08' }], b: [{ t: 'new GANDHI story', u: 'https://y/3', k: 'news', d: '2026-12-08' }], o: new Error('HTTP 503') }, prev, Date.parse('2026-12-08'));
 assert.deepEqual(out.items.map(i => i.u), ['https://x/3', 'https://x/1', 'https://x/o']);
 assert.deepEqual(out.sources.map(s => [s.id, s.n, s.ok]), [['a', 2, true], ['b', 0, true], ['o', 1, false]]);
 console.log('ok');

@@ -10,19 +10,23 @@ const KEEP_DAYS = 60, KEEP = 2000;
 const first = v => (Array.isArray(v) ? v[0] : v);
 // Headlines that name Gandhi but are about other Gandhis, the rural jobs scheme or MG Road.
 const OFF = /\b(rahul|sonia|priyanka|indira|rajiv|varun|maneka|sanjay|feroze)\b|nrega|\bm\.?\s?g\.? road\b|gandhi road|employment guarantee|राहुल|सोनिया|प्रियंका|इंदिरा|राजीव|मनरेगा|ರಾಹುಲ್|ಸೋನಿಯಾ|ಪ್ರಿಯಾಂಕಾ|ಇಂದಿರಾ|ರಾಜೀವ್|ನರೇಗಾ/i;
+// Feeds match words anywhere in a story, so a headline must itself name Gandhi, and not only a place or school named after him.
+const MUST = /gandhi|गांधी|गाँधी|ಗಾಂಧಿ|ಗಾಂಧೀ|காந்தி|గాంధీ|ഗാന്ധി|ગાંધી|গান্ধী|ਗਾਂਧੀ|گاندھی|ガンジー|ガンディー/i;
+const NAMED = /gandhi (school|college|university|hospital|colony|nagar|road|marg|stadium|institute|medical|vidyalaya)|गांधी (स्कूल|कॉलोनी|विश्वविद्यालय|केंद्रीय|अस्पताल|मार्ग|नगर|संस्थान|शिक्षण|कॉलेज|चौक|विद्यालय|स्टेडियम|सेतु)/i;
 
 // Any date a source gives, as YYYY-MM-DD (or YYYY when only the year is known).
 export function day(v) {
   const s = text(first(v));
-  if (/^\d{4}$/.test(s)) return s;
-  const m = /^(\d{4})(\d\d)(\d\d)T/.exec(s), t = m ? Date.UTC(m[1], m[2] - 1, m[3]) : Date.parse(s);
+  const m = /^(\d{4})(\d\d)(\d\d)T/.exec(s) || /\b(1[89]\d\d|20\d\d)[.-](\d\d)[.-](\d\d)\b/.exec(s);
+  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  const t = /^[A-Z][a-z]{2}, \d/.test(s) ? Date.parse(s) : NaN; // RFC 822 (RSS); Date.parse guesses wildly on other text
   return Number.isNaN(t) ? /\b(1[89]\d\d|20\d\d)\b/.exec(s)?.[1] : new Date(t).toISOString().slice(0, 10);
 }
 
 // o: { t, u, d, c (publisher), l, i }. Returns a catalogue item of kind "news" with d (date), h: 1 if historical.
 export function newsItem(o, src, today = new Date().toISOString().slice(0, 10)) {
   const it = item({ t: o.t, u: o.u, c: o.c, l: o.l, i: o.i });
-  if (!it || (!src.old && OFF.test(it.t))) return null;
+  if (!it || (!src.old && (OFF.test(it.t) || !MUST.test(it.t) || NAMED.test(it.t)))) return null;
   const d = day(o.d) || (src.old ? undefined : today);
   return { ...it, k: 'news', ...(d && { d, y: +d.slice(0, 4) }), ...(src.old && { h: 1 }) };
 }
@@ -47,7 +51,7 @@ const gdelt = async src => gdeltItems(await get(`https://api.gdeltproject.org/ap
 
 // Library of Congress, Chronicling America (US newspapers). src: { q, from, to, max }
 export const locItems = (j, src) => (j.results || []).map(r => newsItem({
-  t: r.title, u: r.url || r.id, d: r.date, c: r.partof_title, l: r.language, i: String(first(r.image_url) || '').replace(/^\/\//, 'https://'),
+  t: String(r.title || '').replace(/^Image \d+ of /, ''), u: r.url || r.id, d: r.date, c: r.partof_title, l: r.language, i: String(first(r.image_url) || '').replace(/^\/\//, 'https://'),
 }, src)).filter(Boolean);
 async function loc(src) {
   const out = [], max = src.max || 300;
@@ -80,7 +84,7 @@ async function gallica(src) {
 
 // Europeana newspapers. src: { q, max }. A free key in EUROPEANA_KEY lifts the shared demo key's limits.
 export const europeanaItems = (j, src) => (j.items || []).map(x => newsItem({
-  t: first(x.title), u: x.guid, d: first(x.year), c: first(x.dataProvider), l: first(x.language), i: first(x.edmPreview),
+  t: first(x.title), u: x.guid, d: first(x.year) || first(x.title), c: first(x.dataProvider), l: first(x.language), i: first(x.edmPreview),
 }, src)).filter(Boolean);
 async function europeana(src) {
   const out = [], max = src.max || 200;
