@@ -51,8 +51,7 @@
 
 <script type="module">
 import { t, apply, switcher } from './i18n/i18n.js';
-// shortcut: no email yet; set it here and the "without GitHub" line appears
-const EMAIL = '';
+const EMAIL = 'omshivaprakash@gmail.com'; // takedown requests from people without GitHub
 apply(); switcher();
 document.title = t('takedown_title');
 if (EMAIL) { const li = document.getElementById('byemail'); li.innerHTML = t('takedown_how_email', { email: EMAIL }); li.hidden = false; }
