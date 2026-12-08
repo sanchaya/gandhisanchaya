@@ -94,7 +94,7 @@ Each workflow writes only its own files and commits through `scripts/commit.sh`,
 
 ## Places to visit
 
-The home map's "Places to visit" layer shows Gandhian ashrams, museums, archives and memorials. `data/visit-places.json` lists each by its English Wikipedia article and kind (`ashram`, `museum`, `archive`, `memorial`). `scripts/visit.mjs` (Action `visit.yml`, weekly and when the list changes) reads each one from Wikidata (names and descriptions in English, Kannada and Hindi, location, photo, website, Wikipedia links) into `data/visit.json`. To add a place, add a line to the list; a place whose Wikidata item has no location is skipped and named in the run log. Test: `node test/visit.test.mjs`.
+The home map's "Places to visit" layer shows Gandhian ashrams, museums, archives and memorials. `data/visit-places.json` lists each by its English Wikipedia article and kind (`ashram`, `museum`, `archive`, `memorial`). `scripts/visit.mjs` (Action `visit.yml`, weekly and when the list changes) reads each one from Wikidata (names and descriptions in English, Kannada and Hindi, location, photo, website, Wikipedia links) into `data/visit.json`, then adds every Gandhi statue, memorial, museum, monument, park and garden in the world that Wikidata has with a location (things that commemorate Gandhi, statues that depict him, and memorials, museums, parks and gardens named after him). The map can show all of them or one kind at a time. To add a place, add a line to the list; a place whose Wikidata item has no location is skipped and named in the run log. Test: `node test/visit.test.mjs`.
 
 ## Index a collection
 
