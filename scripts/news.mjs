@@ -10,7 +10,7 @@ import { merge } from './harvest.mjs';
 const KEEP_DAYS = 60, KEEP = 2000;
 const first = v => (Array.isArray(v) ? v[0] : v);
 // Headlines that name Gandhi but are about other Gandhis, the rural jobs scheme or MG Road.
-const OFF = /\b(rahul|sonia|priyanka|indira|rajiv|varun|maneka|sanjay|feroze)\b|nrega|\bm\.?\s?g\.? road\b|gandhi road|employment guarantee|राहुल|सोनिया|प्रियंका|इंदिरा|राजीव|मनरेगा|ರಾಹುಲ್|ಸೋನಿಯಾ|ಪ್ರಿಯಾಂಕಾ|ಇಂದಿರಾ|ರಾಜೀವ್|ನರೇಗಾ/i;
+const OFF = /\b(rahul|sonia|priyanka|indira|rajiv|varun|maneka|sanjay|feroze)\b|nrega|\bm\.?\s?g\.? road\b|gandhi road|employment guarantee|राहुल|सोनिया|प्रियंका|इंदिरा|राजीव|मनरेगा|ರಾಹುಲ್|ಸೋನಿಯಾ|ಪ್ರಿಯಾಂಕಾ|ಇಂದಿರಾ|ರಾಜೀವ್|ನರೇಗಾ|ராகுல்|சோனியா|பிரியங்கா|இந்திரா|ராஜீவ்|రాహుల్|సోనియా|ప్రియాంక|ఇందిరా|రాజీవ్|രാഹുൽ|സോണിയ|പ്രിയങ്ക|ഇന്ദിര|രാജീവ്|রাহুল|সোনিয়া|প্রিয়াঙ্কা|ইন্দিরা|রাজীব|રાહુલ|સોનિયા|પ્રિયંકા|ઇન્દિરા|રાજીવ|ਰਾਹੁਲ|ਸੋਨੀਆ|ਪ੍ਰਿਯੰਕਾ|ਇੰਦਰਾ|ਰਾਜੀਵ|راہول|سونیا|پریانکا|اندرا|راجیو/i;
 // Feeds match words anywhere in a story, so a headline must itself name Gandhi, and not only a place or school named after him.
 const MUST = /gandhi|गांधी|गाँधी|ಗಾಂಧಿ|ಗಾಂಧೀ|காந்தி|గాంధీ|ഗാന്ധി|ગાંધી|গান্ধী|ਗਾਂਧੀ|گاندھی|ガンジー|ガンディー/i;
 const NAMED = /gandhi (school|college|university|hospital|colony|nagar|road|marg|stadium|institute|medical|vidyalaya)|गांधी (स्कूल|कॉलोनी|विश्वविद्यालय|केंद्रीय|अस्पताल|मार्ग|नगर|संस्थान|शिक्षण|कॉलेज|चौक|विद्यालय|स्टेडियम|सेतु)/i;

@@ -15,6 +15,7 @@ assert.equal(newsItem({ t: 'Rahul Gandhi at rally', u: 'https://n.in/1' }, now),
 assert.equal(newsItem({ t: 'MGNREGA funds released', u: 'https://n.in/2' }, now), null);
 assert.equal(newsItem({ t: 'Traffic on MG Road', u: 'https://n.in/3' }, now), null);
 assert.equal(newsItem({ t: 'राहुल गांधी ने कहा', u: 'https://n.in/4' }, now), null);
+assert.equal(newsItem({ t: 'ராகுல் காந்தி மீதான வழக்கு', u: 'https://n.in/4t' }, now), null);
 assert.equal(newsItem({ t: 'Gandhi and Sanjay', u: 'https://n.in/5' }, old).h, 1);
 assert.equal(newsItem({ t: 'x', u: 'javascript:alert(1)' }, now), null);
 assert.equal(newsItem({ t: 'Om Birla inaugurates batch', u: 'https://n.in/7' }, now), null, 'headline must name Gandhi');
