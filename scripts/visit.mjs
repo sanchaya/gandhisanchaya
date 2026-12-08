@@ -33,9 +33,9 @@ const KIND = { Q179700: 'statue', Q860861: 'statue', Q241045: 'statue', Q33506: 
 export const SPARQL = `SELECT ?item (SAMPLE(?c) AS ?coord) (SAMPLE(?k) AS ?kind) (SAMPLE(?img) AS ?image) (SAMPLE(?web) AS ?site)
   (SAMPLE(?en) AS ?name_en) (SAMPLE(?kn) AS ?name_kn) (SAMPLE(?hi) AS ?name_hi) (SAMPLE(?den) AS ?about_en) (SAMPLE(?dkn) AS ?about_kn) (SAMPLE(?dhi) AS ?about_hi) (SAMPLE(?wen) AS ?wiki_en) WHERE {
   { ?item wdt:P547 wd:Q1001 } UNION { ?item wdt:P180 wd:Q1001 }
-  UNION { ?item wdt:P138 wd:Q1001 . VALUES ?k0 { ${Object.keys(KIND).map(q => 'wd:' + q).join(' ')} } ?item wdt:P31/wdt:P279* ?k0 }
+  UNION { ?item wdt:P138 wd:Q1001 . VALUES ?k0 { ${Object.keys(KIND).map(q => 'wd:' + q).join(' ')} } ?item wdt:P31/wdt:P279? ?k0 }
   ?item wdt:P625 ?c .
-  OPTIONAL { VALUES ?k { ${Object.keys(KIND).map(q => 'wd:' + q).join(' ')} } ?item wdt:P31/wdt:P279* ?k }
+  OPTIONAL { VALUES ?k { ${Object.keys(KIND).map(q => 'wd:' + q).join(' ')} } ?item wdt:P31/wdt:P279? ?k }
   OPTIONAL { ?item wdt:P18 ?img } OPTIONAL { ?item wdt:P856 ?web }
   OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en) = "en") } OPTIONAL { ?item rdfs:label ?kn FILTER(LANG(?kn) = "kn") } OPTIONAL { ?item rdfs:label ?hi FILTER(LANG(?hi) = "hi") }
   OPTIONAL { ?item schema:description ?den FILTER(LANG(?den) = "en") } OPTIONAL { ?item schema:description ?dkn FILTER(LANG(?dkn) = "kn") } OPTIONAL { ?item schema:description ?dhi FILTER(LANG(?dhi) = "hi") }
@@ -66,13 +66,22 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     } catch (err) { console.log(`${entry.wiki}: FAILED ${err.message}`); }
   }
   const listed = out.length;
-  try {
+  // Retry once: the query endpoint times out now and then. On failure keep last week's worldwide places.
+  for (let attempt = 1; attempt <= 2; attempt++) try {
     const r = await fetch(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(SPARQL)}`, { headers: { 'user-agent': UA, accept: 'application/sparql-results+json' }, signal: AbortSignal.timeout(120000) });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const seen = new Set(out.map(p => p.id));
     for (const row of (await r.json()).results.bindings) { const p = fromRow(row); if (p && !seen.has(p.id)) { seen.add(p.id); out.push(p); } }
     console.log(`worldwide from Wikidata: ${out.length - listed} more`);
-  } catch (err) { console.log(`worldwide query FAILED ${err.message}`); }
+    break;
+  } catch (err) {
+    console.log(`worldwide query FAILED ${err.message}`);
+    if (attempt === 2) {
+      const ids = new Set(out.map(p => p.id)), named = new Set(list.map(e => e.wiki));
+      const old = JSON.parse(await readFile('data/visit.json', 'utf8').catch(() => '[]')).filter(p => !ids.has(p.id) && !named.has(p.name?.en));
+      out.push(...old); console.log(`kept ${old.length} worldwide places from the last run`);
+    }
+  }
   if (listed < list.length / 2) throw new Error(`only ${out.length} of ${list.length} places read; keeping the old visit.json`);
   await writeFile('data/visit.json', JSON.stringify(out).replace(/\},\{"id"/g, '},\n{"id"') + '\n');
   console.log(`${out.length} of ${list.length} places`);
