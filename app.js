@@ -132,7 +132,7 @@ function card(i) {
 const here = o => o?.[lang] || o?.en || '', region = en => (lang !== 'en' && places[en]?.[lang]) || en;
 function orgFilter(id, level, pool) {
   const keep = $(id).value, by = Object.entries(Object.groupBy(pool, o => o.loc[level])).filter(([k]) => k)
-    .sort((a, b) => region(a[0]).localeCompare(region(b[0]), lang));
+    .sort((a, b) => (level === 0 && (a[0] === 'India') - (b[0] === 'India')) * -1 || region(a[0]).localeCompare(region(b[0]), lang)); // India first
   $(id).replaceChildren(new Option(t(`all_${id}`), ''), ...by.map(([k, l]) => new Option(`${region(k)} (${num(l.length)})`, k)));
   $(id).value = by.some(([k]) => k === keep) ? keep : '';
   $(id).hidden = !by.length;
@@ -164,7 +164,9 @@ function pinOrgs(list) {
   const at = list.filter(([o]) => o.ll);
   for (const [o, li] of at) L.circleMarker(o.ll, { radius: 5, color: '#fff', weight: 1.5, fillColor: '#b3261e', fillOpacity: 1 })
     .bindTooltip(here(o.name)).on('click', () => { li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); li.classList.add('hit'); setTimeout(() => li.classList.remove('hit'), 1600); }).addTo(opins);
-  if (at.length) omap.fitBounds(at.map(([o]) => o.ll), { padding: [24, 24], maxZoom: 9 }); // follows the country, state and district picked
+  // follows the country, state and district picked; with none picked it opens on India, where most organisations are
+  const view = $('country').value ? at : at.filter(([o]) => o.loc[0] === 'India');
+  if (view.length || at.length) omap.fitBounds((view.length ? view : at).map(([o]) => o.ll), { padding: [24, 24], maxZoom: 9 });
 }
 function showOrgs() {
   const n = Object.groupBy(cat.sources, s => s.org);
