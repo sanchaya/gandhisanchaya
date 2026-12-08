@@ -9,6 +9,7 @@ const f = fromWikidata({ id: 'Q1', labels: { en: { value: 'Mahatma' }, hi: { val
 assert.deepEqual(f, { id: 'Q1', name: { en: 'Mahatma', hi: 'महात्मा' }, about: { en: '1968 documentary' }, y: '1968', wiki: 'https://en.wikipedia.org/wiki/Mahatma',
   ia: 'https://archive.org/details/mahatma1968', yt: 'https://www.youtube.com/watch?v=abcdefghijk' });
 assert.equal(fromWikidata({ id: 'Q2', labels: { kn: { value: 'x' } } }), null);
+assert.deepEqual(fromWikidata({ id: 'Q4', labels: { mul: { value: 'Gandhi' }, hi: { value: 'गांधी' } } }).name, { en: 'Gandhi', hi: 'गांधी' });
 const c = fromWikidata({ id: 'Q3', labels: { en: { value: 'Clip' } }, claims: { P10: v('Gandhi at Dandi.webm'), P724: v('bad id/../x') } });
 assert.equal(c.commons, 'https://commons.wikimedia.org/wiki/File:Gandhi_at_Dandi.webm');
 assert.equal(c.ia, undefined, 'odd IA ids are dropped');

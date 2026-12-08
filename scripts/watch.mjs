@@ -24,7 +24,8 @@ export const SPARQL = `SELECT DISTINCT ?item ?series WHERE {
 
 // Pure: a Wikidata entity -> a film or series for the page, or null without an English name.
 export function fromWikidata(e) {
-  const name = tr(e, 'labels', 150);
+  const name = tr(e, 'labels', 150), mul = text(e.labels?.mul?.value).slice(0, 150);
+  if (!name.en && mul) name.en = mul; // Wikidata keeps a name shared by many languages, such as "Gandhi", only under "mul"
   if (!name.en) return null;
   const year = values(e, 'P577').map(v => +/^[+-]?(\d{4})/.exec(v.time)?.[1]).filter(Boolean).sort()[0];
   const ia = values(e, 'P724')[0], commons = values(e, 'P10')[0], yt = values(e, 'P1651')[0];
@@ -67,7 +68,7 @@ const json = async u => JSON.parse(await fetchText(u, 120000));
 
 const cache = new Map();
 async function entities(params) {
-  const q = new URLSearchParams({ action: 'wbgetentities', props: 'labels|descriptions|claims|sitelinks/urls', languages: LANGS.join('|'), sitefilter: 'enwiki', format: 'json', ...params });
+  const q = new URLSearchParams({ action: 'wbgetentities', props: 'labels|descriptions|claims|sitelinks/urls', languages: [...LANGS, 'mul'].join('|'), sitefilter: 'enwiki', format: 'json', ...params });
   const found = Object.values((await json(`https://www.wikidata.org/w/api.php?${q}`)).entities || {}).filter(e => !e.missing && e.id);
   for (const e of found) cache.set(e.id, e);
   return found;
@@ -100,7 +101,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const listed = [];
     for (let i = 0; i < hand.films.length; i += 50) listed.push(...await entities({ sites: 'enwiki', titles: hand.films.slice(i, i + 50).join('|') }));
     const listedTitles = new Set(listed.map(e => e.sitelinks?.enwiki?.title));
-    console.log(`listed films found: ${listed.map(e => `${e.id} ${e.sitelinks?.enwiki?.title}`).join(', ')}`);
     for (const t of hand.films) if (!listedTitles.has(t)) console.log(`film "${t}": not on Wikidata under this English Wikipedia title`);
     const rows = (await json(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(SPARQL)}`)).results.bindings;
     const series = new Set(rows.filter(b => b.series?.value === 'true').map(b => b.item.value.split('/').pop()));
@@ -111,7 +111,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     out.films = all.filter(([id]) => !series.has(id)).map(([, f]) => f).sort(byYear);
     const handWiki = new Set(out.series.map(s => s.url));
     out.wdSeries = all.filter(([id, f]) => series.has(id) && !handWiki.has(f.wiki)).map(([, f]) => f).sort(byYear);
-    console.log(`series ids: ${[...series].join(' ')}`);
     console.log(`Wikidata: ${out.films.length} films (${playable(out.films).length} free to play), ${out.wdSeries.length} series`);
   } catch (err) {
     out.films = old.films || []; out.wdSeries = old.wdSeries || [];
