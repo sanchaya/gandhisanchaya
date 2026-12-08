@@ -1,9 +1,8 @@
 // Gandhi Sanchaya: loads data/catalog.json (built by scripts/harvest.mjs) and lets people browse it.
 // Catalogue text is untrusted, so it only ever goes into the page as text, and links only as http(s).
-import { t, num, date, lang, apply, switcher } from './i18n/i18n.js';
+import { t, num, date, apply, switcher } from './i18n/i18n.js';
 const $ = id => document.getElementById(id);
 const TABS = ['', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
-const NAMES = { en: 'Gandhi Sanchaya', kn: 'ಗಾಂಧಿ ಸಂಚಯ', hi: 'गांधी संचय' };
 const PAGE = 48;
 const safe = u => (/^https:\/\//.test(u || '') ? u : null);
 const fold = s => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -49,11 +48,12 @@ function fillFilters() {
   [$('source').value, $('lang').value] = keep; // a value not in this tab falls back to "All"
 }
 
-// "All" with no search: take turns between kinds, so the first screen shows a bit of everything.
-function interleave(list) {
-  const groups = Object.values(Object.groupBy(list, i => i.k)), out = [];
-  for (let i = 0; out.length < list.length; i++) for (const g of groups) if (g[i]) out.push(g[i]);
-  return out;
+// Home ("All", nothing searched or filtered): one shelf per kind, each with its first few items.
+function shelves() {
+  const by = Object.groupBy(shown, i => i.k);
+  $('shelves').replaceChildren(...TABS.filter(k => by[k]).map(k => el('section', { className: 'shelf' },
+    el('header', {}, el('h2', {}, t(`tab_${k}`), el('small', {}, num(by[k].length))), el('a', { href: '#' + k }, t('see_all') + ' →')),
+    el('ul', { className: 'cards' }, ...by[k].slice(0, 12).map(card)))));
 }
 
 function render() {
@@ -61,15 +61,17 @@ function render() {
   shown = cat.items.filter(i => (!tab || i.k === tab) && (!src || i.s === src) && (!lang || i.l === lang) && words.every(w => i.f.includes(w)));
   if (sort === 'az') shown.sort((a, b) => a.t.localeCompare(b.t));
   else if (sort) { const dir = sort === 'old' ? 1 : -1; shown = shown.filter(i => i.y).sort((a, b) => dir * (a.y - b.y)).concat(shown.filter(i => !i.y)); }
-  else if (!tab && !words.length && !src) shown = interleave(shown);
   const url = new URL(location); words.length ? url.searchParams.set('q', $('q').value.trim()) : url.searchParams.delete('q');
   history.replaceState(null, '', url);
   $('status').textContent = !cat.items.length
     ? t('first_run')
     : t('n_items', { n: num(shown.length) }) + (cat.updated ? ' · ' + t('updated', { date: date(cat.updated) }) : '');
   $('list').replaceChildren();
+  const home = !tab && !words.length && !src && !lang && !sort;
+  $('shelves').hidden = !home;
+  $('list').hidden = home;
   count = 0;
-  more();
+  if (home) { shelves(); $('more').hidden = true; } else more();
 }
 
 function more() {
@@ -113,5 +115,4 @@ $('more').addEventListener('click', more);
 addEventListener('hashchange', route);
 apply();
 switcher();
-$('othernames').textContent = Object.entries(NAMES).filter(([l]) => l !== lang).map(([, n]) => n).join(' · ');
 load();
