@@ -141,6 +141,8 @@ The host organisation will be credited here and in the site footer: set `footer_
 
 ## Licence
 
-The site's design, code, interface text and translations are released under the [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/); see [LICENSE](LICENSE). Reuse and adapt them freely, with credit to Gandhi Sanchaya, a collaborative initiative of Servants of Knowledge and Sanchaya.
+The site's design, interface text and translations are released under the [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/); see [LICENSE](LICENSE). Reuse and adapt them freely, with credit to Gandhi Sanchaya, a collaborative initiative of Servants of Knowledge and Sanchaya.
+
+The code (scripts, workflows, JavaScript and CSS) is under the MIT licence; see [LICENSE-CODE](LICENSE-CODE).
 
 This covers only Gandhi Sanchaya's own work. The books, letters, recordings, films, photographs and stamps it links to belong to their owners and keep their own licences at their sources; check the source before reusing one. `vendor/leaflet` keeps its own BSD-2-Clause licence.
