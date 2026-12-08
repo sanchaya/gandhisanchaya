@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round">
+  <title>Charkha</title>
+  <circle cx="24" cy="28" r="17"/>
+  <circle cx="24" cy="28" r="3" fill="#1a1a1a"/>
+  <path d="M24 11v34M7 28h34M12 16l24 24M36 16 12 40"/>
+  <path d="M24 45 18 58M24 45l6 13M6 58h52"/>
+  <circle cx="52" cy="50" r="4"/>
+  <path d="M41 28 52 46" stroke-width="1" stroke-dasharray="2 2"/>
+</svg>

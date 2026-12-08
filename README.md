@@ -1,0 +1,33 @@
+# Gandhi Sanchaya · गांधी संचय
+
+Gandhian resources from many archives, in one place: books, manuscripts and letters, audio, film, photographs, stamps and articles about Mahatma Gandhi, for citizens, students and researchers. A static site on GitHub Pages; no backend.
+
+- **Browse** by kind of material, search titles and authors, filter by source and language, order by year.
+- **Sources** today: Internet Archive, Wikipedia (English, Hindi, Gujarati, Kannada, Tamil, Marathi, Bengali, Telugu, Malayalam), Wikisource and Wikimedia Commons, plus any collection a Gandhian organisation indexes.
+- **Organisations** lists the ashrams, museums, trusts and archives that keep Gandhi's work, and how many of their items are indexed.
+
+Only the title, a small picture, the year, author and language are shown; every item links to its own page at the source. Nothing is copied.
+
+## How it works
+
+`sources.json` lists every source. A GitHub Action (`.github/workflows/harvest.yml`) runs `scripts/harvest.mjs` every day and whenever `sources.json` changes. It reads each source and writes `data/catalog.json`, which the page loads. A source that fails is marked "not responding" on the Organisations tab and keeps its last items until it recovers.
+
+Source kinds (`scripts/sources.mjs`):
+
+| kind | reads | fields |
+|------|-------|--------|
+| `ia` | Internet Archive advanced search | `q` (search query) |
+| `wiki` | any MediaWiki: Wikipedia, Wikisource, Commons | `site`, and one of `search`, `category`, `links`; `ns: 6` for Commons files |
+| `list` | an organisation's CSV or JSON list | `url`; columns `title,url,type,year,creator,language,thumbnail` |
+
+Every source also has `id`, `name`, `org`, `home`, optional `type` (`book, manuscript, audio, video, photo, stamp, article, other`) and `max`. Source data is treated as untrusted: text is stripped to plain text, links must be `http(s)`, and the page renders everything as text.
+
+## Index a collection
+
+Gandhian organisations open an [Index your collection](https://github.com/sanchaya/gandhisanchaya/issues/new?template=add-collection.yml) issue. The `add-collection.yml` workflow validates it, reads the collection once, adds it to `sources.json` and the organisation to `orgs.json`, replies and closes the issue. To remove a source, delete its line from `sources.json`.
+
+To add an organisation that has no collection to index yet, add a line to `orgs.json`.
+
+Run locally: `node scripts/harvest.mjs && python3 -m http.server`, then open http://localhost:8000. Gather only some sources: `node scripts/harvest.mjs wp-en ia-cwmg`. Test: `node test/harvest.test.mjs` (Node 22).
+
+© [Sanchaya](https://sanchaya.org) and [Sanchi Foundation](https://sanchifoundation.org)

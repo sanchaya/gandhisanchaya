@@ -1,0 +1,78 @@
+/* White, ink and khadi: the look of sanchaya/gandhi, with the tab layout of the other Sanchaya sites. */
+:root { --ink:#1a1a1a; --mute:#6b6b6b; --line:#e8e8e8; --soft:#f6f5f1; --serif:'Noto Serif','Noto Serif Devanagari',Georgia,serif; --mono:'JetBrains Mono',ui-monospace,monospace; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 70px; }
+body { margin: 0; background: #fff; color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans", "Nirmala UI", sans-serif; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, .cards a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 8px 14px; border: 1px solid var(--ink); z-index: 20; }
+.skip:focus { left: 8px; }
+.rule { height: 3px; background: var(--ink); }
+
+.top { max-width: 1180px; margin: 0 auto; padding: 22px 20px 14px; text-align: center; }
+.brand { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
+.brand .name { display: block; font: 700 2.1rem/1.1 var(--serif); letter-spacing: .01em; }
+.brand .deva { display: block; font: 500 1.05rem/1.4 'Noto Serif Devanagari', var(--serif); color: var(--mute); text-align: left; }
+.eyebrow { font: 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin: 12px 0 0; }
+.quote { font: italic 1rem var(--serif); margin: 6px 0 0; }
+.quote span { font-style: normal; color: var(--mute); font-size: .85rem; }
+
+.tabs { position: sticky; top: 0; z-index: 10; background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  display: flex; gap: 2px; overflow-x: auto; justify-content: safe center; padding: 0 12px; scrollbar-width: none; }
+.tabs a { flex: none; padding: 11px 14px 9px; text-decoration: none; color: var(--mute); border-bottom: 2px solid transparent; font-size: .95rem; text-align: center; }
+.tabs a small { display: block; font: 10.5px var(--mono); opacity: .8; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 18px 20px 40px; }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; max-width: 900px; margin: 0 auto; }
+.toolbar input, .toolbar select { font: inherit; font-size: .92rem; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); min-height: 40px; }
+.toolbar input { flex: 1 1 260px; min-width: 0; }
+.toolbar select { flex: 0 1 auto; max-width: 240px; }
+.toolbar input:focus, .toolbar select:focus { border-color: #999; outline: none; box-shadow: 0 0 0 2px #e4e4e4; }
+.status { text-align: center; font: 12px var(--mono); color: var(--mute); margin: 10px 0 0; }
+
+.cards { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 28px 22px; outline: none; }
+.card { min-width: 0; }
+.cover { display: block; aspect-ratio: 3 / 4; background: var(--soft); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; position: relative; }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(.15); }
+.cover.wide { aspect-ratio: 4 / 3; }
+.cover .ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 14px; text-align: center; font: 600 .9rem/1.35 var(--serif); color: var(--mute); }
+.card h3 { font: 600 .96rem/1.4 var(--serif); margin: 10px 0 2px; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card h3 a { text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.meta { margin: 0; color: var(--mute); font-size: .8rem; overflow-wrap: anywhere; }
+.tag { display: inline-block; font: 10.5px var(--mono); text-transform: uppercase; letter-spacing: .06em; border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; margin-right: 4px; }
+.more { text-align: center; margin: 28px 0 0; }
+.btn { padding: 9px 20px; border: 1px solid var(--ink); border-radius: 999px; background: #fff; font: inherit; font-size: .92rem; cursor: pointer; color: var(--ink); min-height: 44px; }
+.btn:hover { background: var(--ink); color: #fff; }
+
+h2 { font: 700 1.35rem var(--serif); margin: 26px 0 4px; }
+.lede { color: var(--mute); margin: 0 0 14px; max-width: 760px; }
+.orgs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.orgs li { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: #fff; }
+.orgs h3 { font: 600 1rem var(--serif); margin: 0 0 2px; }
+.orgs p { margin: 4px 0 0; font-size: .88rem; color: var(--mute); }
+.srcs { list-style: none; padding: 0; margin: 0; columns: 2 340px; column-gap: 28px; }
+.srcs li { break-inside: avoid; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: .9rem; display: flex; justify-content: space-between; gap: 10px; }
+.srcs .n { font: 12px var(--mono); color: var(--mute); white-space: nowrap; }
+.srcs .bad { color: var(--ink); text-decoration: underline dotted; }
+.prose { max-width: 760px; margin: 0 auto; }
+.prose li { margin: 0 0 10px; }
+code { font: .85em var(--mono); background: var(--soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+
+footer { text-align: center; padding: 18px 16px 26px; font: 12px/1.8 var(--mono); color: var(--mute); border-top: 1px solid var(--line); }
+
+@media (max-width: 640px) {
+  .top { padding: 16px 16px 10px; }
+  .brand .name { font-size: 1.6rem; }
+  .brand img { width: 42px; height: 42px; }
+  .quote { display: none; }
+  main { padding: 14px 14px 30px; }
+  .tabs { justify-content: flex-start; }
+  .tabs a { padding: 9px 10px 7px; font-size: .88rem; }
+  .toolbar select { flex: 1 1 40%; max-width: none; }
+  .cards { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 22px 14px; }
+}

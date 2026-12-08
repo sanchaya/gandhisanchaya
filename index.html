@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gandhi Sanchaya · गांधी संचय – Gandhian books, letters, audio, film, photographs and stamps in one place</title>
+<meta name="description" content="Gandhi Sanchaya gathers Gandhian resources from Internet Archive, Wikipedia, Wikisource, Wikimedia Commons and Gandhian organisations: books, manuscripts, letters, audio, video, photographs and stamps, for citizens, students and researchers. Free and open.">
+<meta property="og:title" content="Gandhi Sanchaya · गांधी संचय">
+<meta property="og:description" content="Gandhian books, letters, audio, film, photographs and stamps from many archives, in one place.">
+<meta property="og:image" content="img/charkha.svg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/charkha.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Devanagari:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#list">Skip to the collection</a>
+<div class="rule"></div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Gandhi Sanchaya home">
+    <img src="img/charkha.svg" alt="" width="52" height="52">
+    <span>
+      <span class="name">Gandhi Sanchaya</span>
+      <span class="deva" lang="hi">गांधी संचय</span>
+    </span>
+  </a>
+  <p class="eyebrow">Gandhian resources from many archives, in one place</p>
+  <p class="quote">“My life is my message.” <span>— M. K. Gandhi</span></p>
+</header>
+
+<nav class="tabs" aria-label="Kinds of material" id="tabs"></nav>
+
+<main id="main">
+  <section id="browse">
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Search titles and authors" aria-label="Search titles and authors" autocomplete="off">
+      <select id="source" aria-label="Source"></select>
+      <select id="lang" aria-label="Language"></select>
+      <select id="sort" aria-label="Order">
+        <option value="">Most read first</option>
+        <option value="old">Oldest first</option>
+        <option value="new">Newest first</option>
+        <option value="az">Title A–Z</option>
+      </select>
+    </div>
+    <p id="status" class="status" role="status">Loading the collection…</p>
+    <ul id="list" class="cards" tabindex="-1"></ul>
+    <p class="more"><button id="more" class="btn" hidden>Show more</button></p>
+  </section>
+
+  <section id="orgs" hidden>
+    <h2>Gandhian organisations</h2>
+    <p class="lede">Ashrams, museums, trusts and archives keeping Gandhi's work. Organisations whose collections are indexed here show how many items we list from them.</p>
+    <ul id="orglist" class="orgs"></ul>
+    <h2>Sources</h2>
+    <p class="lede">Every source is read again each day. A source that does not answer keeps its last items until it recovers.</p>
+    <ul id="srclist" class="srcs"></ul>
+  </section>
+
+  <section id="contribute" hidden class="prose">
+    <h2>Index your collection</h2>
+    <p>Gandhi Sanchaya is a shared catalogue. Any Gandhian organisation, library or researcher can add a collection, and it is then read again every day, so new additions appear by themselves. Items stay where they are: we show the title, a small picture and a link to your own page.</p>
+    <p>Open the <a id="addlink" href="https://github.com/sanchaya/gandhisanchaya/issues/new?template=add-collection.yml">Index your collection</a> form (a free GitHub account is needed). A bot reads the collection within a few minutes and replies. Three kinds of collection can be added:</p>
+    <ol>
+      <li><strong>An Internet Archive collection.</strong> Give its identifier or its archive.org/details link.</li>
+      <li><strong>A Wikimedia Commons category.</strong> Give the category name, for example <code>Mahatma Gandhi on stamps</code>.</li>
+      <li><strong>A list you publish.</strong> A CSV file (a Google Sheet published as CSV works well) or a JSON file at an <code>https://</code> address, with the columns<br><code>title, url, type, year, creator, language, thumbnail</code><br>Only <code>title</code> and <code>url</code> are needed. <code>type</code> is one of <code>book, manuscript, audio, video, photo, stamp, article, other</code>.</li>
+    </ol>
+    <h2>Suggest a source or report a problem</h2>
+    <p>If a source should be added that is not your own, or something here is wrong, <a href="https://github.com/sanchaya/gandhisanchaya/issues/new">open an issue</a>. The code and data are open on <a href="https://github.com/sanchaya/gandhisanchaya">GitHub</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <a href="#contribute">Index your collection</a> ·
+  sister sites <a href="https://gandhi.sanchaya.net">ಗಾಂಧಿ · Kannada books</a> · <a href="https://news.sanchaya.net">ಸುದ್ದಿ ಸಂಚಯ</a> · <a href="https://tv.sanchaya.net">ಟಿವಿ ಸಂಚಯ</a> ·
+  © <a href="https://sanchaya.org">Sanchaya</a> and <a href="https://sanchifoundation.org">Sanchi Foundation</a>
+</footer>
+
+<script data-cfasync="false" src="app.js?v=1" type="module"></script>
+</body>
+</html>

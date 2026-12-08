@@ -1,0 +1,57 @@
+name: Index your collection
+description: Add a Gandhian collection to Gandhi Sanchaya. A bot reads it and adds it if it works.
+title: "Index collection: "
+labels: ["collection-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For Gandhian organisations, libraries and researchers. Items stay on your site: we show the title, a small picture and a link.
+        A bot reads the collection within a few minutes and replies here. After that it is read again every day.
+  - type: input
+    id: org
+    attributes:
+      label: Organisation name
+      placeholder: Sevagram Ashram Pratishthan
+    validations:
+      required: true
+  - type: input
+    id: home
+    attributes:
+      label: Organisation website
+      placeholder: https://www.gandhiashramsevagram.org
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: City or place
+      placeholder: Wardha
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where is the collection?
+      options: [Internet Archive collection, Wikimedia Commons category, A list we publish (CSV or JSON link)]
+    validations:
+      required: true
+  - type: input
+    id: ref
+    attributes:
+      label: Collection identifier or link
+      description: |
+        Internet Archive: the collection identifier or its archive.org/details link.
+        Commons: the category name. A list: the https link to a CSV or JSON file with the columns title,url,type,year,creator,language,thumbnail (a Google Sheet published as CSV works).
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of material
+      options: [Books, Manuscripts and letters, Audio, Video, Photographs, Stamps, Articles, Mixed (decide per item)]
+    validations:
+      required: true
+  - type: input
+    id: about
+    attributes:
+      label: About the collection
+      description: Optional. One line, shown with your organisation.

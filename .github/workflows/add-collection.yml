@@ -1,0 +1,46 @@
+name: Index a submitted collection
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency: sources-json # one writer to sources.json at a time
+jobs:
+  add:
+    if: contains(github.event.issue.labels.*.name, 'collection-submission') && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate and read the collection
+        id: add
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }} # untrusted: only ever read from the environment
+        run: |
+          set +e
+          node scripts/add-collection.mjs
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Commit the new source and gather it
+        if: steps.add.outputs.code == '0'
+        env:
+          N: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Omshivaprakash"
+          git config user.email "115216+omshivaprakash@users.noreply.github.com"
+          git commit -q -m "Index collection from issue #$N" sources.json orgs.json
+          git pull --rebase -q && git push
+          gh workflow run harvest.yml --repo "$GITHUB_REPOSITORY" # pushes made with this token do not start other workflows
+      - name: Reply, and close if added
+        if: always() && steps.add.outputs.code != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.issue.number }}
+          CODE: ${{ steps.add.outputs.code }}
+        run: |
+          gh issue comment "$N" --repo "$GITHUB_REPOSITORY" --body-file reply.md
+          if [ "$CODE" = "0" ]; then gh issue close "$N" --repo "$GITHUB_REPOSITORY" --reason completed; fi
