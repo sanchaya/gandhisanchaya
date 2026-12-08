@@ -30,7 +30,7 @@ function route() {
   $('papers').replaceChildren(...papers.map(x => el('a', { href: `#${x.id}`, ...(x === p && { ariaCurrent: 'page' }) }, name(x), el('small', {}, `${x.from}–${x.to}`))));
   $('papers').querySelector('[aria-current]').scrollIntoView({ inline: 'nearest', block: 'nearest' });
   $('paper').replaceChildren(
-    el('h2', {}, name(p), (p.name.native || (lang !== 'en' && p.name.en)) && el('small', {}, p.name.native || p.name.en)),
+    el('h2', {}, name(p), (p.name.native || lang !== 'en') ? el('small', {}, p.name.native || p.name.en) : null),
     el('p', { className: 'meta', textContent: [`${p.from}–${p.to}`, p.lang, p.place].join(' · ') }),
     el('p', { className: 'about', textContent: p.about[lang] || p.about.en }),
     el('p', { className: 'links' }, ...p.ghp.map(([part, url, n]) => el('a', { href: safe(url), target: '_blank', rel: 'noopener' },

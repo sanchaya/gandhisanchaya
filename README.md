@@ -121,6 +121,10 @@ The `takedown` page explains how rights holders ask for an entry to be removed: 
 
 An entry matches that exact link, or every link that starts with it when it ends in `*`. The collection and news harvesters drop listed links before writing, and pushing the file re-runs both, so the entry disappears within minutes and stays out of every later update.
 
+## Gandhi's newspapers
+
+`papers.html` (at `/papers`, e.g. `papers#young-india/1925`) shows the papers Gandhi founded or edited: Indian Opinion, Young India, Navajivan (Gujarati and Hindi), Harijan, Harijan Sevak and Harijanbandhu. `scripts/papers.mjs` searches Internet Archive for each paper's scans every week (`.github/workflows/papers.yml`) and writes `data/papers.json`. Each paper is defined in that script with its names in three languages, its years and a link to all its issues on the Gandhi Heritage Portal, which has no API. A scan is counted only when its title starts with the paper's name followed by a volume, number or date, because many books carry the same words. Test: `node test/papers.test.mjs`.
+
 ## Index a collection
 
 Gandhian organisations open an [Index your collection](https://github.com/sanchaya/gandhisanchaya/issues/new?template=add-collection.yml) issue. The `add-collection.yml` workflow validates it, reads the collection once, adds it to `sources.json` and the organisation to `orgs.json`, replies and closes the issue. To remove a source, delete its line from `sources.json`.
