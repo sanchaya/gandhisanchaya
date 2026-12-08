@@ -1,0 +1,24 @@
+name: Build the Watch & listen page
+on:
+  schedule:
+    - cron: '10 23 * * 3' # weekly, Wednesdays: new films on Wikidata, new videos and episodes, link check
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [watch.json, scripts/watch.mjs] # a hand-listed addition shows up right away
+permissions:
+  contents: write
+concurrency: watch-data
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node test/watch.test.mjs
+      - run: node scripts/watch.mjs
+      - name: Commit watch data if it changed
+        run: scripts/commit.sh "Update Watch & listen" data/watch.json

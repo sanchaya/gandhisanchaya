@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watch &amp; listen – Gandhi Sanchaya</title>
+<meta name="description" content="Films, TV series, YouTube channels, podcasts and websites about Mahatma Gandhi, kept up to date, with free copies to watch where they exist.">
+<meta property="og:title" content="Watch &amp; listen – Gandhi Sanchaya">
+<meta property="og:image" content="img/charkha.svg">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/charkha.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Kannada:wght@500;700&family=Noto+Serif+Devanagari:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="shop.css?v=1">
+<link rel="stylesheet" href="watch.css?v=1">
+</head>
+<body>
+<div class="rule"></div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Gandhi Sanchaya home">
+    <img src="img/charkha.svg" alt="" width="40" height="40">
+    <span>
+      <span class="name" data-i18n="name">Gandhi Sanchaya</span>
+      <span class="deva quote"><span data-i18n="quote">“My life is my message.”</span> <span class="by" data-i18n="quote_by">— M. K. Gandhi</span></span>
+    </span>
+  </a>
+  <p class="tagline" data-i18n="eyebrow">Gandhian resources from many archives, in one place</p>
+  <nav class="langs" data-langs></nav>
+</header>
+
+<nav class="tabs" aria-label="Sections" id="tabs"></nav>
+
+<main id="main">
+  <h1 class="sr-only" data-i18n="watch_h">Films, series, channels, podcasts and websites on Gandhi</h1>
+  <div class="toolbar" id="pick" role="group" data-i18n-attr="aria-label:watch_h"></div>
+  <p class="status" data-i18n="watch_p"></p>
+  <div class="wl" id="list"></div>
+  <p class="disclose" id="updated"></p>
+</main>
+
+<footer>
+  <span data-i18n-html="footer_by"></span>
+</footer>
+
+<script src="watch.js?v=1" type="module"></script>
+<script src="player.js" type="module"></script>
+</body>
+</html>

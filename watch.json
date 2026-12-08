@@ -1,0 +1,39 @@
+{
+  "_": "Hand list for the Watch & listen page. scripts/watch.mjs adds films and TV series from Wikidata, new Gandhi videos from these YouTube channels' feeds and Gandhi podcast episodes from the Apple Podcasts search, and checks every link each week.",
+  "sites": [
+    { "name": "mkgandhi.org", "url": "https://www.mkgandhi.org/", "about": "The complete site on Mahatma Gandhi: his writings, photographs, articles and the Collected Works, by Bombay Sarvodaya Mandal and Gandhi Research Foundation." },
+    { "name": "Gandhi Heritage Portal", "url": "https://www.gandhiheritageportal.org/", "about": "Sabarmati Ashram's portal: the Collected Works, his journals, photographs, films and heritage sites." },
+    { "name": "Sevagram Ashram", "url": "https://www.gandhiashramsevagram.org/", "about": "Sevagram Ashram Pratishthan, Wardha: his life, writings and books online." },
+    { "name": "Gandhi Smriti and Darshan Samiti", "url": "https://gandhismriti.gov.in/", "about": "The museum at Gandhi Smriti, New Delhi, where he spent his last days, and Gandhi Darshan at Rajghat." },
+    { "name": "Mani Bhavan", "url": "https://www.gandhi-manibhavan.org/", "about": "His Mumbai home, now a museum and library, with his writings, photographs and videos." },
+    { "name": "Gandhi Research Foundation", "url": "https://www.gandhifoundation.net/", "about": "Gandhi Teerth, Jalgaon: archive, museum and research on his life and work." },
+    { "name": "GandhiServe – The Gandhi Archives", "url": "https://gandhiserve.net/", "about": "Photographs, films, sound recordings and documents of his life, kept by the GandhiServe Foundation." },
+    { "name": "Films Division – Mahatma", "url": "https://filmsdivision.nfdcindia.com/shop/mahatma", "about": "Films Division (now NFDC) documentaries on Gandhi, to watch or buy." }
+  ],
+  "series": [
+    { "name": "Gandhi (TV series)", "url": "https://en.wikipedia.org/wiki/Gandhi_(TV_series)", "y": "Coming", "about": "Hansal Mehta's drama series with Pratik Gandhi, from Ramachandra Guha's biographies. Premiered at the Toronto festival in 2025; not yet on streaming." },
+    { "name": "Bharat Ek Khoj", "url": "https://en.wikipedia.org/wiki/Bharat_Ek_Khoj", "y": "1988", "about": "Shyam Benegal's Doordarshan series from Nehru's The Discovery of India; its last episodes cover Gandhi and the freedom movement." }
+  ],
+  "youtube": [
+    { "name": "British Pathé", "yt": "@BritishPathe", "about": "Newsreels of Gandhi from the 1920s to 1948." },
+    { "name": "AP Archive", "yt": "@APArchive", "about": "Associated Press newsreels, including the Salt March, the Round Table Conference and his funeral." },
+    { "name": "Prasar Bharati Archives", "yt": "c/DDARCHIVES", "about": "Doordarshan and All India Radio archives: his prayer speeches and programmes about him." },
+    { "name": "Films Division", "yt": "@FilmsDivision", "about": "Government of India documentaries, among them several on Gandhi." }
+  ],
+  "podcasts": [
+    { "name": "The Seen and the Unseen – Ep 454: The Ideas of Gandhi", "url": "https://www.seenunseen.in/", "show": "Amit Varma with Ramachandra Guha", "y": "2026" },
+    { "name": "The Seen and the Unseen – Ep 105: Understanding Gandhi, Part 2: Mahatma", "url": "https://www.seenunseen.in/episodes/2019/1/28/episode-105-understanding-gandhi-part-2-mahatma", "show": "Amit Varma with Ramachandra Guha", "y": "2019" },
+    { "name": "Gandhi: The Final Years", "url": "https://podcasts.apple.com/podcast/id1667748868", "show": "Tushar Gandhi on 1942–1948, in six episodes (Ideabrew Studios)", "y": "2023" },
+    { "name": "Incarnations: India in 50 Lives – Gandhi: In the Palm of Our Hands", "url": "https://www.bbc.co.uk/programmes/b072mvvr", "show": "Sunil Khilnani, BBC Radio 4", "y": "2016" },
+    { "name": "Start the Week – Gandhi's Early Years", "url": "https://www.bbc.co.uk/programmes/b03hng16", "show": "BBC Radio 4, with Ramachandra Guha", "y": "2013" },
+    { "name": "Talking Politics – Gandhi's Politics", "url": "https://shows.acast.com/talkingpolitics/episodes/gandhispolitics", "show": "David Runciman with Ramachandra Guha", "y": "2018" },
+    { "name": "Grand Tamasha – Why We Still Argue About Gandhi", "url": "https://carnegieendowment.org/podcasts/grand-tamasha/why-we-still-argue-about-gandhi", "show": "Milan Vaishnav, Carnegie Endowment" },
+    { "name": "LSE – Gandhi: The Years that Changed the World", "url": "https://www.lse.ac.uk/ideas/podcasts/guha", "show": "Ramachandra Guha at the London School of Economics", "y": "2018" }
+  ],
+  "skip": ["Q1058740", "Sauce On The Side With Gandhi", "Elvis Duran and the Morning Show ON DEMAND", "Fin vs History", "Scumbags Of History", "Camp Gagnon", "In Godfrey We Trust", "Boys Gone Wild", "The Brooklyn Boys Podcast", "Evil Genius with Russell Kane", "Depression Detox Show | Daily Inspirational Talks", "Download Full Top-Rated Alternative Health Audiobooks on a long contemplative walk with a Free Trial"],
+  "films": [
+    "Gandhi (film)", "Mahatma: Life of Gandhi, 1869–1948", "The Making of the Mahatma", "Nine Hours to Rama", "Sardar (1993 film)",
+    "Dr. Babasaheb Ambedkar (film)", "Gandhi, My Father", "Hey Ram", "Lage Raho Munna Bhai", "Road to Sangam", "Dear Friend Hitler",
+    "Maine Gandhi Ko Nahin Mara", "Gandhi Godse – Ek Yudh"
+  ]
+}

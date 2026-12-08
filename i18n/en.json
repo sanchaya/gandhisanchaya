@@ -230,5 +230,21 @@
  "papers_other": "Undated",
  "papers_ghp": "All {n} issues at the Gandhi Heritage Portal",
  "papers_none": "No scans of this paper found on Internet Archive yet. The Gandhi Heritage Portal has every issue.",
- "footer_license": "Site design and text: <a href=\"https://creativecommons.org/licenses/by/4.0/\" rel=\"license\">CC BY 4.0</a> · linked items keep their own licences"
+ "footer_license": "Site design and text: <a href=\"https://creativecommons.org/licenses/by/4.0/\" rel=\"license\">CC BY 4.0</a> · linked items keep their own licences",
+ "tab_watch": "Watch & listen",
+ "watch_title": "Watch & listen – Gandhi Sanchaya",
+ "watch_h": "Films, series, channels, podcasts and websites on Gandhi",
+ "watch_p": "Films and series about Gandhi, YouTube channels with his newsreels, podcasts and the main Gandhi websites. Kept up to date every week; films with a free copy also play on TV.",
+ "watch_films": "Films",
+ "watch_series": "TV series",
+ "watch_youtube": "YouTube",
+ "watch_podcasts": "Podcasts",
+ "watch_sites": "Websites",
+ "watch_free": "Watch free",
+ "watch_wiki": "Wikipedia",
+ "watch_visit": "Open",
+ "watch_channel": "Channel",
+ "watch_latest": "Latest Gandhi videos from these channels",
+ "watch_more_eps": "More Gandhi episodes",
+ "watch_updated": "Updated {d}"
 }

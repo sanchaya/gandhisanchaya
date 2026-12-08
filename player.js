@@ -1,4 +1,4 @@
-// TV and Radio: the harvested video and audio items (Internet Archive, Wikimedia Commons) played one after another like a
+// TV and Radio: the harvested video and audio items (Internet Archive, Wikimedia Commons), plus free films from Watch & listen, played one after another like a
 // channel, in today's running order (channel-core.js). Every page loads this module: it puts the TV and Radio buttons in
 // the header and keeps the radio's mini player at the foot of the page. The radio remembers what it was playing and where
 // (localStorage), so it carries on, from the same second, on the next page. tv.js uses channel() for the TV page.
@@ -10,9 +10,11 @@ const el = (tag, { href, ...props } = {}, ...kids) => { const e = Object.assign(
 const safe = u => (/^https:\/\//.test(u || '') ? u : null);
 const get = u => fetch(new URL(u, import.meta.url)).then(r => (r.ok ? r.json() : null)).catch(() => null);
 let data;
-const catalogue = () => (data ??= Promise.all([get('data/catalog.json'), get('data/dead.json')]).then(([c, d]) => {
-  const gone = new Set(d?.items);
-  return { items: (c?.items || []).filter(i => !gone.has(i.u) && onAir(i)), sources: Object.fromEntries((c?.sources || []).map(s => [s.id, s.name])) };
+const catalogue = () => (data ??= Promise.all([get('data/catalog.json'), get('data/dead.json'), get('data/watch.json')]).then(([c, d, w]) => {
+  const gone = new Set(d?.items), have = new Set((c?.items || []).map(i => i.u));
+  // films about Gandhi with a free copy (Watch & listen) join the catalogue's video
+  const items = [...(c?.items || []), ...(w?.play || []).filter(i => !have.has(i.u))];
+  return { items: items.filter(i => !gone.has(i.u) && onAir(i)), sources: Object.fromEntries((c?.sources || []).map(s => [s.id, s.name])) };
 }));
 
 // Playing on one player pauses the other (the TV page has both).
