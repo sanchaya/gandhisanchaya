@@ -62,6 +62,7 @@ showVisit();
 // The ruler, tools and cards float over the full-screen map: fit places into the part left clear.
 const fitOpts = () => { const r = $('map').getBoundingClientRect(), top = $('yearev').getBoundingClientRect().bottom - r.top, bottom = r.bottom - $('rail').getBoundingClientRect().top;
   return { paddingTopLeft: [40, Math.max(40, top + 20)], paddingBottomRight: [40, Math.max(40, bottom + 20)], maxZoom: 6 }; };
+const story = { on: false, i: 0, speed: 1, voice: false, playing: false, timer: 0 };
 let lastFit = null; // the map's box settles after fonts and the ruler load: fit the year's places again when it does
 new ResizeObserver(() => { map.invalidateSize(); if (lastFit && !picked) map.fitBounds(lastFit, fitOpts()); }).observe($('map'));
 map.on('dragstart', () => { lastFit = null; });
@@ -213,14 +214,15 @@ function drawMap(st, counts, ms, fit) {
     else m.bindTooltip(el('div', {}, x.photo ? img(x.photo, 320) : null, `${when(x)} · ${x.t}`), { direction: 'top' });
   }
   const focus = picked && (picked.visit?.ll || places[picked.p]);
-  if (focus) map.setView(focus, Math.max(map.getZoom(), 5));
+  if (focus && story.on) map.flyTo(focus, 5, { duration: 1.6 / story.speed });
+  else if (focus) map.setView(focus, Math.max(map.getZoom(), 5));
   else if (fit && pts.length) { lastFit = pts; map.invalidateSize().fitBounds(pts, fitOpts()); }
 }
 
 // The year's life events, in large type over the map: what happened, where, with its photo.
 function drawEvents(ms) {
-  $('yearev').replaceChildren(...(whole ? [] : ms.slice(0, 3)).map(x => el('button', { type: 'button', className: 'ev', ariaPressed: String(picked?.ms === x), onclick: () => { picked = { ms: x, p: x.p }; render(false); } },
-    x.photo ? img(x.photo, 160) : null, el('span', {}, el('span', { className: 'when', textContent: when(x) }), el('strong', { textContent: x.t }), x.p ? el('em', { textContent: pname(x.p) }) : null))));
+  $('yearev').replaceChildren(...(whole ? [] : story.on ? [picked.ms] : ms.slice(0, 3)).map(x => el('button', { type: 'button', className: 'ev', ariaPressed: String(picked?.ms === x), onclick: () => { picked = { ms: x, p: x.p }; render(false); } },
+    x.photo ? img(x.photo, story.on ? 480 : 160) : null, el('span', {}, el('span', { className: 'when', textContent: when(x) }), el('strong', { textContent: x.t }), x.p ? el('em', { textContent: pname(x.p) }) : null))));
 }
 
 function popup(p, n, from, to) {
@@ -269,3 +271,64 @@ function showDetail() {
       n !== false ? el('a', { className: 'share', href: `day#${e[0]}/${n}`, title: t('share'), ariaLabel: t('share'), textContent: ' ↗' }) : null);
   })));
 }
+
+// ——— Play his story: the map travels from one life event to the next, drawing the journey ———
+// Every step is a life event from data/milestones.json; the caption is its title, place and photo,
+// with that year's count of dated writings from the Collected Works in the status line.
+story.trail = L.layerGroup().addTo(map);
+const chapters = milestones.filter(x => places[x.p]);
+const ctl = (txt, key, fn) => { const b = el('button', { type: 'button', className: 'btn chip', textContent: txt, title: t(key), ariaLabel: t(key), onclick: fn }); return b; };
+const sb = $('storybar'), sx = {
+  prev: ctl('⏮', 'life_prev', () => go(story.i - 1)), play: ctl('⏸', 'life_pause', () => (story.playing ? pause() : resume())),
+  next: ctl('⏭', 'life_next', () => go(story.i + 1)), voice: ctl('🔈', 'life_voice', () => { story.voice = !story.voice; speechSynthesis.cancel(); paint(); if (story.voice && story.playing) go(story.i); }),
+  stop: ctl('×', 'life_stop', () => stopStory()), info: el('span', { className: 'sinfo' }),
+  speed: el('select', { className: 'chip', title: t('life_speed'), ariaLabel: t('life_speed'), onchange: e => { story.speed = +e.target.value; if (story.playing) schedule(); } },
+    ...[0.5, 1, 2].map(v => el('option', { value: v, textContent: `${v}×`, selected: v === 1 }))),
+};
+if (!('speechSynthesis' in window)) sx.voice.hidden = true;
+sb.append(sx.stop, sx.prev, sx.play, sx.next, sx.speed, sx.voice, sx.info);
+function paint() {
+  const x = chapters[story.i], era = ERAS.find(e => +x.d.slice(0, 4) >= e.from && +x.d.slice(0, 4) <= e.to);
+  sx.info.textContent = `${t('life_chapter', { i: num(story.i + 1), n: num(chapters.length) })} · ${era?.label || ''}`;
+  sx.play.textContent = story.playing ? '⏸' : '▶'; sx.play.title = sx.play.ariaLabel = t(story.playing ? 'life_pause' : 'life_play');
+  sx.voice.textContent = story.voice ? '🔊' : '🔈'; sx.voice.setAttribute('aria-pressed', story.voice);
+  sx.prev.disabled = story.i === 0; sx.next.disabled = story.i === chapters.length - 1;
+}
+function schedule(ms = 7000) { clearTimeout(story.timer); story.timer = setTimeout(() => (story.i < chapters.length - 1 ? go(story.i + 1) : pause()), ms / story.speed); }
+// Draw the journey to this event over a second and a half, then leave it on the trail.
+function travel(from, to) {
+  if (!from || (from[0] === to[0] && from[1] === to[1])) return;
+  const line = L.polyline([from], { color: '#b3261e', weight: 2.5, opacity: 0.8, dashArray: '6 5', interactive: false }).addTo(story.trail), t0 = performance.now(), dur = 1500 / story.speed;
+  const step = now => { const k = Math.min(1, (now - t0) / dur); line.setLatLngs([from, [from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k]]); if (k < 1 && story.on) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function go(i) {
+  if (i < 0 || i >= chapters.length) return;
+  const back = i < story.i; story.i = i;
+  const x = chapters[i];
+  if (back) { story.trail.clearLayers(); chapters.slice(0, i + 1).map(c => places[c.p]).reduce((a, b) => (L.polyline([a, b], { color: '#b3261e', weight: 2.5, opacity: 0.8, dashArray: '6 5', interactive: false }).addTo(story.trail), b)); }
+  else travel(i && places[chapters[i - 1].p], places[x.p]);
+  year = +x.d.slice(0, 4); whole = false; place = ''; $('q').value = ''; picked = { ms: x, p: x.p };
+  render(false); paint();
+  speechSynthesis?.cancel();
+  if (story.voice && story.playing) {
+    const u = new SpeechSynthesisUtterance(`${when(x)}. ${x.t}. ${pname(x.p)}.`), v = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-').startsWith(lang));
+    u.lang = v?.lang || `${lang}-IN`; if (v) u.voice = v; u.rate = Math.min(2, story.speed);
+    u.onend = () => story.playing && schedule(1500); u.onerror = () => story.playing && schedule();
+    clearTimeout(story.timer); speechSynthesis.speak(u);
+  } else if (story.playing) schedule();
+}
+function resume() { story.playing = true; paint(); go(story.i === chapters.length - 1 ? 0 : story.i); }
+function pause() { story.playing = false; clearTimeout(story.timer); speechSynthesis?.cancel(); paint(); }
+function startStory() {
+  Object.assign(story, { on: true, i: 0, playing: true }); story.trail.clearLayers();
+  document.body.classList.add('storymode'); sb.hidden = false; $('play').hidden = true;
+  go(0); sx.play.focus();
+}
+function stopStory() {
+  pause(); story.on = false; story.trail.clearLayers();
+  document.body.classList.remove('storymode'); sb.hidden = true; $('play').hidden = false; picked = null; render(true); $('play').focus();
+}
+$('play').hidden = !chapters.length;
+$('play').addEventListener('click', startStory);
+document.addEventListener('keydown', e => { if (story.on && e.key === 'Escape') stopStory(); });

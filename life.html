@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Kannada:wght@500;700&family=Noto+Serif+Devanagari:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="style.css?v=13">
-<link rel="stylesheet" href="life.css?v=9">
+<link rel="stylesheet" href="life.css?v=10">
 </head>
 <body>
 <div class="rule"></div>
@@ -38,6 +38,7 @@
   <div id="ruler" class="time-ruler"></div>
   <div class="toolbar">
     <input id="q" type="search" data-i18n-attr="placeholder:life_search aria-label:life_search" autocomplete="off">
+    <button id="play" class="btn chip play" type="button" hidden data-i18n="life_play">▶ Play his story</button>
     <button id="whole" class="btn chip" type="button" aria-pressed="false" data-i18n="life_all">Whole life</button>
     <select id="visit" class="chip" data-i18n-attr="aria-label:life_visit" hidden></select>
     <button id="placeoff" class="btn chip" type="button" hidden></button>
@@ -50,6 +51,7 @@
     <section id="detail" class="detail" hidden></section>
   </div>
   <div id="rail" class="rail" role="list"></div>
+  <div id="storybar" class="storybar" role="toolbar" data-i18n-attr="aria-label:life_play" hidden></div>
 </main>
 
 <footer>
@@ -57,7 +59,7 @@
 </footer>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="life.js?v=8" type="module"></script>
+<script src="life.js?v=9" type="module"></script>
 <script src="player.js" type="module"></script>
 </body>
 </html>
