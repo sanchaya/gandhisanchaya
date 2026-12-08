@@ -24,7 +24,7 @@ const link = b => {
 
 // Covers come from Open Library by ISBN (an amazon.in book ASIN is its ISBN-10); Amazon's own images aren't hotlinked.
 const cover = b => {
-  const box = el('span', { className: 'thumb' }, el('img', { src: 'img/charkha.svg', alt: '', className: 'blank' }));
+  const box = el('span', { className: 'thumb' }, el('img', { src: 'img/logo.svg', alt: '', className: 'blank' }));
   if (/^\d{9}[\dX]$/.test(b.asin || '')) {
     const img = el('img', { src: `https://covers.openlibrary.org/b/isbn/${b.asin}-M.jpg?default=false`, alt: '', loading: 'lazy' });
     img.onload = () => box.replaceChildren(img);

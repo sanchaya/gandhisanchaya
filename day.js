@@ -100,7 +100,7 @@ function wrap(c, s, width, max) {
 async function picture() {
   const x = view.items[Math.min(view.n, view.items.length - 1)], S = 1080, P = 80, c = Object.assign(document.createElement('canvas'), { width: S, height: S }).getContext('2d');
   await Promise.all([`700 60px 'Noto Serif'`, `italic 34px 'Noto Serif'`, `600 30px 'JetBrains Mono'`].map(f => document.fonts.load(f).catch(() => null)));
-  const [mark, photo] = await Promise.all([loadImg('img/charkha.svg'), x.img ? loadImg(x.img) : null]);
+  const [mark, photo] = await Promise.all([loadImg('img/logo.svg'), x.img ? loadImg(x.img) : null]);
   c.fillStyle = '#fff'; c.fillRect(0, 0, S, S);
   c.fillStyle = '#1a1a1a'; c.fillRect(0, 0, S, 10);
   if (mark) c.drawImage(mark, P, 52, 64, 64);
