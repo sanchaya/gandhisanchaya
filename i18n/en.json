@@ -157,6 +157,7 @@
  "c_reveal": "Show answers",
  "c_new": "New crossword",
  "c_done": "Solved!",
+<<<<<<< HEAD
  "tab_shop": "Buy books",
  "shop_title": "Buy Gandhi books – Gandhi Sanchaya",
  "shop_h": "Books by and about Gandhi",
@@ -167,4 +168,27 @@
  "shop_lives": "Biographies",
  "shop_buy": "Find on Amazon",
  "shop_disclose": "As an Amazon Associate we earn from qualifying purchases."
+=======
+ "tv": "TV",
+ "radio": "Radio",
+ "onair": "Gandhi TV and radio",
+ "tv_hint": "Films and recordings of Gandhi, one after another",
+ "radio_hint": "Gandhian audio, one after another; it keeps playing as you browse",
+ "tv_title": "Gandhi TV – films and recordings of Gandhi, one after another – Gandhi Sanchaya",
+ "tv_p": "A new line-up every day",
+ "ch_loading": "Tuning in…",
+ "ch_now": "Now playing",
+ "ch_upnext": "Up next",
+ "ch_next": "Next ⏭",
+ "ch_skip": "Next",
+ "ch_play": "Play",
+ "ch_pause": "Pause",
+ "ch_close": "Turn the radio off",
+ "ch_open": "Open at the source",
+ "ch_part": "Part {n} of {m}",
+ "ch_sound": "🔇 Tap for sound",
+ "ch_tap": "Tap ▶ to carry on listening",
+ "ch_empty": "Nothing to play yet",
+ "ch_failed": "These recordings would not play just now. Please try again later."
+>>>>>>> origin/main
 }

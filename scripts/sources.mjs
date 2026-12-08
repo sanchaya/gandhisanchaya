@@ -123,4 +123,10 @@ async function list(src) {
 }
 
 export const READERS = { ia, wiki, list };
-export const harvest = src => READERS[src.kind](src);
+// Optional per-source title filters (case-insensitive regexes over title and creator): `must` keeps only
+// matches, `not` drops matches. Used where an archive's full-text search pulls in namesakes and noise.
+export function keep(items, src) {
+  const must = src.must && new RegExp(src.must, 'i'), not = src.not && new RegExp(src.not, 'i');
+  return items.filter(i => { const s = `${i.t} ${i.c || ''}`; return (!must || must.test(s)) && (!not || !not.test(s)); });
+}
+export const harvest = async src => keep(await READERS[src.kind](src), src);
