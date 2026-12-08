@@ -6,7 +6,7 @@ import { t, num, lang, apply, switcher } from './i18n/i18n.js';
 const $ = id => document.getElementById(id);
 const el = (tag, { href, ...props } = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); if (href) e.href = href; e.append(...kids.filter(k => k != null)); return e; };
 const fold = s => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const TABS = ['', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
+const TABS = ['', 'news', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
 const ERAS = [[1869, 1948], [1869, 1893], [1893, 1914], [1915, 1919], [1920, 1929], [1930, 1935], [1936, 1941], [1942, 1948]];
 const fmt = d => { const [y, m, day] = d.split('-').map(Number); return !m ? String(y) : new Date(Date.UTC(y, m - 1, day || 1)).toLocaleDateString(`${lang}-IN`, { timeZone: 'UTC', month: 'short', ...(day && { day: 'numeric' }) }); };
 

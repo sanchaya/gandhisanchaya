@@ -11,11 +11,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .skip:focus { left: 8px; }
 .rule { height: 3px; background: var(--ink); }
 
-.top { max-width: 1180px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.top { width: 100%; max-width: 1180px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
 .brand .name { display: block; font: 700 1.45rem/1.15 var(--serif); }
 .brand .deva { display: block; font-size: .78rem; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.quote { font: italic .95rem var(--serif); margin: 0 0 6px; color: var(--ink); }
+.brand .quote { font: italic .85rem var(--serif); color: var(--ink); }
 .quote .by { font-style: normal; color: var(--mute); font-size: .8rem; }
 .langs { display: flex; gap: 4px; flex: none; }
 .langs button { font: inherit; font-size: .8rem; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--mute); cursor: pointer; min-height: 30px; }
@@ -69,7 +69,8 @@ footer { text-align: center; padding: 18px 16px 26px; font: 12px/1.8 var(--mono)
 @media (max-width: 640px) {
   .top { padding: 8px 12px; }
   .brand .name { font-size: 1.15rem; }
-  .brand .deva { display: none; }
+  .brand .quote { font-size: .72rem; }
+  .brand .quote .by, footer .about { display: none; }
   .brand img { width: 32px; height: 32px; }
   .langs button { padding: 2px 7px; }
   main { padding: 14px 14px 30px; }
@@ -83,11 +84,52 @@ footer { text-align: center; padding: 18px 16px 26px; font: 12px/1.8 var(--mono)
 /* Spaced capitals in a monospace suit English only. */
 :lang(kn) .status, :lang(hi) .status, :lang(kn) footer, :lang(hi) footer { font-family: inherit; letter-spacing: 0; font-size: 13px; }
 
-/* Home: one shelf per kind of material */
-.shelf { margin: 26px 0 0; }
-.shelf header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-.shelf h2 { margin: 0; font-size: 1.2rem; }
-.shelf h2 small { font: 12px var(--mono); color: var(--mute); margin-left: 6px; }
-.shelf header a { font-size: .88rem; color: var(--mute); white-space: nowrap; }
-.shelf .cards { margin-top: 14px; grid-auto-flow: column; grid-auto-columns: minmax(160px, 1fr); grid-template-columns: none; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
-@media (max-width: 640px) { .shelf .cards { grid-auto-columns: 42%; } }
+/* One screen, no page scroll: header, tabs, toolbar and pager stay put; the list shows what fits. */
+html, body { height: 100%; }
+body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.tabs { position: static; }
+main { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; padding-top: 12px; padding-bottom: 8px; }
+#browse { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#orgs, #contribute { flex: 1; min-height: 0; overflow: auto; } /* long text: scrolls inside, the page does not */
+.status { margin: 6px 0 0; }
+#list { flex: 1; min-height: 0; overflow: hidden; margin: 12px 0 0; align-content: start; }
+.cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 18px; }
+.card .cover { aspect-ratio: auto; height: clamp(110px, 50dvh - 258px, 230px); } /* two or more rows of cards fit any screen */
+.card h3 { -webkit-line-clamp: 2; line-clamp: 2; font-size: .9rem; margin-top: 8px; }
+.card .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pager { display: flex; align-items: center; justify-content: center; gap: 14px; padding-top: 8px; border-top: 1px solid var(--line); }
+.pager .btn { min-width: 64px; font-size: 1.2rem; line-height: 1; padding: 8px 16px; }
+.pager .btn:disabled { opacity: .3; cursor: default; background: #fff; color: var(--ink); }
+#range { font: 12px var(--mono); color: var(--mute); min-width: 120px; text-align: center; }
+footer { padding: 6px 16px 8px; line-height: 1.5; }
+
+/* Home: one panel per kind, each a single row of covers (extra covers are cut off, not scrolled) */
+.panels { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 14px 28px; }
+.panel header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.panel h2 { margin: 0; font-size: 1.05rem; }
+.panel h2 a { text-decoration: none; }
+.panel h2 small { font: 12px var(--mono); color: var(--mute); margin-left: 6px; }
+.panel header > a { font-size: .82rem; color: var(--mute); white-space: nowrap; }
+.strip { list-style: none; padding: 0; margin: 8px 0 0; display: flex; gap: 8px; overflow: hidden; }
+.strip li { flex: none; }
+.strip .cover { height: clamp(80px, 33dvh - 160px, 200px); aspect-ratio: 3 / 4; width: auto; }
+.strip .cover.wide { aspect-ratio: 4 / 3; }
+.strip .ph { font-size: .7rem; padding: 6px; }
+
+@media (max-width: 640px) {
+  .status { display: none; }
+  main { padding-top: 8px; }
+  .cards { grid-template-columns: 1fr; gap: 0; }
+  .card { display: grid; grid-template-columns: 64px 1fr; column-gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .card .cover, .card .cover.wide { grid-row: 1 / 4; height: 72px; width: 64px; }
+  .card h3 { margin: 0; font-size: .88rem; }
+  .card .ph { font-size: .55rem; padding: 3px; }
+  .strip .cover { height: 84px; width: 63px; }
+  .strip .cover.wide { width: 105px; }
+  .panels { gap: 10px; }
+}
+/* Very short screens or big zoom: let the page scroll rather than hide anything. */
+@media (max-height: 480px) {
+  body { height: auto; overflow: auto; }
+  #list { flex: none; height: 80vh; }
+}

@@ -7,6 +7,7 @@
  "quote": "“My life is my message.”",
  "quote_by": "— M. K. Gandhi",
  "tab_all": "All",
+ "tab_news": "News",
  "tab_book": "Books",
  "tab_manuscript": "Manuscripts & letters",
  "tab_audio": "Audio",
@@ -23,10 +24,12 @@
  "kind_photo": "Photo",
  "kind_stamp": "Stamp",
  "kind_article": "Article",
+ "kind_news": "News",
  "kind_other": "Other",
  "search": "Search titles and authors",
  "all_sources": "All sources",
  "all_langs": "All languages",
+ "sort_latest": "Latest first",
  "sort_read": "Most read first",
  "sort_old": "Oldest first",
  "sort_new": "Newest first",
@@ -36,7 +39,6 @@
  "first_run": "The collection is being gathered for the first time. Please check back in an hour.",
  "n_items": "{n} items",
  "updated": "updated {date}",
- "more": "Show more ({n} left)",
  "orgs_h": "Gandhian organisations",
  "orgs_p": "Ashrams, museums, trusts and archives keeping Gandhi's work. Organisations whose collections are indexed here show how many items we list from them.",
  "n_indexed": "{n} items indexed",
@@ -79,5 +81,7 @@
  "life_writing1": "1 writing",
  "life_none": "Nothing matches.",
  "life_map": "Map of the places in Gandhi's life",
- "see_all": "See all"
+ "see_all": "See all",
+ "prev": "Previous page",
+ "next": "Next page"
 }
