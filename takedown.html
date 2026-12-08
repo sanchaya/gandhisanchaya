@@ -46,13 +46,12 @@
 </main>
 
 <footer>
-  <span data-i18n-html="footer_by"></span>
+  <span data-i18n="name">Gandhi Sanchaya</span> · <span data-i18n-html="footer_by"></span><span data-i18n-html="footer_host"></span> · <span data-i18n-html="footer_license"></span>
 </footer>
 
 <script type="module">
 import { t, apply, switcher } from './i18n/i18n.js';
-// shortcut: no email yet; set it here and the "without GitHub" line appears
-const EMAIL = '';
+const EMAIL = 'omshivaprakash@gmail.com'; // takedown requests from people without GitHub
 apply(); switcher();
 document.title = t('takedown_title');
 if (EMAIL) { const li = document.getElementById('byemail'); li.innerHTML = t('takedown_how_email', { email: EMAIL }); li.hidden = false; }

@@ -12,7 +12,7 @@ const db = Object.fromEntries([
   ent('Q1505', 'Ahmedabad', { claims: { P131: { id: 'Q1070' } } }),
 ].map(e => [e.id, e]));
 const get = id => db[id];
-const ashram = ent('Q1', 'Sabarmati Ashram', { labels: { kn: { value: 'ಸಾಬರಮತಿ ಆಶ್ರಮ' } }, claims: { P17: { id: 'Q668' }, P131: { id: 'Q1505' }, P856: 'http://gandhiashramsabarmati.org/' },
+const ashram = ent('Q1', 'Sabarmati Ashram', { labels: { kn: { value: 'ಸಾಬರಮತಿ ಆಶ್ರಮ' } }, claims: { P17: { id: 'Q668' }, P131: { id: 'Q1505' }, P856: 'http://gandhiashramsabarmati.org/', P18: 'Hriday Kunj.jpg', P625: { latitude: 23.060722, longitude: 72.580611 } },
   rest: { descriptions: { en: { value: 'ashram <i>in</i> Ahmedabad' } }, sitelinks: { enwiki: { url: 'https://en.wikipedia.org/wiki/Sabarmati_Ashram' } } } });
 
 assert.deepEqual(locate(ashram, get), { country: { en: 'India', kn: 'ಭಾರತ' }, state: { en: 'Gujarat' }, district: { en: 'Ahmedabad', hi: 'अहमदाबाद' }, place: { en: 'Ahmedabad' } }, 'city, district, state, country; "district" dropped');
@@ -22,9 +22,12 @@ assert.deepEqual(locate(loop, id => (id === 'Q9' ? loop : undefined)).state, {},
 const o = fromWikidata(ashram, get);
 assert.equal(o.url, 'https://gandhiashramsabarmati.org/', 'links made https');
 assert.deepEqual(o.loc, ['India', 'Gujarat', 'Ahmedabad']);
+assert.equal(o.photo, 'Hriday Kunj.jpg', 'picture from Commons');
+assert.deepEqual(o.ll, [23.0607, 72.5806], 'location from Wikidata');
 assert.deepEqual(o.about, { en: 'ashram in Ahmedabad' });
 assert.equal(o.list, undefined);
 assert.equal(fromWikidata({ ...ashram, claims: {} }, get), null, 'no country, not shown');
+assert.equal(fromWikidata({ ...ashram, labels: { en: { value: 'Kamala Nehru Memorial Hospital' } } }, get), null, 'hospitals left out');
 
 const l = fromList({ name: 'Kaba Gandhi No Delo', country: 'India', state: 'Gujarat', district: 'Rajkot', place: 'Rajkot', url: 'javascript:alert(1)' }, undefined, get);
 assert.deepEqual([l.id, l.loc, l.url, l.list], ['list-kaba-gandhi-no-delo', ['India', 'Gujarat', 'Rajkot'], undefined, true], 'hand-made entry without Wikidata; bad link dropped');
@@ -35,7 +38,7 @@ assert.deepEqual(regionNames([both], { India: { kn: 'ಭಾರತ', hi: 'भा�
 
 // the hand-made list: every organisation has a name, a country, and no duplicate
 const list = JSON.parse(readFileSync(new URL('../orgs.json', import.meta.url)));
-for (const x of list) assert.ok(x.name && x.country && (!x.url || x.url.startsWith('https://')), JSON.stringify(x));
+for (const x of list) assert.ok(x.name && x.country && (!x.ll || (Math.abs(x.ll[0]) <= 90 && Math.abs(x.ll[1]) <= 180)) && (!x.url || x.url.startsWith('https://')), JSON.stringify(x));
 assert.equal(new Set(list.map(x => x.name)).size, list.length, 'each organisation once');
 
 // the "Add your organisation" form

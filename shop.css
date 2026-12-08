@@ -10,3 +10,9 @@
 .book a { margin-top: auto; align-self: flex-start; padding: 6px 14px; border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: .88rem; }
 .book a:hover { background: var(--ink); color: #fff; }
 .disclose { margin: 10px 0 0; text-align: center; font-size: .8rem; color: var(--mute); }
+.book { display: grid; grid-template-columns: 72px 1fr; column-gap: 14px; align-content: start; }
+.book > :not(.thumb) { grid-column: 2; }
+.thumb { grid-row: 1 / span 4; width: 72px; aspect-ratio: 2 / 3; background: var(--soft); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.thumb img { width: 100%; height: 100%; object-fit: contain; }
+.thumb img.blank { width: 50%; height: auto; opacity: .25; }
+.book a { justify-self: start; align-self: end; }
