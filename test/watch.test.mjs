@@ -19,13 +19,15 @@ const xml = `<feed><entry><yt:videoId>aaaaaaaaaaa</yt:videoId><title>Mahatma Gan
 assert.deepEqual(ytVideos(xml, { name: 'British Pathé' }), [{ t: 'Mahatma Gandhi at the Round Table (1931)', u: 'https://www.youtube.com/watch?v=aaaaaaaaaaa', i: 'https://i.ytimg.com/vi/aaaaaaaaaaa/mqdefault.jpg', d: '2026-11-01', ch: 'British Pathé' }]);
 
 const eps = episodes({ results: [{ trackName: 'Gandhi and the Salt March', trackViewUrl: 'https://podcasts.apple.com/x', collectionName: 'History', releaseDate: '2025-01-30T08:00:00Z' },
-  { trackName: 'Indira Gandhi', trackViewUrl: 'https://podcasts.apple.com/y' }, { trackName: 'Gandhi', trackViewUrl: 'javascript:alert(1)' }] });
+  { trackName: 'Indira Gandhi', trackViewUrl: 'https://podcasts.apple.com/y' }, { trackName: 'Dating in Midlife with Bela Gandhi', trackViewUrl: 'https://podcasts.apple.com/z' },
+  { trackName: 'Mahatma Gandhi (Part 1)', trackViewUrl: 'https://podcasts.apple.com/s', collectionName: 'Skipped Show' }, { trackName: 'Gandhi', trackViewUrl: 'javascript:alert(1)' }] }, ['Skipped Show']);
 assert.deepEqual(eps, [{ t: 'Gandhi and the Salt March', u: 'https://podcasts.apple.com/x', show: 'History', d: '2025-01-30' }]);
 assert.deepEqual(merge([{ u: 'a', d: '2026-01-02', t: 'new' }], [{ u: 'a', d: '2026-01-02', t: 'old' }, { u: 'b', d: '2026-02-01' }]).map(x => x.t || x.u), ['b', 'new']);
 
 // The hand list: every entry has a name and an https link, and the films are English Wikipedia titles.
 const hand = JSON.parse(readFileSync(new URL('../watch.json', import.meta.url)));
 for (const s of ['sites', 'series', 'podcasts']) for (const x of hand[s]) { assert.ok(x.name, s); assert.match(x.url, /^https:\/\//, x.name); }
-for (const x of hand.youtube) assert.match(x.yt, /^(@[\w.-]+|UC[\w-]{22})$/, x.name);
+for (const x of hand.youtube) assert.match(x.yt, /^(@[\w.-]+|UC[\w-]{22}|(c|user)\/[\w.-]+)$/, x.name);
+assert.ok(hand.skip.every(x => typeof x === 'string'));
 assert.ok(hand.films.every(t => typeof t === 'string' && !t.includes('|')));
 console.log('ok');

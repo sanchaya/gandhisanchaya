@@ -18,7 +18,7 @@ const https = u => httpUrl(u)?.replace(/^http:/, 'https:');
 
 // Films, documentaries and TV series whose subject, depicted person or character is Gandhi (Q1001), or where an actor plays him.
 export const SPARQL = `SELECT DISTINCT ?item ?series WHERE {
-  { ?item wdt:P921 wd:Q1001 } UNION { ?item wdt:P180 wd:Q1001 } UNION { ?item wdt:P674 wd:Q1001 } UNION { ?item p:P161/pq:P453 wd:Q1001 }
+  { ?item wdt:P921 wd:Q1001 } UNION { wd:Q1001 wdt:P1441 ?item } UNION { ?item wdt:P180 wd:Q1001 } UNION { ?item wdt:P674 wd:Q1001 } UNION { ?item p:P161/pq:P453 wd:Q1001 }
   { ?item wdt:P31/wdt:P279* wd:Q11424 . BIND(false AS ?series) } UNION { ?item wdt:P31/wdt:P279* wd:Q5398426 . BIND(true AS ?series) }
 }`;
 
@@ -46,10 +46,13 @@ export function ytVideos(xml, ch) {
   }).filter(Boolean);
 }
 
-// Pure: an Apple Podcasts search answer -> Gandhi episodes.
-export const episodes = j => (j?.results || []).map(r => {
-  const t = text(r.trackName).slice(0, 200), u = https(r.trackViewUrl);
-  return t && u && relevant(t) ? { t, u, show: text(r.collectionName).slice(0, 120), d: String(r.releaseDate || '').slice(0, 10) } : null;
+// Podcast search finds every Gandhi by name, so an episode must name the Mahatma or his world, and crude titles are left out.
+const MAHATMA = /mahatma|gandhiji|gandhian|bapu|satyagraha|salt march|non-?violen|ahimsa|godse|ambedkar|nehru|india|गांधी|ಗಾಂಧಿ|gandhi['’]?s (life|legacy|ideas|politics|vision|salt)|^gandhi\b/i;
+const CRUDE = /boner|vulva|\bnut\b|scumbag|sex|f\*ck|dark true story/i;
+// Pure: an Apple Podcasts search answer -> Gandhi episodes, without the shows or episodes in skip.
+export const episodes = (j, skip = []) => (j?.results || []).map(r => {
+  const t = text(r.trackName).slice(0, 200), u = https(r.trackViewUrl), show = text(r.collectionName).slice(0, 120);
+  return t && u && relevant(t) && MAHATMA.test(t) && !CRUDE.test(t) && !skip.includes(show) && !skip.includes(t) ? { t, u, show, d: String(r.releaseDate || '').slice(0, 10) } : null;
 }).filter(Boolean);
 
 // Pure: this run's items over last run's, newest first, one per link, at most KEEP.
@@ -95,14 +98,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   // Films and series from Wikidata, the hand-listed films always in
   try {
     const listed = [];
-    for (let i = 0; i < hand.films.length; i += 50) listed.push(...await entities({ sites: 'enwiki', titles: hand.films.slice(i, i + 50).join('|'), normalize: '1' }));
+    for (let i = 0; i < hand.films.length; i += 50) listed.push(...await entities({ sites: 'enwiki', titles: hand.films.slice(i, i + 50).join('|') }));
     const listedTitles = new Set(listed.map(e => e.sitelinks?.enwiki?.title));
     for (const t of hand.films) if (!listedTitles.has(t)) console.log(`film "${t}": not on Wikidata under this English Wikipedia title`);
     const rows = (await json(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(SPARQL)}`)).results.bindings;
     const series = new Set(rows.filter(b => b.series?.value === 'true').map(b => b.item.value.split('/').pop()));
     const ids = [...new Set(rows.map(b => b.item.value.split('/').pop()))].filter(id => /^Q\d+$/.test(id) && !cache.has(id));
     for (let i = 0; i < ids.length; i += 50) await entities({ ids: ids.slice(i, i + 50).join('|') });
-    const all = [...cache.values()].map(e => [e.id, fromWikidata(e)]).filter(([, f]) => f);
+    const all = [...cache.values()].filter(e => !hand.skip.includes(e.id)).map(e => [e.id, fromWikidata(e)]).filter(([, f]) => f);
     const byYear = (a, b) => (a.y || '9999').localeCompare(b.y || '9999') || a.name.en.localeCompare(b.name.en);
     out.films = all.filter(([id]) => !series.has(id)).map(([, f]) => f).sort(byYear);
     const handWiki = new Set(out.series.map(s => s.url));
@@ -133,7 +136,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     try { eps.push(...episodes(await json(`https://itunes.apple.com/search?${new URLSearchParams({ term, media: 'podcast', entity: 'podcastEpisode', limit: '200' })}`))); } catch (err) { console.log(`Apple Podcasts "${term}": FAILED ${err.message}`); }
   }
   const handEps = new Set(out.podcasts.map(p => p.url));
-  out.episodes = merge(eps.filter(e => !handEps.has(e.u)), old.episodes);
+  out.episodes = merge(eps.filter(e => !handEps.has(e.u)), (old.episodes || []).filter(e => episodes({ results: [{ trackName: e.t, trackViewUrl: e.u, collectionName: e.show }] }, hand.skip).length));
   console.log(`podcasts: ${eps.length} episodes found this run, ${out.episodes.length} kept`);
 
   await writeFile('data/watch.json', JSON.stringify(out, null, 1) + '\n');
