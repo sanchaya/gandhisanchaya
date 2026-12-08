@@ -1,0 +1,1292 @@
+{
+ "checked": "2026-12-08T15:17:45.697Z",
+ "query": "((subject:(\"Gandhi, Mahatma\") OR creator:(\"Gandhi, Mahatma\") OR creator:(\"Gandhi, M. K.\") OR title:(\"mahatma gandhi\") OR subject:(\"mahatma gandhi\") OR title:(gandhiji) OR title:(bapu)) AND mediatype:texts AND NOT collection:(tvarchive) AND NOT title:(asaram)) OR (title:(गांधी OR गाँधी OR ગાંધી OR ಗಾಂಧಿ OR காந்தி OR గాంధీ OR ഗാന്ധി OR গান্ধী OR \"हिंद स्वराज\" OR \"सत्य के प्रयोग\") AND mediatype:texts)",
+ "total": 3602,
+ "inCatalogue": 3026,
+ "collections": [
+  {
+   "id": "JaiGyan",
+   "n": 1774,
+   "have": 1513,
+   "title": "JaiGyan: Bharat Ek Khoj"
+  },
+  {
+   "id": "digitallibraryindia",
+   "n": 907,
+   "have": 863,
+   "title": "Public Library of India"
+  },
+  {
+   "id": "internetarchivebooks",
+   "n": 740,
+   "have": 682,
+   "title": "Internet Archive Books"
+  },
+  {
+   "id": "printdisabled",
+   "n": 713,
+   "have": 655,
+   "title": "Books for People with Print Disabilities"
+  },
+  {
+   "id": "inlibrary",
+   "n": 586,
+   "have": 528,
+   "title": "Texts to Borrow"
+  },
+  {
+   "id": "TamilVirtualAcademy",
+   "n": 448,
+   "have": 314,
+   "title": "Tamil Virtual Academy"
+  },
+  {
+   "id": "government-documents",
+   "n": 420,
+   "have": 293,
+   "title": "Government Documents (Worldwide)"
+  },
+  {
+   "id": "legislaturesofindia",
+   "n": 347,
+   "have": 222,
+   "title": "Legislatures of India Mirrored Documents"
+  },
+  {
+   "id": "opensource",
+   "n": 180,
+   "have": 111,
+   "title": "Community Texts"
+  },
+  {
+   "id": "GandhiBhavan",
+   "n": 162,
+   "have": 137,
+   "title": "Gandhi Bhavan Collection"
+  },
+  {
+   "id": "fav-lucke133",
+   "n": 134,
+   "have": 116,
+   "title": "lucke133 Favorites"
+  },
+  {
+   "id": "booksbylanguage",
+   "n": 109,
+   "have": 88,
+   "title": "Books by Language"
+  },
+  {
+   "id": "fav-bmunet",
+   "n": 107,
+   "have": 107,
+   "title": "BMUnet Favorites"
+  },
+  {
+   "id": "ArvindGupta",
+   "n": 106,
+   "have": 75,
+   "title": "The Arvind Gupta Collection"
+  },
+  {
+   "id": "vonter_stacks",
+   "n": 105,
+   "have": 102,
+   "title": "The Vonter Stacks"
+  },
+  {
+   "id": "the_stacks",
+   "n": 105,
+   "have": 102,
+   "title": "The Stacks: Collections of Incoming Contributions"
+  },
+  {
+   "id": "HindSwaraj",
+   "n": 103,
+   "have": 103,
+   "title": "Hind Swaraj"
+  },
+  {
+   "id": "patron-library-collection",
+   "n": 98,
+   "have": 60,
+   "title": "Patron Libraries (Libraries from Patrons)"
+  },
+  {
+   "id": "karnatakalegislature",
+   "n": 95,
+   "have": 6,
+   "title": "Documents from the Karnataka Legislature"
+  },
+  {
+   "id": "americana",
+   "n": 83,
+   "have": 83,
+   "title": "American Libraries"
+  },
+  {
+   "id": "fav-ashokght1974",
+   "n": 79,
+   "have": 79,
+   "title": "ashokght1974 Favorites"
+  },
+  {
+   "id": "binghamton-ol",
+   "n": 77,
+   "have": 77,
+   "title": "binghamton-ol"
+  },
+  {
+   "id": "ServantsOfKnowledge",
+   "n": 75,
+   "have": 36,
+   "title": "Servants Of Knowledge"
+  },
+  {
+   "id": "claremont_school_of_theology",
+   "n": 74,
+   "have": 74,
+   "title": "Claremont School of Theology Library Donation"
+  },
+  {
+   "id": "fav-www_jupiter2saturn_com",
+   "n": 71,
+   "have": 70,
+   "title": "www.jupiter2saturn.com Favorites"
+  },
+  {
+   "id": "universityofarizona-ol",
+   "n": 69,
+   "have": 69,
+   "title": "University of Arizona Libraries"
+  },
+  {
+   "id": "universityofcoloradoboulder-ol",
+   "n": 64,
+   "have": 64,
+   "title": "University of Colorado Boulder"
+  },
+  {
+   "id": "americanuniversity-ol",
+   "n": 63,
+   "have": 63,
+   "title": "americanuniversity-ol"
+  },
+  {
+   "id": "wilsoncollege-ol",
+   "n": 63,
+   "have": 63,
+   "title": "John Stewart Memorial Library at Wilson College"
+  },
+  {
+   "id": "centralfilmboardindiacerts",
+   "n": 61,
+   "have": 61,
+   "title": "Certifications of the Central Film Board of Film Certification (CBFC)"
+  },
+  {
+   "id": "universityofoklahoma-ol",
+   "n": 60,
+   "have": 60,
+   "title": "University of Oklahoma Libraries"
+  },
+  {
+   "id": "rochester-ol",
+   "n": 59,
+   "have": 59,
+   "title": "rochester-ol"
+  },
+  {
+   "id": "dartmouthlibrary-ol",
+   "n": 56,
+   "have": 56,
+   "title": "dartmouthlibrary-ol"
+  },
+  {
+   "id": "johnshopkins-ol",
+   "n": 55,
+   "have": 55,
+   "title": "johnshopkins-ol"
+  },
+  {
+   "id": "unb-ol",
+   "n": 55,
+   "have": 55,
+   "title": "unb-ol"
+  },
+  {
+   "id": "gwulibraries-ol",
+   "n": 54,
+   "have": 54,
+   "title": "gwulibraries-ol"
+  },
+  {
+   "id": "the-claremont-colleges-ol",
+   "n": 54,
+   "have": 54,
+   "title": "The Claremont Colleges"
+  },
+  {
+   "id": "community",
+   "n": 49,
+   "have": 46
+  },
+  {
+   "id": "uni-ol",
+   "n": 48,
+   "have": 48,
+   "title": "uni-ol"
+  },
+  {
+   "id": "universallibrary",
+   "n": 46,
+   "have": 46,
+   "title": "Universal Library"
+  },
+  {
+   "id": "booksbylanguage_hindi",
+   "n": 43,
+   "have": 30,
+   "title": "Hindi : Books by Language"
+  },
+  {
+   "id": "swarthmore-ol",
+   "n": 42,
+   "have": 42,
+   "title": "swarthmore-ol"
+  },
+  {
+   "id": "fav-ramap",
+   "n": 37,
+   "have": 32,
+   "title": "RamaP Favorites"
+  },
+  {
+   "id": "fav-trishtrinitron",
+   "n": 36,
+   "have": 36,
+   "title": "Trishtrinitron Favorites"
+  },
+  {
+   "id": "cnusd-ol",
+   "n": 35,
+   "have": 35,
+   "title": "cnusd-ol"
+  },
+  {
+   "id": "fav-arunjana_das",
+   "n": 33,
+   "have": 33,
+   "title": "Arunjana Das Favorites"
+  },
+  {
+   "id": "fav-awanish_upadhyay",
+   "n": 33,
+   "have": 30,
+   "title": "Awanish Upadhyay Favorites"
+  },
+  {
+   "id": "OdiaBibhaba",
+   "n": 33,
+   "have": 33,
+   "title": "Odia Bibhaba"
+  },
+  {
+   "id": "riceuniversity-ol",
+   "n": 33,
+   "have": 33,
+   "title": "riceuniversity-ol"
+  },
+  {
+   "id": "millionbooks",
+   "n": 32,
+   "have": 32,
+   "title": "Million Book Project"
+  },
+  {
+   "id": "koviloorandavarlibrary",
+   "n": 32,
+   "have": 0,
+   "title": "Koviloor Andavar Library"
+  },
+  {
+   "id": "openlibrary-d-ol",
+   "n": 32,
+   "have": 32
+  },
+  {
+   "id": "kalamazoocollege-ol",
+   "n": 32,
+   "have": 32,
+   "title": "Kalamazoo College Library - Open Libraries Collection"
+  },
+  {
+   "id": "journals",
+   "n": 31,
+   "have": 31,
+   "title": "Journals"
+  },
+  {
+   "id": "fav-gfdsa4800",
+   "n": 31,
+   "have": 30,
+   "title": "gfdsa4800 Favorites"
+  },
+  {
+   "id": "fav-jahanzeb_shah",
+   "n": 26,
+   "have": 26,
+   "title": "JAHANZEB SHAH Favorites"
+  },
+  {
+   "id": "shodhgangotri",
+   "n": 26,
+   "have": 26,
+   "title": "Shodhgangotri"
+  },
+  {
+   "id": "fav-pat_indie",
+   "n": 25,
+   "have": 24,
+   "title": "Pat.indie Favorites"
+  },
+  {
+   "id": "drakeuniversity-ol",
+   "n": 25,
+   "have": 25,
+   "title": "Cowles Library"
+  },
+  {
+   "id": "hamiltonpubliclibrary-ol",
+   "n": 25,
+   "have": 25,
+   "title": "Hamilton Public Library - Open Libraries"
+  },
+  {
+   "id": "randolph-macon-college-ol",
+   "n": 25,
+   "have": 25,
+   "title": "randolph-macon-college-ol"
+  },
+  {
+   "id": "udc-ol",
+   "n": 25,
+   "have": 25,
+   "title": "udc-ol"
+  },
+  {
+   "id": "keralalegislature",
+   "n": 25,
+   "have": 12,
+   "title": "Documents from the Kerala Legislature"
+  },
+  {
+   "id": "cua-ol",
+   "n": 24,
+   "have": 24,
+   "title": "cua-ol"
+  },
+  {
+   "id": "marymount-ol",
+   "n": 24,
+   "have": 24,
+   "title": "marymount-ol"
+  },
+  {
+   "id": "folkscanomy",
+   "n": 23,
+   "have": 22,
+   "title": "Folkscanomy: A Library of Books"
+  },
+  {
+   "id": "fav-jp771",
+   "n": 23,
+   "have": 23,
+   "title": "jp771 Favorites"
+  },
+  {
+   "id": "fav-madan_mohan_singi",
+   "n": 23,
+   "have": 23,
+   "title": "Madan Mohan Singi Favorites"
+  },
+  {
+   "id": "belmont-ol",
+   "n": 23,
+   "have": 23,
+   "title": "belmont-ol"
+  },
+  {
+   "id": "fav-navendur",
+   "n": 22,
+   "have": 18,
+   "title": "Navendur Favorites"
+  },
+  {
+   "id": "fav-n_k186",
+   "n": 22,
+   "have": 22,
+   "title": "n k186 Favorites"
+  },
+  {
+   "id": "fav-prashant101094",
+   "n": 21,
+   "have": 20,
+   "title": "Prashant101094 Favorites"
+  },
+  {
+   "id": "trent_university",
+   "n": 20,
+   "have": 20,
+   "title": "Trent University Library Donation"
+  },
+  {
+   "id": "occidentalcollegelibrary-ol",
+   "n": 20,
+   "have": 20,
+   "title": "occidentalcollegelibrary-ol"
+  },
+  {
+   "id": "fav-glennorlando",
+   "n": 19,
+   "have": 19,
+   "title": "GlennOrlando Favorites"
+  },
+  {
+   "id": "fav-anil_bhu320",
+   "n": 18,
+   "have": 18,
+   "title": "Anil.bhu320 Favorites"
+  },
+  {
+   "id": "universityofthewest-ol",
+   "n": 18,
+   "have": 18,
+   "title": "University of the West"
+  },
+  {
+   "id": "fav-j2s_foundation",
+   "n": 18,
+   "have": 18,
+   "title": "J2S Foundation Favorites"
+  },
+  {
+   "id": "bpljordan-ol",
+   "n": 18,
+   "have": 18,
+   "title": "Boston Public Library Jordan Collection"
+  },
+  {
+   "id": "booksbylanguage_tamil",
+   "n": 17,
+   "have": 15,
+   "title": "Tamil : Books by Language"
+  },
+  {
+   "id": "mumukshubhawhncollection",
+   "n": 17,
+   "have": 17,
+   "title": "Mumukshu Bhawan Collection"
+  },
+  {
+   "id": "fav-rohit_gupta696",
+   "n": 17,
+   "have": 17,
+   "title": "Rohit Gupta696 Favorites"
+  },
+  {
+   "id": "marygrovecollege",
+   "n": 17,
+   "have": 17,
+   "title": "Marygrove College Library"
+  },
+  {
+   "id": "shodhganga",
+   "n": 17,
+   "have": 17,
+   "title": "Shodhganga"
+  },
+  {
+   "id": "barryuniversity-ol",
+   "n": 16,
+   "have": 16,
+   "title": "Barry University"
+  },
+  {
+   "id": "fav-mastermind93",
+   "n": 16,
+   "have": 16,
+   "title": "mastermind93 Favorites"
+  },
+  {
+   "id": "fav-anithasiva",
+   "n": 16,
+   "have": 16,
+   "title": "ANITHASIVA Favorites"
+  },
+  {
+   "id": "booksbylanguage_urdu",
+   "n": 15,
+   "have": 15,
+   "title": "Urdu : Books by Language"
+  },
+  {
+   "id": "fav-pb2012",
+   "n": 15,
+   "have": 12,
+   "title": "pb2012 Favorites"
+  },
+  {
+   "id": "AzimPremjiUniversity",
+   "n": 15,
+   "have": 0,
+   "title": "Azim Premji University"
+  },
+  {
+   "id": "worthingtonlibraries-ol",
+   "n": 15,
+   "have": 15,
+   "title": "Worthington Libraries - Open Libraries Collection"
+  },
+  {
+   "id": "fav-meenakshi_sundaram",
+   "n": 14,
+   "have": 8,
+   "title": "meenakshi sundaram Favorites"
+  },
+  {
+   "id": "toronto",
+   "n": 14,
+   "have": 14,
+   "title": "Canadian Libraries"
+  },
+  {
+   "id": "ithacacollege-ol",
+   "n": 14,
+   "have": 14,
+   "title": "ithacacollege-ol"
+  },
+  {
+   "id": "journals_contributions",
+   "n": 13,
+   "have": 13,
+   "title": "Miscellaneous Contributed Journals and Academic Newsletters"
+  },
+  {
+   "id": "fav-bzovii",
+   "n": 13,
+   "have": 13,
+   "title": "bzovii Favorites"
+  },
+  {
+   "id": "fav-tiptoes",
+   "n": 13,
+   "have": 13,
+   "title": "tiptoes Favorites"
+  },
+  {
+   "id": "denverpubliclibrary-ol",
+   "n": 13,
+   "have": 13,
+   "title": "Denver Public Library - Open Libraries"
+  },
+  {
+   "id": "fav-emily_wand",
+   "n": 13,
+   "have": 13,
+   "title": "Emily Wand Favorites"
+  },
+  {
+   "id": "ambslibrary-ol",
+   "n": 13,
+   "have": 13
+  },
+  {
+   "id": "fav-david_england",
+   "n": 12,
+   "have": 12,
+   "title": "David England Favorites"
+  },
+  {
+   "id": "fav-jahanzaib_choudhry",
+   "n": 12,
+   "have": 12,
+   "title": "Jahanzaib Choudhry Favorites"
+  },
+  {
+   "id": "wrlc-ol",
+   "n": 12,
+   "have": 12,
+   "title": "Washington Research Library Consortium - Open Libraries"
+  },
+  {
+   "id": "framingham-ol",
+   "n": 12,
+   "have": 12,
+   "title": "framingham-ol"
+  },
+  {
+   "id": "delawarecountydistrictlibrary-ol",
+   "n": 12,
+   "have": 12,
+   "title": "Delaware County District Library (Ohio) - Open Libraries Collection"
+  },
+  {
+   "id": "fav-artursz",
+   "n": 12,
+   "have": 12,
+   "title": "ArturSz Favorites"
+  },
+  {
+   "id": "saiacs-ol",
+   "n": 12,
+   "have": 12,
+   "title": "saiacs-ol"
+  },
+  {
+   "id": "fav-harpocrates887",
+   "n": 11,
+   "have": 11,
+   "title": "Harpocrates887 Favorites"
+  },
+  {
+   "id": "IJTSRD",
+   "n": 10,
+   "have": 10,
+   "title": "International Journal of Trend in Scientific Research and Development"
+  },
+  {
+   "id": "fav-gandhar23",
+   "n": 10,
+   "have": 10,
+   "title": "Gandhar23 Favorites"
+  },
+  {
+   "id": "fav-sureshpal360",
+   "n": 10,
+   "have": 7,
+   "title": "sureshpal360 Favorites"
+  },
+  {
+   "id": "fav-fran000",
+   "n": 10,
+   "have": 10,
+   "title": "fran000 Favorites"
+  },
+  {
+   "id": "tamil-nadu-legislature",
+   "n": 10,
+   "have": 10,
+   "title": "Documents from the Madras Presidency and Tamil Nadu Legislature"
+  },
+  {
+   "id": "georgetown-university-law-library-ol",
+   "n": 10,
+   "have": 10,
+   "title": "Georgetown University Law Library - Open Libraries Collection"
+  },
+  {
+   "id": "fav-manikhe",
+   "n": 10,
+   "have": 10,
+   "title": "Manikhe Favorites"
+  },
+  {
+   "id": "fav-twang_kyun_gmail_com",
+   "n": 10,
+   "have": 10,
+   "title": "Twang.kyun@gmail.com Favorites"
+  },
+  {
+   "id": "fav-sairaga",
+   "n": 10,
+   "have": 9,
+   "title": "sairaga Favorites"
+  },
+  {
+   "id": "fav-laichar",
+   "n": 9,
+   "have": 8,
+   "title": "laichar Favorites"
+  },
+  {
+   "id": "Vishwakonkani",
+   "n": 9,
+   "have": 7,
+   "title": "Vishwakonkani"
+  },
+  {
+   "id": "gurukul-kangri-university",
+   "n": 9,
+   "have": 9,
+   "title": "Gurukul Kangri University Haridwar Collection"
+  },
+  {
+   "id": "booksbylanguage_sanskrit",
+   "n": 9,
+   "have": 9,
+   "title": "Sanskrit : Books by Language"
+  },
+  {
+   "id": "fav-shrishti",
+   "n": 9,
+   "have": 9,
+   "title": "Shrishti Favorites"
+  },
+  {
+   "id": "fav-rohit_soni214",
+   "n": 9,
+   "have": 8,
+   "title": "Rohit Soni214 Favorites"
+  },
+  {
+   "id": "fav-aristo25",
+   "n": 9,
+   "have": 9,
+   "title": "Aristo25 Favorites"
+  },
+  {
+   "id": "fav-bivas_ghosh671",
+   "n": 9,
+   "have": 8,
+   "title": "Bivas Ghosh671 Favorites"
+  },
+  {
+   "id": "fav-nirmal_pitchai",
+   "n": 9,
+   "have": 8,
+   "title": "nirmal.pitchai Favorites"
+  },
+  {
+   "id": "urukulkangriuniversity",
+   "n": 9,
+   "have": 9,
+   "title": "Gurukul Kangri University Haridwar Collection"
+  },
+  {
+   "id": "patron-schools-colleges-university-libraries",
+   "n": 9,
+   "have": 9,
+   "title": "Patron Schools, Colleges and University Libraries"
+  },
+  {
+   "id": "fav-hailey_bunny",
+   "n": 9,
+   "have": 9,
+   "title": "Hailey.Bunny Favorites"
+  },
+  {
+   "id": "fav-ujjwal_garg",
+   "n": 9,
+   "have": 9,
+   "title": "Ujjwal Garg Favorites"
+  },
+  {
+   "id": "fav-balachandar1976",
+   "n": 8,
+   "have": 1,
+   "title": "BALACHANDAR1976 Favorites"
+  },
+  {
+   "id": "fav-jwile62",
+   "n": 8,
+   "have": 8,
+   "title": "jwile62 Favorites"
+  },
+  {
+   "id": "fav-vinsax",
+   "n": 8,
+   "have": 8,
+   "title": "VinSax Favorites"
+  },
+  {
+   "id": "fav-hemendrakumar_rai",
+   "n": 8,
+   "have": 2
+  },
+  {
+   "id": "fav-madanrediff",
+   "n": 8,
+   "have": 6,
+   "title": "Madanrediff Favorites"
+  },
+  {
+   "id": "fav-information_facebook",
+   "n": 8,
+   "have": 8,
+   "title": "Information Facebook Favorites"
+  },
+  {
+   "id": "fav-ac_phale319",
+   "n": 8,
+   "have": 8,
+   "title": "acèphale319 Favorites"
+  },
+  {
+   "id": "fav-muhammad_salah",
+   "n": 8,
+   "have": 8,
+   "title": "Muhammad Salah Favorites"
+  },
+  {
+   "id": "RojaMuthiah",
+   "n": 8,
+   "have": 6,
+   "title": "Roja Muthiah Research Library"
+  },
+  {
+   "id": "cdl",
+   "n": 8,
+   "have": 8,
+   "title": "California Digital Library"
+  },
+  {
+   "id": "fav-_tefan_da_o",
+   "n": 8,
+   "have": 8,
+   "title": "Štefan Daňo Favorites"
+  },
+  {
+   "id": "university_of_toronto",
+   "n": 8,
+   "have": 8,
+   "title": "University of Toronto"
+  },
+  {
+   "id": "fav-donvalley",
+   "n": 8,
+   "have": 8,
+   "title": "Donvalley Favorites"
+  },
+  {
+   "id": "Princeton",
+   "n": 8,
+   "have": 8,
+   "title": "Princeton Theological Seminary"
+  },
+  {
+   "id": "fav-angel_p_006",
+   "n": 7,
+   "have": 7,
+   "title": "Angel.P.006 Favorites"
+  },
+  {
+   "id": "folkscanomy_religion",
+   "n": 7,
+   "have": 7,
+   "title": "Folkscanomy Religion: Books on Faith, Spirituality and Worship"
+  },
+  {
+   "id": "fav-anup_sharma806",
+   "n": 7,
+   "have": 7,
+   "title": "anup sharma806 Favorites"
+  },
+  {
+   "id": "booksbylanguage_bengali",
+   "n": 7,
+   "have": 2,
+   "title": "Bengali : Books by Language"
+  },
+  {
+   "id": "fav-nikhil_vekariya",
+   "n": 7,
+   "have": 7,
+   "title": "Nikhil Vekariya Favorites"
+  },
+  {
+   "id": "nepal-sanskrit-university",
+   "n": 7,
+   "have": 7,
+   "title": "Nepal Sanskrit University"
+  },
+  {
+   "id": "fav-crbgamer",
+   "n": 7,
+   "have": 7,
+   "title": "crbgamer Favorites"
+  },
+  {
+   "id": "fav-amitbotre",
+   "n": 7,
+   "have": 7,
+   "title": "amitbotre Favorites"
+  },
+  {
+   "id": "fav-nagaraj_madarkal",
+   "n": 7,
+   "have": 1,
+   "title": "Nagaraj Madarkal Favorites"
+  },
+  {
+   "id": "tulsacc-ol",
+   "n": 7,
+   "have": 7,
+   "title": "tulsacc-ol"
+  },
+  {
+   "id": "ColumbiaUniversityLibraries",
+   "n": 7,
+   "have": 7,
+   "title": "Columbia University Libraries"
+  },
+  {
+   "id": "fav-avnishpatil",
+   "n": 7,
+   "have": 7,
+   "title": "avnishpatil@gmail.com Favorites"
+  },
+  {
+   "id": "fav-akshay1992",
+   "n": 6,
+   "have": 6,
+   "title": "akshay1992 Favorites"
+  },
+  {
+   "id": "panini-kanya-maha-vidyalaya-collection",
+   "n": 6,
+   "have": 6,
+   "title": "Panini Kanya Maha Vidyalaya"
+  },
+  {
+   "id": "fav-md_arman714",
+   "n": 6,
+   "have": 6
+  },
+  {
+   "id": "fav-prabhatchoudhary",
+   "n": 6,
+   "have": 6,
+   "title": "PrabhatChoudhary Favorites"
+  },
+  {
+   "id": "fav-rajk1223",
+   "n": 6,
+   "have": 5,
+   "title": "RajK1223 Favorites"
+  },
+  {
+   "id": "fav-ambekar_dinesh",
+   "n": 6,
+   "have": 5,
+   "title": "Ambekar Dinesh Favorites"
+  },
+  {
+   "id": "fav-d_vilas_rao193",
+   "n": 6,
+   "have": 5,
+   "title": "D Vilas Rao193 Favorites"
+  },
+  {
+   "id": "fav-tayyab12",
+   "n": 6,
+   "have": 6,
+   "title": "Tayyab12 Favorites"
+  },
+  {
+   "id": "fav-md_arman770",
+   "n": 6,
+   "have": 6,
+   "title": "Md Arman770 Favorites"
+  },
+  {
+   "id": "folkscanomy_miscellaneous",
+   "n": 6,
+   "have": 5,
+   "title": "Folkscanomy Miscellaneous"
+  },
+  {
+   "id": "fav-srinivasa_gopalan_v",
+   "n": 6,
+   "have": 2,
+   "title": "Srinivasa Gopalan.V Favorites"
+  },
+  {
+   "id": "nationaluniversity",
+   "n": 6,
+   "have": 6,
+   "title": "National University"
+  },
+  {
+   "id": "fav-rohit_soni912",
+   "n": 6,
+   "have": 6,
+   "title": "Rohit Soni912 Favorites"
+  },
+  {
+   "id": "fav-triston480",
+   "n": 6,
+   "have": 6,
+   "title": "triston480 Favorites"
+  },
+  {
+   "id": "fav-drishtikone",
+   "n": 6,
+   "have": 6,
+   "title": "drishtikone Favorites"
+  },
+  {
+   "id": "fav-therese_terndrup",
+   "n": 6,
+   "have": 6,
+   "title": "Therese Terndrup Favorites"
+  },
+  {
+   "id": "GandhiBhavan-Print",
+   "n": 6,
+   "have": 6,
+   "title": "House of Gandhi Print Collection"
+  },
+  {
+   "id": "fav-stevexx",
+   "n": 6,
+   "have": 6,
+   "title": "stevexx Favorites"
+  },
+  {
+   "id": "fav-sahra21",
+   "n": 6,
+   "have": 6,
+   "title": "sahra21 Favorites"
+  },
+  {
+   "id": "robarts",
+   "n": 6,
+   "have": 6,
+   "title": "University of Toronto - Robarts Library"
+  },
+  {
+   "id": "fav-johnsmith2020",
+   "n": 6,
+   "have": 6,
+   "title": "JohnSmith2020 Favorites"
+  },
+  {
+   "id": "columbiamrlpamphlets",
+   "n": 6,
+   "have": 6,
+   "title": "Missionary Research Library pamphlets"
+  },
+  {
+   "id": "fav-vimudha",
+   "n": 6,
+   "have": 6,
+   "title": "Vimudha Favorites"
+  },
+  {
+   "id": "impactjournals",
+   "n": 5,
+   "have": 5,
+   "title": "Impact Journals"
+  },
+  {
+   "id": "fav-md_salman_khan",
+   "n": 5,
+   "have": 5,
+   "title": "Md Salman Khan Favorites"
+  },
+  {
+   "id": "fav-josh69",
+   "n": 5,
+   "have": 4,
+   "title": "Josh69 Favorites"
+  },
+  {
+   "id": "fav-desertdestiny",
+   "n": 5,
+   "have": 3,
+   "title": "desertdestiny Favorites"
+  },
+  {
+   "id": "fav-darcella_cross",
+   "n": 5,
+   "have": 5,
+   "title": "Darcella Cross Favorites"
+  },
+  {
+   "id": "fav-kashish_chopdekar",
+   "n": 5,
+   "have": 5,
+   "title": "kashish chopdekar Favorites"
+  },
+  {
+   "id": "fav-tagenarine",
+   "n": 5,
+   "have": 5,
+   "title": "Tagenarine Favorites"
+  },
+  {
+   "id": "fav-swswswswsw",
+   "n": 5,
+   "have": 5,
+   "title": "swswswswsw Favorites"
+  },
+  {
+   "id": "fav-cathalaska",
+   "n": 5,
+   "have": 5,
+   "title": "cathalaska Favorites"
+  },
+  {
+   "id": "fav-mandar_maddy",
+   "n": 5,
+   "have": 5,
+   "title": "Mandar maddy Favorites"
+  },
+  {
+   "id": "fav-aru13",
+   "n": 5,
+   "have": 5,
+   "title": "aru13 Favorites"
+  },
+  {
+   "id": "fav-elizabeth_monachan906",
+   "n": 5,
+   "have": 5,
+   "title": "Elizabeth Monachan906 Favorites"
+  },
+  {
+   "id": "fav-h_k_rai",
+   "n": 5,
+   "have": 1,
+   "title": "H.k. Rai Favorites"
+  },
+  {
+   "id": "fav-nv2009",
+   "n": 5,
+   "have": 5,
+   "title": "nv2009 Favorites"
+  },
+  {
+   "id": "fav-camodoran_icloud_com",
+   "n": 5,
+   "have": 5,
+   "title": "camdoran Favorites"
+  },
+  {
+   "id": "miltonpubliclibrary-ol",
+   "n": 5,
+   "have": 5,
+   "title": "Milton Public Library - Open Libraries"
+  },
+  {
+   "id": "fav-rajeev_gulati",
+   "n": 5,
+   "have": 5,
+   "title": "Rajeev Gulati Favorites"
+  },
+  {
+   "id": "fav-hlrn",
+   "n": 5,
+   "have": 5,
+   "title": "HLRN Favorites"
+  },
+  {
+   "id": "fav-ethelpugh",
+   "n": 5,
+   "have": 5,
+   "title": "ethelpugh Favorites"
+  },
+  {
+   "id": "buddhist-digital-resource-center",
+   "n": 5,
+   "have": 5,
+   "title": "Buddhist Digital Resource Center"
+  },
+  {
+   "id": "geo_restricted",
+   "n": 5,
+   "have": 5
+  },
+  {
+   "id": "graduatetheologicalunion",
+   "n": 5,
+   "have": 5,
+   "title": "Graduate Theological Union Library and Archives"
+  },
+  {
+   "id": "fav-chapalan",
+   "n": 5,
+   "have": 5,
+   "title": "Chapalan Favorites"
+  },
+  {
+   "id": "fav-pds209",
+   "n": 5,
+   "have": 5,
+   "title": "pds209 Favorites"
+  },
+  {
+   "id": "fav-a_yoheswaran",
+   "n": 5,
+   "have": 5,
+   "title": "A Yoheswaran Favorites"
+  },
+  {
+   "id": "fav-dayalal123",
+   "n": 5,
+   "have": 5,
+   "title": "DAYALAL123 Favorites"
+  },
+  {
+   "id": "fav-lul_06",
+   "n": 5,
+   "have": 5,
+   "title": "Lulú06 Favorites"
+  },
+  {
+   "id": "fav-maestrospracticos_gmail_com",
+   "n": 5,
+   "have": 5,
+   "title": "maestrospracticos@gmail.com Favorites"
+  },
+  {
+   "id": "fav-xulux",
+   "n": 5,
+   "have": 5,
+   "title": "xulux Favorites"
+  },
+  {
+   "id": "fav-chellabasu",
+   "n": 5,
+   "have": 5,
+   "title": "ChellaBasu Favorites"
+  },
+  {
+   "id": "fav-fraucoach",
+   "n": 5,
+   "have": 5,
+   "title": "fraucoach Favorites"
+  },
+  {
+   "id": "fav-ziaedu",
+   "n": 5,
+   "have": 5,
+   "title": "ziaedu Favorites"
+  },
+  {
+   "id": "fav-bookytwist",
+   "n": 5,
+   "have": 5,
+   "title": "Bookytwist Favorites"
+  },
+  {
+   "id": "fav-user889904",
+   "n": 5,
+   "have": 5,
+   "title": "अमर कुमार रतन Favorites"
+  },
+  {
+   "id": "KannadaUniversity",
+   "n": 5,
+   "have": 3,
+   "title": "Kannada University, Hampi | ಕನ್ನಡ ವಿಶ್ವವಿದ್ಯಾಲಯ, ಹಂಪಿ"
+  },
+  {
+   "id": "fav-g_sagar_reddy",
+   "n": 5,
+   "have": 5,
+   "title": "G SAGAR REDDY Favorites"
+  }
+ ]
+}
