@@ -139,7 +139,7 @@ The interface is in English, Kannada and Hindi. All of its words are in `i18n/en
 
 Run locally: `node scripts/harvest.mjs && python3 -m http.server`, then open http://localhost:8000. Gather only some sources: `node scripts/harvest.mjs wp-en ia-cwmg`. Test: `node test/harvest.test.mjs && node test/news.test.mjs && node test/i18n.test.mjs` (Node 22).
 
-A collaborative initiative of [Servants of Knowledge](https://servantsofknowledge.in) and [Sanchaya](https://sanchaya.org). Ideated by Omshivaprakash.
+A collaborative initiative of [Servants of Knowledge](https://servantsofknowledge.in) and [Sanchaya](https://sanchaya.org). The project idea came from N Vishu kumar; the portal was conceived by Omshivaprakash. With thanks to the many people and organisations who have helped.
 
 The host organisation will be credited here and in the site footer: set `footer_host` in each `i18n/*.json` file, for example `" · Hosted by <a href=\"https://…\">Name</a>"`.
 
