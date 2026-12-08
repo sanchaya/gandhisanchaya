@@ -7,7 +7,6 @@ const $ = id => document.getElementById(id);
 const el = (tag, { href, ...props } = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); if (href) e.href = href; e.append(...kids.filter(k => k != null)); return e; };
 const fold = s => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const TABS = ['', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
-const NAMES = { en: 'Gandhi Sanchaya', kn: 'ಗಾಂಧಿ ಸಂಚಯ', hi: 'गांधी संचय' };
 const ERAS = [[1869, 1948], [1869, 1893], [1893, 1914], [1915, 1919], [1920, 1929], [1930, 1935], [1936, 1941], [1942, 1948]];
 const fmt = d => { const [y, m, day] = d.split('-').map(Number); return !m ? String(y) : new Date(Date.UTC(y, m - 1, day || 1)).toLocaleDateString(`${lang}-IN`, { timeZone: 'UTC', month: 'short', ...(day && { day: 'numeric' }) }); };
 
@@ -17,7 +16,6 @@ let life = { events: [], places: {}, volumes: [] }, milestones = [], places = {}
 
 apply(); switcher();
 document.title = t('life_title');
-$('othernames').textContent = Object.entries(NAMES).filter(([l]) => l !== lang).map(([, n]) => n).join(' · ');
 $('tabs').replaceChildren(...TABS.map(id => el('a', { href: './#' + id }, t(`tab_${id || 'all'}`), el('small', {}, ''))),
   el('a', { href: 'life.html', ariaCurrent: 'page' }, t('tab_life'), el('small', {}, '1869–1948')));
 $('tabs').querySelector('[aria-current]').scrollIntoView({ inline: 'center', block: 'nearest' });

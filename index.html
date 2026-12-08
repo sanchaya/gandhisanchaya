@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Kannada:wght@500;700&family=Noto+Serif+Devanagari:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#list" data-i18n="skip">Skip to the collection</a>
@@ -21,15 +21,13 @@
 
 <header class="top">
   <a class="brand" href="./" aria-label="Gandhi Sanchaya home">
-    <img src="img/charkha.svg" alt="" width="52" height="52">
+    <img src="img/charkha.svg" alt="" width="40" height="40">
     <span>
       <span class="name" data-i18n="name">Gandhi Sanchaya</span>
-      <span class="deva" id="othernames">ಗಾಂಧಿ ಸಂಚಯ · गांधी संचय</span>
+      <span class="deva" data-i18n="eyebrow">Gandhian resources from many archives, in one place</span>
     </span>
   </a>
   <nav class="langs" data-langs></nav>
-  <p class="eyebrow" data-i18n="eyebrow">Gandhian resources from many archives, in one place</p>
-  <p class="quote"><span data-i18n="quote">“My life is my message.”</span> <span class="by" data-i18n="quote_by">— M. K. Gandhi</span></p>
 </header>
 
 <nav class="tabs" aria-label="Kinds of material" id="tabs"></nav>
@@ -48,6 +46,7 @@
       </select>
     </div>
     <p id="status" class="status" role="status" data-i18n="loading">Loading the collection…</p>
+    <div id="shelves"></div>
     <ul id="list" class="cards" tabindex="-1"></ul>
     <p class="more"><button id="more" class="btn" hidden>Show more</button></p>
   </section>
@@ -78,9 +77,10 @@
 </main>
 
 <footer>
+  <p class="quote"><span data-i18n="quote">“My life is my message.”</span> <span class="by" data-i18n="quote_by">— M. K. Gandhi</span></p>
   <a href="#contribute" data-i18n="footer_add">Index your collection</a> · <span data-i18n-html="footer_by"></span>
 </footer>
 
-<script data-cfasync="false" src="app.js?v=2" type="module"></script>
+<script data-cfasync="false" src="app.js?v=3" type="module"></script>
 </body>
 </html>
