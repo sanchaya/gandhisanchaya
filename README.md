@@ -22,6 +22,21 @@ Source kinds (`scripts/sources.mjs`):
 
 Every source also has `id`, `name`, `org`, `home`, optional `type` (`book, manuscript, audio, video, photo, stamp, article, other`) and `max`. Source data is treated as untrusted: text is stripped to plain text, links must be `http(s)`, and the page renders everything as text.
 
+## News
+
+The News tab shows reports about Gandhi from the press worldwide, and old newspapers. `news-sources.json` lists the news sources; `.github/workflows/news.yml` runs `scripts/news.mjs` every three hours and writes `data/news.json`.
+
+| kind | reads |
+|------|-------|
+| `gnews` | Google News search RSS for one edition and language (`q`, `hl`, `gl`, `ceid`, `l`) |
+| `gdelt` | GDELT's monitor of world press in 65 languages (`q`, `timespan`) |
+| `loc` | Library of Congress, Chronicling America US newspapers (`q`, `from`, `to`) |
+| `gallica` | Bibliothèque nationale de France press issues (`q`, a CQL query) |
+| `europeana` | Europeana newspapers (`q`; set an `EUROPEANA_KEY` repository secret to use your own free key instead of the shared demo key) |
+| `ia` | Internet Archive scans, used for Gandhi's own journals (`q`) |
+
+Sources marked `"old": true` are historical and are read afresh each run. Today's news piles up run after run, the same headline from two editions is shown once, and reports older than 60 days drop out. Headlines about other Gandhis, the rural jobs scheme and MG Road are left out. Test: `node test/news.test.mjs`.
+
 ## Index a collection
 
 Gandhian organisations open an [Index your collection](https://github.com/sanchaya/gandhisanchaya/issues/new?template=add-collection.yml) issue. The `add-collection.yml` workflow validates it, reads the collection once, adds it to `sources.json` and the organisation to `orgs.json`, replies and closes the issue. To remove a source, delete its line from `sources.json`.
@@ -32,6 +47,6 @@ To add an organisation that has no collection to index yet, add a line to `orgs.
 
 The interface is in English, Kannada and Hindi. All of its words are in `i18n/en.json`, `i18n/kn.json` and `i18n/hi.json`; any page can use them through `i18n/i18n.js` (`data-i18n` attributes in HTML, `t('key')` in scripts). A key missing from a language falls back to English. To correct a translation, edit that file; to add a language, copy `en.json`, translate it and add the code to `LANGS` in `i18n.js`. `node test/i18n.test.mjs` checks that every file has the same keys. The Kannada and Hindi text is a first draft that needs review by native speakers.
 
-Run locally: `node scripts/harvest.mjs && python3 -m http.server`, then open http://localhost:8000. Gather only some sources: `node scripts/harvest.mjs wp-en ia-cwmg`. Test: `node test/harvest.test.mjs && node test/i18n.test.mjs` (Node 22).
+Run locally: `node scripts/harvest.mjs && python3 -m http.server`, then open http://localhost:8000. Gather only some sources: `node scripts/harvest.mjs wp-en ia-cwmg`. Test: `node test/harvest.test.mjs && node test/news.test.mjs && node test/i18n.test.mjs` (Node 22).
 
 © [Sanchaya](https://sanchaya.org) and [Sanchi Foundation](https://sanchifoundation.org)
