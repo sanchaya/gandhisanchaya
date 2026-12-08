@@ -1,0 +1,44 @@
+// Book shop: Gandhi's own works, Kannada and Hindi editions and biographies from data/shop.json,
+// each linked to an amazon.in search carrying the Associates tag set in that file.
+import { t, apply, switcher } from './i18n/i18n.js';
+
+const $ = id => document.getElementById(id);
+const el = (tag, { href, ...props } = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); if (href) e.href = href; e.append(...kids.filter(k => k != null)); return e; };
+const TABS = ['', 'news', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
+const GROUPS = ['all', 'works', 'indian', 'lives'];
+const LANG = { en: 'English', kn: 'ಕನ್ನಡ', hi: 'हिन्दी' };
+
+apply(); switcher();
+document.title = t('shop_title');
+$('tabs').replaceChildren(el('a', { href: 'life' }, t('tab_life'), el('small', {}, '1869–1948')),
+  el('a', { href: 'day' }, t('tab_day'), el('small', {}, '')),
+  el('a', { href: 'games' }, t('tab_games'), el('small', {}, '')),
+  el('a', { href: 'shop', ariaCurrent: 'page' }, t('tab_shop'), el('small', {}, '')),
+  ...TABS.map(id => el('a', { href: './#' + (id || 'all') }, t(`tab_${id || 'all'}`), el('small', {}, ''))));
+$('tabs').querySelector('[aria-current]').scrollIntoView({ inline: 'center', block: 'nearest' });
+
+const data = await fetch('data/shop.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+if (!data) { $('books').textContent = t('life_failed'); throw new Error('shop data did not load'); }
+
+// shortcut: search links, not product pages, since editions and ASINs change; add an "asin" field if a book needs an exact edition.
+const link = b => {
+  const u = new URL(b.asin ? `https://www.amazon.in/dp/${b.asin}` : 'https://www.amazon.in/s');
+  if (!b.asin) u.searchParams.set('k', b.q || `${b.t} ${b.by}`);
+  if (data.tag) u.searchParams.set('tag', data.tag);
+  return u.href;
+};
+
+const pick = $('pick');
+pick.replaceChildren(...GROUPS.map(g => el('button', { type: 'button', className: 'chip', textContent: t(`shop_${g}`), onclick: () => { location.hash = g; } })));
+
+function route() {
+  const g = GROUPS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'all';
+  pick.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', GROUPS[i] === g));
+  $('books').replaceChildren(...data.books.filter(b => g === 'all' || b.g === g).map(b => el('li', { className: 'book', lang: b.l },
+    el('small', {}, [LANG[b.l], b.pub].filter(Boolean).join(' · ')),
+    el('h2', {}, b.t),
+    el('p', {}, b.by),
+    el('a', { href: link(b), target: '_blank', rel: 'sponsored noopener', lang: document.documentElement.lang }, t('shop_buy')))));
+}
+addEventListener('hashchange', route);
+route();
