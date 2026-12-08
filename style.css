@@ -16,6 +16,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .brand .name { display: block; font: 700 1.45rem/1.15 var(--serif); }
 .brand .deva { display: block; font-size: .78rem; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand .quote { font: italic .85rem var(--serif); color: var(--ink); }
+.tagline { flex: 1; min-width: 0; margin: 0; text-align: center; font: 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+:lang(kn) .tagline, :lang(hi) .tagline { font: 13px/1.4 inherit; letter-spacing: 0; }
 .quote .by { font-style: normal; color: var(--mute); font-size: .8rem; }
 .langs { display: flex; gap: 4px; flex: none; }
 .langs button { font: inherit; font-size: .8rem; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--mute); cursor: pointer; min-height: 30px; }
@@ -70,7 +72,9 @@ footer { text-align: center; padding: 18px 16px 26px; font: 12px/1.8 var(--mono)
   .top { padding: 8px 12px; }
   .brand .name { font-size: 1.15rem; }
   .brand .quote { font-size: .72rem; }
-  .brand .quote .by, footer .about { display: none; }
+  .brand .quote .by { display: none; }
+  .top { flex-wrap: wrap; row-gap: 2px; }
+  .tagline { order: 3; flex-basis: 100%; text-align: left; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .brand img { width: 32px; height: 32px; }
   .langs button { padding: 2px 7px; }
   main { padding: 14px 14px 30px; }
