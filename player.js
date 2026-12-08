@@ -96,7 +96,7 @@ async function start(autoplay) {
     if (!ch.item) { title.textContent = t(ch.state === 'empty' ? 'ch_empty' : 'loading'); return; }
     title.textContent = ch.item.t; title.href = safe(ch.item.u) || '';
     meta.textContent = ch.state === 'failed' ? t('ch_failed') : ch.state === 'blocked' ? t('ch_tap') : [partOf(ch), credit(ch)].filter(Boolean).join(' · ');
-    pic.src = safe(ch.item.i) || 'img/charkha.svg';
+    pic.src = safe(ch.item.i) || 'img/logo.svg';
     setSession(ch);
     save({ on: true, u: ch.item.u, part: ch.part, time: Math.floor(audio.currentTime || 0), playing: on || (ch.state === 'loading' && saved().playing) });
   });

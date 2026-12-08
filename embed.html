@@ -38,7 +38,7 @@
     x.img && el('img', { src: x.img, alt: '', referrerPolicy: 'no-referrer', onerror() { this.remove(); } }),
     el('p', { className: 'year', textContent: x.y }), el('h1', {}, el('a', { href: `day#${md}`, target: '_blank', rel: 'noopener', textContent: x.title })),
     x.place && el('p', { className: 'where', textContent: x.place })].filter(Boolean) : []),
-    el('div', { className: 'foot' }, more, el('img', { src: 'img/charkha.svg', alt: t('name') })));
+    el('div', { className: 'foot' }, more, el('img', { src: 'img/logo.svg', alt: t('name') })));
 </script>
 </body>
 </html>
