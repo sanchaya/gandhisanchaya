@@ -4,7 +4,7 @@ on:
     - cron: '10 23 * * 3' # weekly, Wednesdays: new films on Wikidata, new videos and episodes, link check
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, claude/project-thread-bry8dt]
     paths: [watch.json, scripts/watch.mjs] # a hand-listed addition shows up right away
 permissions:
   contents: write
