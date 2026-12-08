@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newspapers Gandhi published and edited – Gandhi Sanchaya</title>
+<meta name="description" content="Indian Opinion, Young India, Navajivan, Harijan, Harijan Sevak and Harijanbandhu: the papers Mahatma Gandhi founded and edited, issue by issue, from Internet Archive and the Gandhi Heritage Portal.">
+<meta property="og:title" content="Newspapers Gandhi published and edited – Gandhi Sanchaya">
+<meta property="og:image" content="img/charkha.svg">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/charkha.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Kannada:wght@500;700&family=Noto+Serif+Devanagari:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="papers.css?v=1">
+</head>
+<body>
+<div class="rule"></div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Gandhi Sanchaya home">
+    <img src="img/charkha.svg" alt="" width="40" height="40">
+    <span>
+      <span class="name" data-i18n="name">Gandhi Sanchaya</span>
+      <span class="deva quote"><span data-i18n="quote">“My life is my message.”</span> <span class="by" data-i18n="quote_by">— M. K. Gandhi</span></span>
+    </span>
+  </a>
+  <p class="tagline" data-i18n="eyebrow">Gandhian resources from many archives, in one place</p>
+  <nav class="langs" data-langs></nav>
+</header>
+
+<nav class="tabs" aria-label="Sections" id="tabs"></nav>
+
+<main id="main">
+  <h1 class="sr-only" data-i18n="papers_h">Newspapers Gandhi published and edited</h1>
+  <nav class="papers" id="papers" data-i18n-attr="aria-label:papers_h"></nav>
+  <section class="paper" id="paper" aria-live="polite"></section>
+  <nav class="years" id="years" data-i18n-attr="aria-label:papers_years"></nav>
+  <ul id="list" class="cards" tabindex="-1"></ul>
+  <nav class="pager" aria-label="Pages">
+    <button id="prev" class="btn" aria-label="Previous page" data-i18n-attr="aria-label:prev">‹</button>
+    <span id="range" aria-live="polite"></span>
+    <button id="next" class="btn" aria-label="Next page" data-i18n-attr="aria-label:next">›</button>
+  </nav>
+</main>
+
+<footer>
+  <a href="takedown" data-i18n="takedown_link">Takedown requests</a> ·
+  <span data-i18n-html="footer_by"></span>
+</footer>
+
+<script src="papers.js?v=1" type="module"></script>
+<script src="player.js" type="module"></script>
+</body>
+</html>
