@@ -1,5 +1,6 @@
 {
   "tag": "techfiz0a-21",
+  "langs": {"en": "English", "kn": "ಕನ್ನಡ", "hi": "हिन्दी", "gu": "ગુજરાતી", "mr": "मराठी", "ta": "தமிழ்", "te": "తెలుగు", "ml": "മലയാളം", "bn": "বাংলা", "pa": "ਪੰਜਾਬੀ", "as": "অসমীয়া", "ur": "اردو"},
   "books": [
     {"g": "works", "t": "An Autobiography or The Story of My Experiments with Truth", "by": "M. K. Gandhi", "pub": "Navajivan", "l": "en", "asin": "817229008X"},
     {"g": "works", "t": "Hind Swaraj or Indian Home Rule", "by": "M. K. Gandhi", "pub": "Navajivan", "l": "en", "asin": "8172290713"},
@@ -16,6 +17,16 @@
     {"g": "indian", "t": "सत्य के प्रयोग अथवा आत्मकथा", "by": "मो. क. गांधी", "l": "hi", "asin": "8121265045"},
     {"g": "indian", "t": "हिन्द स्वराज", "by": "मो. क. गांधी", "l": "hi", "asin": "9362051303"},
     {"g": "indian", "t": "पहला गिरमिटिया", "by": "गिरिराज किशोर", "l": "hi", "asin": "8170289521"},
+    {"g": "indian", "t": "સત્યના પ્રયોગો અથવા આત્મકથા", "by": "મો. ક. ગાંધી", "pub": "Navajivan", "l": "gu", "asin": "817229042X"},
+    {"g": "indian", "t": "હિંદ સ્વરાજ", "by": "મો. ક. ગાંધી", "pub": "Navajivan", "l": "gu", "asin": "8172290527"},
+    {"g": "indian", "t": "सत्याचे प्रयोग अथवा आत्मकथा", "by": "मो. क. गांधी", "l": "mr", "asin": "8177865439"},
+    {"g": "indian", "t": "சத்திய சோதனை", "by": "மோ. க. காந்தி", "l": "ta", "asin": "8183455824"},
+    {"g": "indian", "t": "గాంధీ ఆత్మకథ లేక సత్యశోధన", "by": "మో. క. గాంధీ", "l": "te", "asin": "B00HWWN6H8"},
+    {"g": "indian", "t": "എന്റെ സത്യാന്വേഷണ പരീക്ഷണങ്ങൾ", "by": "മോ. ക. ഗാന്ധി", "pub": "DC Books", "l": "ml", "asin": "812642219X"},
+    {"g": "indian", "t": "আত্মকথা অথবা সত্যের প্রয়োগ", "by": "মো. ক. গান্ধী", "pub": "Navajivan", "l": "bn", "asin": "8172291299"},
+    {"g": "indian", "t": "ਮੇਰੇ ਸੱਚ ਦੇ ਪ੍ਰਯੋਗ", "by": "ਮੋ. ਕ. ਗਾਂਧੀ", "l": "pa", "asin": "B00NS5RA6G"},
+    {"g": "indian", "t": "মোৰ সত্যৰ অন্বেষণ", "by": "মহাত্মা গান্ধী", "l": "as", "asin": "B09DGT9S5H"},
+    {"g": "indian", "t": "تلاشِ حق", "by": "مہاتما گاندھی", "l": "ur", "q": "Gandhi autobiography Urdu"},
     {"g": "lives", "t": "My Life Is My Message (Vols I–IV)", "by": "Narayan Desai", "l": "en", "asin": "8125037063"},
     {"g": "lives", "t": "Gandhi Before India", "by": "Ramachandra Guha", "l": "en", "asin": "014342341X"},
     {"g": "lives", "t": "Gandhi: The Years That Changed the World, 1914–1948", "by": "Ramachandra Guha", "l": "en", "asin": "0143452657"},
