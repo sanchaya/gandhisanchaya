@@ -8,7 +8,7 @@ const el = (tag, { href, ...props } = {}, ...kids) => { const e = Object.assign(
 const TABS = ['', 'news', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
 const GAMES = { quiz: playQuiz, match: playMatch, jigsaw: playJigsaw, crossword: playCrossword };
 const year = d => d.slice(0, 4);
-const check = d => el('a', { href: `life.html#${year(d)}`, className: 'check' }, t('g_check_map'));
+const check = d => el('a', { href: `life#${year(d)}`, className: 'check' }, t('g_check_map'));
 const fmt = d => { const [y, m, day] = d.split('-').map(Number); return !m ? String(y) : new Date(Date.UTC(y, m - 1, day || 1)).toLocaleDateString(`${lang}-IN`, { timeZone: 'UTC', year: 'numeric', month: 'short', ...(day && { day: 'numeric' }) }); };
 const photo = (name, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(name.replace(/ /g, '_'))}?width=${w}`;
 const commons = name => `https://commons.wikimedia.org/wiki/${encodeURIComponent(`File:${name}`.replace(/ /g, '_'))}`;
@@ -16,9 +16,9 @@ const say = el('p', { className: 'say', role: 'status' });
 
 apply(); switcher();
 document.title = t('games_title');
-$('tabs').replaceChildren(el('a', { href: 'life.html' }, t('tab_life'), el('small', {}, '1869–1948')),
-  el('a', { href: 'day.html' }, t('tab_day'), el('small', {}, '')),
-  el('a', { href: 'games.html', ariaCurrent: 'page' }, t('tab_games'), el('small', {}, '')),
+$('tabs').replaceChildren(el('a', { href: 'life' }, t('tab_life'), el('small', {}, '1869–1948')),
+  el('a', { href: 'day' }, t('tab_day'), el('small', {}, '')),
+  el('a', { href: 'games', ariaCurrent: 'page' }, t('tab_games'), el('small', {}, '')),
   ...TABS.map(id => el('a', { href: './#' + (id || 'all') }, t(`tab_${id || 'all'}`), el('small', {}, ''))));
 $('tabs').querySelector('[aria-current]').scrollIntoView({ inline: 'center', block: 'nearest' });
 

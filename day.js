@@ -1,6 +1,6 @@
 // "On this day with Gandhi" and share cards. The address says what to show:
-//   day.html              today (India time)       day.html#04-06      a calendar day, from data/days/MM-DD.json (scripts/today.mjs)
-//   day.html#1930-04-06   one date, from life.json  day.html#c/<id>     a catalogue item (photo, stamp, book…), id from id.js
+//   day              today (India time)       day#04-06      a calendar day, from data/days/MM-DD.json (scripts/today.mjs)
+//   day#1930-04-06   one date, from life.json  day#c/<id>     a catalogue item (photo, stamp, book…), id from id.js
 // A "/n" on a day picks which entry the card shows. The card can be shared as a picture drawn on a canvas.
 // Data text goes into the page only as text, and links only as https.
 import { t, num, lang, apply, switcher } from './i18n/i18n.js';
@@ -20,7 +20,7 @@ const get = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : nu
 
 apply(); switcher();
 document.title = t('day_title');
-$('tabs').replaceChildren(el('a', { href: 'life.html' }, t('tab_life'), el('small', {}, '1869–1948')), el('a', { href: 'day.html', ariaCurrent: 'page' }, t('tab_day'), el('small', {}, dayName(todayMD()))), el('a', { href: 'games.html' }, t('tab_games'), el('small', {}, '')),
+$('tabs').replaceChildren(el('a', { href: 'life' }, t('tab_life'), el('small', {}, '1869–1948')), el('a', { href: 'day', ariaCurrent: 'page' }, t('tab_day'), el('small', {}, dayName(todayMD()))), el('a', { href: 'games' }, t('tab_games'), el('small', {}, '')),
   ...TABS.map(id => el('a', { href: './#' + (id || 'all') }, t(`tab_${id || 'all'}`), el('small', {}, ''))));
 $('tabs').querySelector('[aria-current]').scrollIntoView({ inline: 'center', block: 'nearest' });
 
@@ -78,7 +78,7 @@ function show() {
 }
 
 const sub = x => (view.step ? x.place : x.when) || ''; // a day's card already names the date
-const link = () => `${SITE}day.html#${view.key}${view.n ? `/${view.n}` : ''}`;
+const link = () => `${SITE}day#${view.key}${view.n ? `/${view.n}` : ''}`;
 const text = () => { const x = view.items[Math.min(view.n, view.items.length - 1)]; return x ? `${view.label ? view.label + ' · ' : ''}${x.year && view.step ? x.year + ': ' : ''}${x.title}` : ''; };
 
 function step(dir) {
@@ -137,7 +137,7 @@ $('share').addEventListener('click', async () => {
 });
 $('copy').addEventListener('click', () => copy(link(), $('copy'), 'share_copied'));
 $('png').addEventListener('click', async () => { const f = await picture(), a = el('a', { href: URL.createObjectURL(f), download: f.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); });
-$('embed').addEventListener('click', () => copy(`<iframe src="${SITE}embed.html?lang=${lang}" title="${t('tab_day')} – ${t('name')}" width="360" height="420" style="border:1px solid #e8e8e8;border-radius:8px" loading="lazy"></iframe>`, $('embed'), 'share_embed_done'));
+$('embed').addEventListener('click', () => copy(`<iframe src="${SITE}embed?lang=${lang}" title="${t('tab_day')} – ${t('name')}" width="360" height="420" style="border:1px solid #e8e8e8;border-radius:8px" loading="lazy"></iframe>`, $('embed'), 'share_embed_done'));
 $('prevday').addEventListener('click', () => step(-1));
 $('nextday').addEventListener('click', () => step(1));
 addEventListener('keydown', e => { if (!e.target.closest('input, textarea') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) step(e.key === 'ArrowLeft' ? -1 : 1); });

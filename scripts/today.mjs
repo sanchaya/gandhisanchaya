@@ -50,14 +50,14 @@ export function feeds(all, today, n = 7) {
     const d = new Date(`${today}T00:00:00Z`);
     d.setUTCDate(d.getUTCDate() - i);
     const iso = d.toISOString().slice(0, 10), day = all[iso.slice(5)];
-    items.push({ iso, day, url: `${SITE}day.html#${day.d}`, title: `On this day, ${dayName(day.d)} · ${headline(day)}`, text: lines(day).join('\n'),
+    items.push({ iso, day, url: `${SITE}day#${day.d}`, title: `On this day, ${dayName(day.d)} · ${headline(day)}`, text: lines(day).join('\n'),
       date: new Date(`${iso}T06:00:00+05:30`) });
   }
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
 <title>On this day with Gandhi – Gandhi Sanchaya</title>
-<link>${SITE}day.html</link>
+<link>${SITE}day</link>
 <atom:link href="${SITE}feed.xml" rel="self" type="application/rss+xml"/>
 <description>Where Mahatma Gandhi was and what he wrote on this date, from The Collected Works of Mahatma Gandhi. One card a day.</description>
 <language>en-in</language>
@@ -71,7 +71,7 @@ ${items.map(x => `<item>
 </channel>
 </rss>
 `;
-  const json = { version: 'https://jsonfeed.org/version/1.1', title: 'On this day with Gandhi – Gandhi Sanchaya', home_page_url: `${SITE}day.html`, feed_url: `${SITE}feed.json`,
+  const json = { version: 'https://jsonfeed.org/version/1.1', title: 'On this day with Gandhi – Gandhi Sanchaya', home_page_url: `${SITE}day`, feed_url: `${SITE}feed.json`,
     language: 'en-IN', items: items.map(x => ({ id: `gandhisanchaya-day-${x.iso}`, url: x.url, title: x.title, content_text: x.text, date_published: x.date.toISOString() })) };
   return { rss, json: JSON.stringify(json, null, 1) + '\n' };
 }

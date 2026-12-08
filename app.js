@@ -39,7 +39,7 @@ function route() {
   const counts = Object.groupBy(cat.items, i => i.k);
   $('tabs').replaceChildren(...TABS.map(id => el('a', { href: '#' + (id || 'all'), ...(id === tab && { ariaCurrent: 'page' }) }, t(`tab_${id || 'all'}`),
     el('small', {}, id === '' ? num(cat.items.length) : counts[id] ? num(counts[id].length) : ''))));
-  $('tabs').prepend(el('a', { href: 'life.html' }, t('tab_life'), el('small', {}, '1869–1948')), el('a', { href: 'day.html' }, t('tab_day'), el('small', {}, '')), el('a', { href: 'games.html' }, t('tab_games'), el('small', {}, '')));
+  $('tabs').prepend(el('a', { href: 'life' }, t('tab_life'), el('small', {}, '1869–1948')), el('a', { href: 'day' }, t('tab_day'), el('small', {}, '')), el('a', { href: 'games' }, t('tab_games'), el('small', {}, '')));
   $('browse').hidden = tab === 'orgs' || tab === 'contribute';
   $('orgs').hidden = tab !== 'orgs';
   $('contribute').hidden = tab !== 'contribute';
@@ -125,7 +125,7 @@ function card(i) {
   return el('li', { className: 'card' }, cover(i),
     el('h3', {}, el('a', { href, target: '_blank', rel: 'noopener', textContent: i.t })),
     el('p', { className: 'meta' }, el('span', { className: 'tag', textContent: t(`kind_${i.k}`) }), (i.d ? [i.d.length > 4 ? date(i.d + 'T12:00:00') : i.d, i.c, i.l] : [i.c, i.y, i.l]).filter(Boolean).join(' · ')),
-    el('p', { className: 'meta' }, i.k === 'news' ? null : el('a', { className: 'share', href: `day.html#c/${itemId(i.u)}`, textContent: t('share') }), s?.org || s?.name || ''));
+    el('p', { className: 'meta' }, i.k === 'news' ? null : el('a', { className: 'share', href: `day#c/${itemId(i.u)}`, textContent: t('share') }), s?.org || s?.name || ''));
 }
 
 function showOrgs() {

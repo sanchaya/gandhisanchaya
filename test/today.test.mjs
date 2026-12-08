@@ -21,7 +21,7 @@ assert.equal(all['05-01'].l.length, 0);
 
 const { rss, json } = feeds(all, '2026-04-07', 3);
 assert.match(rss, /<title>On this day, 6 April · 1930: Breaks the salt law at Dandi<\/title>/);
-assert.match(rss, /day\.html#04-06/);
+assert.match(rss, /gandhisanchaya\/day#04-06/);
 assert.equal((rss.match(/<item>/g) || []).length, 3);
 assert.equal(JSON.parse(json).items[1].id, 'gandhisanchaya-day-2026-04-06');
 

@@ -41,16 +41,16 @@ Every entry is a share card with a short link:
 
 | link | shows |
 |------|-------|
-| `day.html#04-06` | 6 April across his life; `#04-06/2` puts the third entry on the card |
-| `day.html#1930-04-06` | one date, every writing of it (the life map's share links) |
-| `day.html#c/<id>` | a catalogue item (photo, stamp, book…); the id is a hash of its link (`id.js`), and every card in the collection has a Share link |
+| `day#04-06` | 6 April across his life; `#04-06/2` puts the third entry on the card |
+| `day#1930-04-06` | one date, every writing of it (the life map's share links) |
+| `day#c/<id>` | a catalogue item (photo, stamp, book…); the id is a hash of its link (`id.js`), and every card in the collection has a Share link |
 
 Share uses the phone's share sheet with a 1080 × 1080 picture of the card (drawn on a canvas, so nothing is rendered on a server), and falls back to WhatsApp, Copy link and Download image. A picture from a site that does not allow it (no CORS) is left off the image.
 
 Partners can paste a small card of the day into their own pages ("Embed on your site" copies this):
 
 ```html
-<iframe src="https://sanchaya.github.io/gandhisanchaya/embed.html?lang=kn" width="360" height="420" style="border:1px solid #e8e8e8;border-radius:8px" loading="lazy"></iframe>
+<iframe src="https://sanchaya.github.io/gandhisanchaya/embed?lang=kn" width="360" height="420" style="border:1px solid #e8e8e8;border-radius:8px" loading="lazy"></iframe>
 ```
 
 ## Games

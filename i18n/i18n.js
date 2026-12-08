@@ -2,6 +2,9 @@
 // language falls back to English. In HTML, data-i18n="key" sets the text, data-i18n-html="key"
 // the markup (translation files are ours, so their few links and <code> tags are trusted),
 // data-i18n-attr="placeholder:key aria-label:key" sets attributes.
+// Clean addresses: GitHub Pages serves day.html at /day, so an old .html link shows without it.
+if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
+
 export const LANGS = { en: 'English', kn: 'ಕನ್ನಡ', hi: 'हिन्दी' };
 const LOCALE = { en: 'en-IN', kn: 'kn-IN', hi: 'hi-IN' };
 const base = new URL('.', import.meta.url);
