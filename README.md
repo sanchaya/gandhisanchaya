@@ -37,6 +37,7 @@ The News tab shows reports about Gandhi from the press worldwide, and old newspa
 
 | kind | reads |
 |------|-------|
+| `bing` | Bing News search RSS for one market, with thumbnails (`q`, `mkt`, `l`) |
 | `gnews` | Google News search RSS for one edition and language (`q`, `hl`, `gl`, `ceid`, `l`) |
 | `gdelt` | GDELT's monitor of world press in 65 languages (`q`, `timespan`) |
 | `loc` | Library of Congress, Chronicling America US newspapers (`q`, `from`, `to`) |
@@ -44,7 +45,7 @@ The News tab shows reports about Gandhi from the press worldwide, and old newspa
 | `europeana` | Europeana newspapers (`q`; set an `EUROPEANA_KEY` repository secret to use your own free key instead of the shared demo key) |
 | `ia` | Internet Archive scans, used for Gandhi's own journals (`q`) |
 
-Sources marked `"old": true` are historical and are read afresh each run. Today's news piles up run after run, the same headline from two editions is shown once, and reports older than 60 days drop out. Headlines about other Gandhis, the rural jobs scheme and MG Road are left out. Test: `node test/news.test.mjs`.
+Sources marked `"old": true` are historical and are read afresh each run. Today's news piles up run after run, the same headline from two editions is shown once, and reports older than 60 days drop out. A headline must name Gandhi; headlines about other Gandhis, the rural jobs scheme, MG Road or places named after him are left out. Stories that come without a picture get the preview image their own page gives for sharing, where it has one. Test: `node test/news.test.mjs`.
 
 ## Index a collection
 
