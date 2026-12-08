@@ -67,6 +67,16 @@ let lastFit = null; // the map's box settles after fonts and the ruler load: fit
 new ResizeObserver(() => { map.invalidateSize(); if (lastFit && !picked) map.fitBounds(lastFit, fitOpts()); }).observe($('map'));
 map.on('dragstart', () => { lastFit = null; });
 map.zoomControl.setPosition('bottomright');
+// Place names that would overlap one already shown are hidden; the event label and the biggest places come first.
+const declutter = () => requestAnimationFrame(() => {
+  const shown = [];
+  for (const e of [...document.querySelectorAll('.leaflet-tooltip.mslabel'), ...document.querySelectorAll('.leaflet-tooltip.plabel')]) {
+    e.style.visibility = '';
+    const r = e.getBoundingClientRect();
+    if (shown.some(o => r.left < o.right + 2 && r.right > o.left - 2 && r.top < o.bottom && r.bottom > o.top)) e.style.visibility = 'hidden'; else shown.push(r);
+  }
+});
+map.on('zoomend moveend', declutter);
 // Arrow keys pan and +/- zoom from anywhere on the page, except while typing, on the year ruler
 // (its arrows change the year) or on the map itself (Leaflet already handles keys there).
 const STEP = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
@@ -196,23 +206,25 @@ function render(fit) {
 function drawMap(st, counts, ms, fit) {
   layer.clearLayers();
   const path = st.map(s => places[s.p]).filter(Boolean);
-  if (path.length > 1) L.polyline(path, { color: '#8a8a8a', weight: 1, dashArray: '3 4', interactive: false }).addTo(layer);
+  if (path.length > 1) L.polyline(path, { color: '#8a8a8a', weight: 1, dashArray: '3 4', opacity: picked ? 0.35 : 1, interactive: false }).addTo(layer);
   const pts = [], top = new Set(Object.entries(counts).sort((a, b) => b[1].length - a[1].length).slice(0, 10).map(([k]) => k)), label = (ll, name, offset) =>
     L.circleMarker(ll, { radius: 0, stroke: false, interactive: false }).bindTooltip(name, { permanent: true, direction: 'right', className: 'plabel', offset }).addTo(layer);
-  for (const [p, list] of Object.entries(counts)) {
+  for (const [p, list] of Object.entries(counts).sort((a, b) => b[1].length - a[1].length)) {
     pts.push(places[p]);
     L.circleMarker(places[p], { radius: Math.min(4 + Math.sqrt(list.length) * 1.4, 26), color: '#1a1a1a', weight: picked?.p === p ? 2.5 : 1, fillColor: '#1a1a1a', fillOpacity: 0.12 })
       .bindPopup(() => popup(p, list.length, list[0][0], list.at(-1)[0])).addTo(layer);
     if (top.has(p) || picked?.p === p) label(places[p], p, [Math.min(4 + Math.sqrt(list.length) * 1.4, 26), 0]);
   }
-  // Life events: red pins above every other pin, named on the map when the year has few (on phones the card above names them).
+  // Life events: red pins above every other pin.
   for (const x of ms) if (places[x.p]) {
     pts.push(places[x.p]);
     const m = L.marker(places[x.p], { zIndexOffset: 1000, keyboard: false, icon: L.divIcon({ className: 'mspin', iconSize: [14, 14] }) })
       .on('click', () => { picked = { ms: x, p: x.p }; render(false); }).addTo(layer);
-    if (!whole && ms.length <= 4 && innerWidth > 640) m.bindTooltip(`${when(x)} · ${x.t}`, { permanent: true, direction: 'top', offset: [0, -8], className: 'mslabel' });
+    // Only the chosen event is named on the map (the cards above name the rest), so labels never pile up.
+    if (picked?.ms === x && innerWidth > 640) m.bindTooltip(`${when(x)} · ${x.t}`, { permanent: true, direction: 'top', offset: [0, -8], className: 'mslabel' });
     else m.bindTooltip(el('div', {}, x.photo ? img(x.photo, 320) : null, `${when(x)} · ${x.t}`), { direction: 'top' });
   }
+  declutter();
   const focus = picked && (picked.visit?.ll || places[picked.p]);
   if (focus && story.on) map.flyTo(focus, 5, { duration: 1.6 / story.speed });
   else if (focus) map.setView(focus, Math.max(map.getZoom(), 5));
