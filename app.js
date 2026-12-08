@@ -2,6 +2,7 @@
 // Catalogue text is untrusted, so it only ever goes into the page as text, and links only as http(s).
 import { t, num, date, apply, switcher, lang } from './i18n/i18n.js';
 import { itemId } from './id.js';
+import { nav } from './nav.js';
 const $ = id => document.getElementById(id);
 const TABS = ['', 'news', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
 const safe = u => (/^https:\/\//.test(u || '') ? u : null);
@@ -38,13 +39,10 @@ function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   tab = TABS.includes(h) ? h : '';
   const counts = Object.groupBy(cat.items, i => i.k);
-  $('tabs').replaceChildren(...TABS.map(id => el('a', { href: '#' + (id || 'all'), ...(id === tab && { ariaCurrent: 'page' }) }, t(`tab_${id || 'all'}`),
-    el('small', {}, id === '' ? num(cat.items.length) : counts[id] ? num(counts[id].length) : ''))));
-  $('tabs').prepend(el('a', { href: 'life' }, t('tab_life'), el('small', {}, '1869–1948')), el('a', { href: 'photos' }, t('tab_photos'), el('small', {}, '')), el('a', { href: 'papers' }, t('tab_papers'), el('small', {}, '1903–1956')), el('a', { href: 'day' }, t('tab_day'), el('small', {}, '')), el('a', { href: 'games' }, t('tab_games'), el('small', {}, '')), el('a', { href: 'watch' }, t('tab_watch'), el('small', {}, '')), el('a', { href: 'shop' }, t('tab_shop'), el('small', {}, '')));
+  nav('./#' + (tab || 'all'), Object.fromEntries(TABS.map(id => [`./#${id || 'all'}`, id === '' ? num(cat.items.length) : counts[id] ? num(counts[id].length) : ''])));
   $('browse').hidden = tab === 'orgs' || tab === 'contribute';
   $('orgs').hidden = tab !== 'orgs';
   $('contribute').hidden = tab !== 'contribute';
-  $('tabs').querySelector('[aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   if (tab === 'orgs') return showOrgs();
   if (tab === 'contribute') return;
   fillFilters();

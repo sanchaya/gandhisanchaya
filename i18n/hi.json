@@ -246,5 +246,11 @@
  "watch_channel": "चैनल",
  "watch_latest": "इन चैनलों के नए गांधी वीडियो",
  "watch_more_eps": "और गांधी एपिसोड",
- "watch_updated": "{d} को अद्यतन"
+ "watch_updated": "{d} को अद्यतन",
+ "menu": "मेनू",
+ "menu_life": "जीवन",
+ "menu_library": "पुस्तकालय",
+ "menu_watch": "देखें और सुनें",
+ "menu_join": "जुड़िए",
+ "menu_films": "फ़िल्में और धारावाहिक"
 }

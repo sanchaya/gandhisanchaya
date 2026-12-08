@@ -246,5 +246,11 @@
  "watch_channel": "ಚಾನೆಲ್",
  "watch_latest": "ಈ ಚಾನೆಲ್‌ಗಳ ಇತ್ತೀಚಿನ ಗಾಂಧಿ ವಿಡಿಯೋಗಳು",
  "watch_more_eps": "ಇನ್ನಷ್ಟು ಗಾಂಧಿ ಸಂಚಿಕೆಗಳು",
- "watch_updated": "{d} ರಂದು ನವೀಕರಿಸಲಾಗಿದೆ"
+ "watch_updated": "{d} ರಂದು ನವೀಕರಿಸಲಾಗಿದೆ",
+ "menu": "ಮೆನು",
+ "menu_life": "ಜೀವನ",
+ "menu_library": "ಗ್ರಂಥಾಲಯ",
+ "menu_watch": "ನೋಡಿ ಕೇಳಿ",
+ "menu_join": "ಕೈಜೋಡಿಸಿ",
+ "menu_films": "ಚಲನಚಿತ್ರಗಳು ಮತ್ತು ಸರಣಿಗಳು"
 }

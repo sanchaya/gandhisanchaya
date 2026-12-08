@@ -3,10 +3,10 @@
 // (#1930) keeps the year. Licence and author come live from Commons, so they always match the file page.
 // Data text goes into the page only as text.
 import { t, num, lang, apply, switcher } from './i18n/i18n.js';
+import { nav } from './nav.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, { href, ...props } = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); if (href) e.href = href; e.append(...kids.filter(k => k != null)); return e; };
-const TABS = ['', 'news', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
 const photo = (name, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(name.replace(/ /g, '_'))}?width=${w}`;
 const commons = name => `https://commons.wikimedia.org/wiki/${encodeURIComponent(`File:${name}`.replace(/ /g, '_'))}`;
 const fmt = d => { const [y, m, day] = d.split('-').map(Number); return !m ? String(y) : new Date(Date.UTC(y, m - 1, day || 1)).toLocaleDateString(`${lang}-IN`, { timeZone: 'UTC', year: 'numeric', month: 'long', ...(day && { day: 'numeric' }) }); };
@@ -17,10 +17,7 @@ const plain = html => new DOMParser().parseFromString(html || '', 'text/html').b
 
 apply(); switcher();
 document.title = t('photos_title');
-$('tabs').replaceChildren(el('a', { href: 'life' }, t('tab_life'), el('small', {}, '1869–1948')), el('a', { href: 'photos', ariaCurrent: 'page' }, t('tab_photos'), el('small', {}, '')), el('a', { href: 'papers' }, t('tab_papers'), el('small', {}, '1903–1956')),
-  el('a', { href: 'day' }, t('tab_day'), el('small', {}, '')), el('a', { href: 'games' }, t('tab_games'), el('small', {}, '')), el('a', { href: 'watch' }, t('tab_watch'), el('small', {}, '')), el('a', { href: 'shop' }, t('tab_shop'), el('small', {}, '')),
-  ...TABS.map(id => el('a', { href: './#' + (id || 'all') }, t(`tab_${id || 'all'}`), el('small', {}, ''))));
-$('tabs').querySelector('[aria-current]').scrollIntoView({ inline: 'center', block: 'nearest' });
+nav('photos');
 
 const photos = await fetch('data/photos.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null);
 if (!photos?.length) { $('card').textContent = t('life_failed'); throw new Error('photos did not load'); }

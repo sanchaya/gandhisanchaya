@@ -246,5 +246,11 @@
  "watch_channel": "Channel",
  "watch_latest": "Latest Gandhi videos from these channels",
  "watch_more_eps": "More Gandhi episodes",
- "watch_updated": "Updated {d}"
+ "watch_updated": "Updated {d}",
+ "menu": "Menu",
+ "menu_life": "Life",
+ "menu_library": "Library",
+ "menu_watch": "Watch & listen",
+ "menu_join": "Join in",
+ "menu_films": "Films & series"
 }

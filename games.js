@@ -1,11 +1,11 @@
 // Games: a quiz, matching events to years, picture puzzles and crosswords, all from data/milestones.json
 // and data/games.json. After each answer a link opens that year on the life map, where the event can be checked.
 import { t, lang, apply, switcher } from './i18n/i18n.js';
+import { nav } from './nav.js';
 import { shuffle, quiz, match, crossword, same } from './games-core.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, { href, ...props } = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); if (href) e.href = href; e.append(...kids.filter(k => k != null)); return e; };
-const TABS = ['', 'news', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
 const GAMES = { quiz: playQuiz, match: playMatch, jigsaw: playJigsaw, crossword: playCrossword };
 const year = d => d.slice(0, 4);
 const check = d => el('a', { href: `life#${year(d)}`, className: 'check' }, t('g_check_map'));
@@ -16,12 +16,7 @@ const say = el('p', { className: 'say', role: 'status' });
 
 apply(); switcher();
 document.title = t('games_title');
-$('tabs').replaceChildren(el('a', { href: 'life' }, t('tab_life'), el('small', {}, '1869–1948')),
-  el('a', { href: 'photos' }, t('tab_photos'), el('small', {}, '')), el('a', { href: 'papers' }, t('tab_papers'), el('small', {}, '1903–1956')),
-  el('a', { href: 'day' }, t('tab_day'), el('small', {}, '')),
-  el('a', { href: 'games', ariaCurrent: 'page' }, t('tab_games'), el('small', {}, '')), el('a', { href: 'watch' }, t('tab_watch'), el('small', {}, '')), el('a', { href: 'shop' }, t('tab_shop'), el('small', {}, '')),
-  ...TABS.map(id => el('a', { href: './#' + (id || 'all') }, t(`tab_${id || 'all'}`), el('small', {}, ''))));
-$('tabs').querySelector('[aria-current]').scrollIntoView({ inline: 'center', block: 'nearest' });
+nav('games');
 
 const get = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 const [ms, data] = await Promise.all([get('data/milestones.json'), get('data/games.json')]);

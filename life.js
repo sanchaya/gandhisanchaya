@@ -3,12 +3,12 @@
 // The map is drawn from outline files in data/, so the page needs no tile server or key.
 // Data text goes into the page only as text.
 import { t, num, lang, apply, switcher } from './i18n/i18n.js';
+import { nav } from './nav.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, { href, ...props } = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); if (href) e.href = href; e.append(...kids.filter(k => k != null)); return e; };
 const svg = (tag, attrs = {}, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
 const fold = s => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const TABS = ['', 'news', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
 const MIN = 1869, MAX = 1948;
 const ERAS = [[1869, 1893], [1893, 1914], [1915, 1919], [1920, 1929], [1930, 1935], [1936, 1941], [1942, 1948]]
   .map(([from, to], i) => ({ from, to, label: t(`era_${i + 1}`).replace(/\s*\d{4}–\d{4}$/, '') }));
@@ -28,9 +28,7 @@ let year = Math.min(MAX, Math.max(MIN, +location.hash.slice(1) || 1930)), whole 
 
 apply(); switcher();
 document.title = t('life_title');
-$('tabs').replaceChildren(el('a', { href: 'life', ariaCurrent: 'page' }, t('tab_life'), el('small', {}, '1869–1948')), el('a', { href: 'photos' }, t('tab_photos'), el('small', {}, '')), el('a', { href: 'papers' }, t('tab_papers'), el('small', {}, '1903–1956')), el('a', { href: 'day' }, t('tab_day'), el('small', {}, '')), el('a', { href: 'games' }, t('tab_games'), el('small', {}, '')), el('a', { href: 'watch' }, t('tab_watch'), el('small', {}, '')), el('a', { href: 'shop' }, t('tab_shop'), el('small', {}, '')),
-  ...TABS.map(id => el('a', { href: './#' + (id || 'all') }, t(`tab_${id || 'all'}`), el('small', {}, ''))));
-$('tabs').querySelector('[aria-current]').scrollIntoView({ inline: 'center', block: 'nearest' });
+nav('life');
 
 const get = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 const [l, m, p, world, india, states, visit] = await Promise.all(['data/life.json', 'data/milestones.json', 'data/places.json', 'data/world.geojson', 'data/india-boundary.geojson', 'data/south-asia-states.geojson', 'data/visit.json'].map(get));

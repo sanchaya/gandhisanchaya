@@ -1,21 +1,15 @@
 // Book shop: Gandhi's own works, Kannada and Hindi editions and biographies from data/shop.json,
 // each linked to its amazon.in product page (or a search when no ASIN is known), carrying the Associates tag in that file.
 import { t, apply, switcher } from './i18n/i18n.js';
+import { nav } from './nav.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, { href, ...props } = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); if (href) e.href = href; e.append(...kids.filter(k => k != null)); return e; };
-const TABS = ['', 'news', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
 const GROUPS = ['all', 'works', 'indian', 'lives'];
 
 apply(); switcher();
 document.title = t('shop_title');
-$('tabs').replaceChildren(el('a', { href: 'life' }, t('tab_life'), el('small', {}, '1869–1948')),
-  el('a', { href: 'photos' }, t('tab_photos'), el('small', {}, '')), el('a', { href: 'papers' }, t('tab_papers'), el('small', {}, '1903–1956')),
-  el('a', { href: 'day' }, t('tab_day'), el('small', {}, '')),
-  el('a', { href: 'games' }, t('tab_games'), el('small', {}, '')),
-  el('a', { href: 'watch' }, t('tab_watch'), el('small', {}, '')), el('a', { href: 'shop', ariaCurrent: 'page' }, t('tab_shop'), el('small', {}, '')),
-  ...TABS.map(id => el('a', { href: './#' + (id || 'all') }, t(`tab_${id || 'all'}`), el('small', {}, ''))));
-$('tabs').querySelector('[aria-current]').scrollIntoView({ inline: 'center', block: 'nearest' });
+nav('shop');
 
 const data = await fetch('data/shop.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 if (!data) { $('books').textContent = t('life_failed'); throw new Error('shop data did not load'); }

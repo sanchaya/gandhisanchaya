@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Kannada:wght@500;700&family=Noto+Serif+Devanagari:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <div class="rule"></div>
@@ -29,6 +29,8 @@
   <p class="tagline" data-i18n="eyebrow">Gandhian resources from many archives, in one place</p>
   <nav class="langs" data-langs></nav>
 </header>
+
+<nav class="tabs" id="tabs"></nav>
 
 <main id="main" class="prose page">
   <h1 data-i18n="takedown_h"></h1>
@@ -51,8 +53,9 @@
 
 <script type="module">
 import { t, apply, switcher } from './i18n/i18n.js';
+import { nav } from './nav.js';
 const EMAIL = 'omshivaprakash@gmail.com'; // takedown requests from people without GitHub
-apply(); switcher();
+apply(); switcher(); nav('takedown');
 document.title = t('takedown_title');
 if (EMAIL) { const li = document.getElementById('byemail'); li.innerHTML = t('takedown_how_email', { email: EMAIL }); li.hidden = false; }
 </script>

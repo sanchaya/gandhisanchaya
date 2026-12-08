@@ -1,16 +1,15 @@
 // Gandhi TV: the video items of the catalogue, one after another, in today's line-up (player.js does the playing).
 import { t, apply, switcher } from './i18n/i18n.js';
+import { nav } from './nav.js';
 import { channel, credit, partOf, setSession } from './player.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, { href, ...props } = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); if (href) e.href = href; e.append(...kids.filter(k => k != null)); return e; };
 const safe = u => (/^https:\/\//.test(u || '') ? u : null);
-const TABS = ['', 'news', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
 
 apply(); switcher();
 document.title = t('tv_title');
-$('tabs').replaceChildren(el('a', { href: 'life' }, t('tab_life'), el('small', {}, '1869–1948')), el('a', { href: 'photos' }, t('tab_photos'), el('small', {}, '')), el('a', { href: 'papers' }, t('tab_papers'), el('small', {}, '1903–1956')), el('a', { href: 'day' }, t('tab_day'), el('small', {}, '')), el('a', { href: 'games' }, t('tab_games'), el('small', {}, '')), el('a', { href: 'watch' }, t('tab_watch'), el('small', {}, '')), el('a', { href: 'shop' }, t('tab_shop'), el('small', {}, '')),
-  ...TABS.map(id => el('a', { href: './#' + (id || 'all') }, t(`tab_${id || 'all'}`), el('small', {}, ''))));
+nav('tv');
 
 const video = $('video');
 const tv = await channel('video', video, ch => {
