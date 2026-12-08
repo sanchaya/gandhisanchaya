@@ -1,0 +1,18 @@
+name: Survey IA collections
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/ia-collections.mjs, .github/workflows/ia-collections.yml]
+permissions:
+  contents: write
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/ia-collections.mjs
+      - run: scripts/commit.sh "Survey Internet Archive collections" data/ia-collections.json
