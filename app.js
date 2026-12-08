@@ -31,6 +31,7 @@ function route() {
   const counts = Object.groupBy(cat.items, i => i.k);
   $('tabs').replaceChildren(...TABS.map(id => el('a', { href: '#' + id, ...(id === tab && { ariaCurrent: 'page' }) }, t(`tab_${id || 'all'}`),
     el('small', {}, id === '' ? num(cat.items.length) : counts[id] ? num(counts[id].length) : ''))));
+  $('tabs').append(el('a', { href: 'life.html' }, t('tab_life'), el('small', {}, '1869–1948')));
   $('browse').hidden = tab === 'orgs' || tab === 'contribute';
   $('orgs').hidden = tab !== 'orgs';
   $('contribute').hidden = tab !== 'contribute';
