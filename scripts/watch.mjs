@@ -100,6 +100,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const listed = [];
     for (let i = 0; i < hand.films.length; i += 50) listed.push(...await entities({ sites: 'enwiki', titles: hand.films.slice(i, i + 50).join('|') }));
     const listedTitles = new Set(listed.map(e => e.sitelinks?.enwiki?.title));
+    console.log(`listed films found: ${listed.map(e => `${e.id} ${e.sitelinks?.enwiki?.title}`).join(', ')}`);
     for (const t of hand.films) if (!listedTitles.has(t)) console.log(`film "${t}": not on Wikidata under this English Wikipedia title`);
     const rows = (await json(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(SPARQL)}`)).results.bindings;
     const series = new Set(rows.filter(b => b.series?.value === 'true').map(b => b.item.value.split('/').pop()));
@@ -110,6 +111,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     out.films = all.filter(([id]) => !series.has(id)).map(([, f]) => f).sort(byYear);
     const handWiki = new Set(out.series.map(s => s.url));
     out.wdSeries = all.filter(([id, f]) => series.has(id) && !handWiki.has(f.wiki)).map(([, f]) => f).sort(byYear);
+    console.log(`series ids: ${[...series].join(' ')}`);
     console.log(`Wikidata: ${out.films.length} films (${playable(out.films).length} free to play), ${out.wdSeries.length} series`);
   } catch (err) {
     out.films = old.films || []; out.wdSeries = old.wdSeries || [];
@@ -133,7 +135,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   // Gandhi podcast episodes from Apple Podcasts search
   const eps = [];
   for (const term of ['Mahatma Gandhi', 'Gandhi']) {
-    try { eps.push(...episodes(await json(`https://itunes.apple.com/search?${new URLSearchParams({ term, media: 'podcast', entity: 'podcastEpisode', limit: '200' })}`))); } catch (err) { console.log(`Apple Podcasts "${term}": FAILED ${err.message}`); }
+    try { eps.push(...episodes(await json(`https://itunes.apple.com/search?${new URLSearchParams({ term, media: 'podcast', entity: 'podcastEpisode', limit: '200' })}`), hand.skip)); } catch (err) { console.log(`Apple Podcasts "${term}": FAILED ${err.message}`); }
   }
   const handEps = new Set(out.podcasts.map(p => p.url));
   out.episodes = merge(eps.filter(e => !handEps.has(e.u)), (old.episodes || []).filter(e => episodes({ results: [{ trackName: e.t, trackViewUrl: e.u, collectionName: e.show }] }, hand.skip).length));
