@@ -39,6 +39,7 @@ The News tab shows reports about Gandhi from the press worldwide, and old newspa
 
 | kind | reads |
 |------|-------|
+| `bing` | Bing News search RSS for one market, with thumbnails (`q`, `mkt`, `l`) |
 | `gnews` | Google News search RSS for one edition and language (`q`, `hl`, `gl`, `ceid`, `l`) |
 | `gdelt` | GDELT's monitor of world press in 65 languages (`q`, `timespan`) |
 | `loc` | Library of Congress, Chronicling America US newspapers (`q`, `from`, `to`) |
@@ -46,7 +47,20 @@ The News tab shows reports about Gandhi from the press worldwide, and old newspa
 | `europeana` | Europeana newspapers (`q`; set an `EUROPEANA_KEY` repository secret to use your own free key instead of the shared demo key) |
 | `ia` | Internet Archive scans, used for Gandhi's own journals (`q`) |
 
-Sources marked `"old": true` are historical and are read afresh each run. Today's news piles up run after run, the same headline from two editions is shown once, and reports older than 60 days drop out. Headlines about other Gandhis, the rural jobs scheme and MG Road are left out. Test: `node test/news.test.mjs`.
+Sources marked `"old": true` are historical and are read afresh each run. Today's news piles up run after run, the same headline from two editions is shown once, and reports older than 60 days drop out. A headline must name Gandhi; headlines about other Gandhis, the rural jobs scheme, MG Road or places named after him are left out. Stories that come without a picture get the preview image their own page gives for sharing, where it has one. Test: `node test/news.test.mjs`.
+
+## Scheduled updates (GitHub Actions)
+
+| Workflow | When | Updates |
+|----------|------|---------|
+| `harvest.yml` | daily, and when `sources.json` or a script changes | `data/catalog.json`: every source, with fresh thumbnails |
+| `news.yml` | every 3 hours | `data/news.json` |
+| `life.yml` | monthly | `data/life.json`: the life map from the Collected Works |
+| `check-links.yml` | weekly | `data/dead.json`: item pages, pictures and organisation sites that are gone; the page hides them |
+| `add-collection.yml` | when an organisation opens an issue | `sources.json`, `orgs.json` |
+| `test.yml` | every push and pull request | runs all tests |
+
+Each workflow writes only its own files and commits through `scripts/commit.sh`, which retries the push when another workflow pushed first, so they never overwrite each other. GitHub emails the repository owner when a scheduled run fails.
 
 ## Index a collection
 
