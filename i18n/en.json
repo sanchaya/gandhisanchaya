@@ -255,5 +255,15 @@
  "menu_join": "Join in",
  "menu_films": "Films & series",
  "about_sok": "<strong>Servants of Knowledge</strong> is a volunteer-run non-profit that scans books and makes them free to read on the Internet Archive. It began in 2015, when Carl Malamud and Omshivaprakash brought their digitisation work together. At Gandhi Bhavan in Bengaluru, its volunteers scan the library's Gandhi collection under the motto \"Scanning is the new spinning\", as part of the All India Gandhi Library project.",
- "about_sanchaya": "<strong>Sanchaya</strong> is a volunteer community, started in 2007, that brings Kannada books and culture online and makes them free to read, among them the complete Vachana and Dasa literature volumes. It has also put Kannada books by and about Gandhi online."
+ "about_sanchaya": "<strong>Sanchaya</strong> is a volunteer community, started in 2007, that brings Kannada books and culture online and makes them free to read, among them the complete Vachana and Dasa literature volumes. It has also put Kannada books by and about Gandhi online.",
+ "tab_support": "Support",
+ "support_title": "Support Gandhi Sanchaya",
+ "support_h": "Ways to support",
+ "support_p": "Every gift funds a real piece of work, from a cup of coffee to a new feature. Together they make our goal of {goal} this year.",
+ "support_note": "Online giving is not set up yet. Write to us about any activity and we will reply with the details.",
+ "support_everyday": "Everyday work",
+ "support_larger": "Larger gifts · a sponsor can be credited on the work they make possible",
+ "support_flagship": "Flagship project",
+ "support_goal": "Goal",
+ "support_contact": "Contact us to sponsor"
 }

@@ -9,7 +9,7 @@ const MENUS = [ // [label key, icon, items]; an item is [href, label key, icon]
   ['menu_library', 'library', [['./#all', 'tab_all', 'all'], ['./#book', 'tab_book', 'book'], ['./#manuscript', 'tab_manuscript', 'letter'], ['papers', 'tab_papers', 'paper'], ['./#photo', 'tab_photo', 'photo'], ['./#stamp', 'tab_stamp', 'stamp'], ['./#article', 'tab_article', 'article']]],
   ['menu_watch', 'watch', [['tv', 'tv', 'tv'], ['#radio', 'radio', 'radio'], ['./#audio', 'tab_audio', 'audio'], ['./#video', 'tab_video', 'video'], ['watch', 'menu_films', 'film']]],
   ['tab_news', 'news', './#news'],
-  ['menu_join', 'join', [['./#orgs', 'tab_orgs', 'orgs'], ['./#contribute', 'tab_contribute', 'contribute'], ['games', 'tab_games', 'games'], ['shop', 'tab_shop', 'shop']]],
+  ['menu_join', 'join', [['./#orgs', 'tab_orgs', 'orgs'], ['./#contribute', 'tab_contribute', 'contribute'], ['games', 'tab_games', 'games'], ['shop', 'tab_shop', 'shop'], ['support', 'tab_support', 'support']]],
 ];
 
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };

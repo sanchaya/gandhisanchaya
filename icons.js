@@ -31,6 +31,7 @@ const P = {
   calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.4" fill="currentColor"/>',
   years: '<rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/>',
   games: '<path d="M7 9.5h10a4 4 0 0 1 4 4v1a3.5 3.5 0 0 1-6.2 2.2L14 16h-4l-.8.7A3.5 3.5 0 0 1 3 14.5v-1a4 4 0 0 1 4-4z"/><path d="M7.5 12v3M6 13.5h3"/><circle cx="15.5" cy="12.5" r=".9" fill="currentColor"/><circle cx="17.5" cy="14.5" r=".9" fill="currentColor"/>',
+  support: '<path d="M12 20s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>',
   shop: '<path d="M5 8h14l-1 12.5H6zM9 8V6.5a3 3 0 0 1 6 0V8"/>',
   orgs: '<path d="M3 21h18M5 21V10l7-5 7 5v11M9.5 21v-6h5v6"/>',
   contribute: '<path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9.5"/>',
