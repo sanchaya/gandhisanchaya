@@ -55,7 +55,7 @@ main .toolbar input { flex: 1 1 0; min-width: 0; }
 main .toolbar .chip { flex: none; }
 .rail p { color: var(--mute); margin: 8px 4px; }
 
-.detail { position: absolute; top: 10px; right: 10px; bottom: 10px; width: min(380px, calc(100% - 20px)); overflow: auto; z-index: 500; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px 12px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+.detail { position: absolute; top: 10px; right: 10px; max-height: calc(100% - 20px); width: min(380px, calc(100% - 20px)); overflow: auto; z-index: 500; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px 12px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
 .detail .close { position: sticky; top: 0; float: right; border: 0; background: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--mute); min-width: 32px; min-height: 32px; }
 .detail h3 { font: 600 1.05rem var(--serif); margin: 4px 0 6px; }
 .detail ul { margin: 0; padding-left: 18px; font-size: .9rem; }

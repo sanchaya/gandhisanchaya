@@ -49,11 +49,16 @@ outline(states && { ...states, features: states.features.filter(f => f.propertie
 outline(india);
 layer = L.layerGroup().addTo(map);
 // Places to visit today (from Wikidata, scripts/visit.mjs): their own layer, shown over every year.
-const GLYPH = { ashram: '⌂', museum: '▣', archive: '▤', memorial: '✦' }, local = o => o?.[lang] || o?.en || '';
-const visitLayer = L.layerGroup((visit || []).map(v => L.marker(v.ll, { title: local(v.name), icon: L.divIcon({ className: 'vpin', html: GLYPH[v.kind] || '•', iconSize: [20, 20] }) })
-  .on('click', () => { picked = { visit: v }; render(false); }))).addTo(map);
+const GLYPH = { ashram: '⌂', museum: '▣', archive: '▤', memorial: '✦', statue: '♟', garden: '❀' }, local = o => o?.[lang] || o?.en || '';
+const pins = (visit || []).map(v => [v.kind, L.marker(v.ll, { title: local(v.name), icon: L.divIcon({ className: 'vpin', html: GLYPH[v.kind] || '•', iconSize: [20, 20] }) })
+  .on('click', () => { picked = { visit: v }; render(false); })]);
+const visitLayer = L.layerGroup().addTo(map), have = Object.groupBy(visit || [], v => v.kind);
 $('visit').hidden = !visit?.length;
-$('visit').addEventListener('click', () => { const on = $('visit').getAttribute('aria-pressed') !== 'true'; $('visit').setAttribute('aria-pressed', String(on)); on ? visitLayer.addTo(map) : visitLayer.remove(); });
+$('visit').replaceChildren(new Option(`${t('visit_all')} (${num(visit?.length || 0)})`, 'all'),
+  ...Object.keys(GLYPH).filter(k => have[k]).map(k => new Option(`${t(`visit_${k}`)} (${num(have[k].length)})`, k)), new Option(t('visit_off'), ''));
+const showVisit = () => { const k = $('visit').value; visitLayer.clearLayers(); for (const [kind, m] of pins) if (k === 'all' || k === kind) visitLayer.addLayer(m); };
+$('visit').addEventListener('change', showVisit);
+showVisit();
 let lastFit = null; // the map's box settles after fonts and the ruler load: fit the year's places again when it does
 new ResizeObserver(() => { map.invalidateSize(); if (lastFit && !picked) map.fitBounds(lastFit, { padding: [40, 40], maxZoom: 6 }); }).observe($('map'));
 map.on('dragstart', () => { lastFit = null; });
@@ -219,17 +224,17 @@ function showDetail() {
   const d = $('detail');
   d.hidden = !picked;
   if (!picked) return;
-  const close = el('button', { type: 'button', className: 'close', ariaLabel: t('life_close'), textContent: '×', onclick: () => { picked = null; render(false); } });
+  const fill = (...kids) => d.replaceChildren(...kids.filter(k => k != null)), close = el('button', { type: 'button', className: 'close', ariaLabel: t('life_close'), textContent: '×', onclick: () => { picked = null; render(false); } });
   const v = picked.visit, link = (href, label) => href && el('a', { href, target: '_blank', rel: 'noopener', textContent: label });
-  if (v) return d.replaceChildren(close, v.photo ? el('figure', {}, el('a', { href: commons(v.photo), target: '_blank', rel: 'noopener' }, img(v.photo, 760)), el('figcaption', {}, link(commons(v.photo), t('life_photo')))) : null,
+  if (v) return fill(close, v.photo ? el('figure', {}, el('a', { href: commons(v.photo), target: '_blank', rel: 'noopener' }, img(v.photo, 760)), el('figcaption', {}, link(commons(v.photo), t('life_photo')))) : null,
     el('h3', { textContent: local(v.name) }), el('p', { className: 'when', textContent: [t(`visit_${v.kind}`), local(v.about)].filter(Boolean).join(' · ') }),
-    el('p', { className: 'links' }, ...[link(v.url, t('visit_site')), link(local(v.wiki), t('visit_wiki')), link(`https://www.openstreetmap.org/?mlat=${v.ll[0]}&mlon=${v.ll[1]}#map=16/${v.ll[0]}/${v.ll[1]}`, t('visit_map'))].filter(Boolean).flatMap((a, i) => (i ? [' · ', a] : [a]))));
+    el('p', { className: 'links' }, ...[link(v.url, t('visit_site')), link(local(v.wiki), t('visit_wiki')) || link(`https://www.wikidata.org/wiki/${v.id}`, 'Wikidata'), link(`https://www.openstreetmap.org/?mlat=${v.ll[0]}&mlon=${v.ll[1]}#map=16/${v.ll[0]}/${v.ll[1]}`, t('visit_map'))].filter(Boolean).flatMap((a, i) => (i ? [' · ', a] : [a]))));
   const ms = picked.ms;
-  if (ms) return d.replaceChildren(close, ms.photo ? el('figure', {}, el('a', { href: commons(ms.photo), target: '_blank', rel: 'noopener' }, img(ms.photo, 760)), el('figcaption', {}, el('a', { href: commons(ms.photo), target: '_blank', rel: 'noopener', textContent: t('life_photo') }))) : null,
+  if (ms) return fill(close, ms.photo ? el('figure', {}, el('a', { href: commons(ms.photo), target: '_blank', rel: 'noopener' }, img(ms.photo, 760)), el('figcaption', {}, el('a', { href: commons(ms.photo), target: '_blank', rel: 'noopener', textContent: t('life_photo') }))) : null,
     el('h3', { textContent: `${fmt(ms.d)}${ms.d.length > 4 ? ' ' + ms.d.slice(0, 4) : ''} · ${ms.t}` }), ms.p ? el('p', { className: 'when', textContent: ms.p }) : null,
     ms.d.length === 10 ? el('a', { className: 'chip', href: `day#${ms.d}/${milestones.filter(x => x.d === ms.d).indexOf(ms)}`, textContent: t('share') }) : null);
   const s = picked, vols = life.volumes;
-  d.replaceChildren(close, el('h3', { textContent: `${s.p || '—'} · ${writings(s.list.length)}` }), el('ul', {}, ...s.list.map(e => {
+  fill(close, el('h3', { textContent: `${s.p || '—'} · ${writings(s.list.length)}` }), el('ul', {}, ...s.list.map(e => {
     const v = vols[e[3]], href = v && `https://archive.org/details/${encodeURIComponent(v.id)}/mode/1up?q=${encodeURIComponent(`"${e[2]}"`)}`;
     // the share card's place among that date's entries, counted the way day.js counts them
     const n = e[0].length === 10 && milestones.filter(x => x.d === e[0]).length + life.events.filter(x => x[0] === e[0]).indexOf(e);

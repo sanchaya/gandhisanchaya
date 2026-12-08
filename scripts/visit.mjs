@@ -1,4 +1,5 @@
-// Builds data/visit.json, the "Places to visit" layer of the home map, from Wikidata.
+// Builds data/visit.json, the "Places to visit" layer of the home map, from Wikidata: the hand-picked list below,
+// then Gandhi statues, memorials, museums and gardens worldwide.
 // data/visit-places.json lists each place by its English Wikipedia article and a kind (ashram, museum,
 // archive, memorial); Wikidata gives its names and descriptions in English, Kannada and Hindi, its
 // location, photo and website, so the layer stays up to date as Wikidata improves.
@@ -25,6 +26,32 @@ export function place(e, { wiki, kind }) {
   };
 }
 
+// Every Gandhi statue, memorial, museum, monument and garden in the world that Wikidata knows with a location:
+// things that commemorate (P547) Mahatma Gandhi (Q1001), statues that depict him (P180), and museums,
+// memorials, monuments, parks and gardens named after him (P138). Roads, schools and the like are left out.
+const KIND = { Q179700: 'statue', Q33506: 'museum', Q22698: 'garden', Q1107656: 'garden', Q4989906: 'memorial', Q5003624: 'memorial' };
+export const SPARQL = `SELECT ?item (SAMPLE(?c) AS ?coord) (SAMPLE(?k) AS ?kind) (SAMPLE(?img) AS ?image) (SAMPLE(?web) AS ?site)
+  (SAMPLE(?en) AS ?name_en) (SAMPLE(?kn) AS ?name_kn) (SAMPLE(?hi) AS ?name_hi) (SAMPLE(?den) AS ?about_en) (SAMPLE(?dkn) AS ?about_kn) (SAMPLE(?dhi) AS ?about_hi) (SAMPLE(?wen) AS ?wiki_en) WHERE {
+  VALUES ?k { ${Object.keys(KIND).map(q => 'wd:' + q).join(' ')} }
+  { ?item wdt:P547 wd:Q1001 } UNION { ?item wdt:P180 wd:Q1001 } UNION { ?item wdt:P138 wd:Q1001 }
+  ?item wdt:P31/wdt:P279* ?k ; wdt:P625 ?c .
+  OPTIONAL { ?item wdt:P18 ?img } OPTIONAL { ?item wdt:P856 ?web }
+  OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en) = "en") } OPTIONAL { ?item rdfs:label ?kn FILTER(LANG(?kn) = "kn") } OPTIONAL { ?item rdfs:label ?hi FILTER(LANG(?hi) = "hi") }
+  OPTIONAL { ?item schema:description ?den FILTER(LANG(?den) = "en") } OPTIONAL { ?item schema:description ?dkn FILTER(LANG(?dkn) = "kn") } OPTIONAL { ?item schema:description ?dhi FILTER(LANG(?dhi) = "hi") }
+  OPTIONAL { ?wen schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> }
+} GROUP BY ?item`;
+
+// Pure: one SPARQL result row -> a place, or null without a usable location or name.
+export function fromRow(r) {
+  const v = k => r[k]?.value, m = /Point\(([-\d.]+) ([-\d.]+)\)/.exec(v('coord') || ''), id = (v('item') || '').split('/').pop();
+  const name = Object.fromEntries(LANGS.map(l => [l, text(v(`name_${l}`)).slice(0, 200)]).filter(([, x]) => x));
+  if (!m || !/^Q\d+$/.test(id) || !name.en) return null;
+  const about = Object.fromEntries(LANGS.map(l => [l, text(v(`about_${l}`)).slice(0, 200)]).filter(([, x]) => x));
+  const photo = decodeURIComponent((v('image') || '').split('/Special:FilePath/')[1] || '').replace(/_/g, ' '), url = httpUrl(v('site')), wen = httpUrl(v('wiki_en'));
+  return { id, kind: KIND[(v('kind') || '').split('/').pop()] || 'memorial', ll: [+(+m[2]).toFixed(5), +(+m[1]).toFixed(5)], name, about,
+    ...(photo && { photo: text(photo) }), ...(url && { url }), wiki: wen ? { en: wen } : {} };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const list = JSON.parse(await readFile('data/visit-places.json', 'utf8')), out = [];
   for (const entry of list) {
@@ -37,7 +64,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       if (p) out.push(p);
     } catch (err) { console.log(`${entry.wiki}: FAILED ${err.message}`); }
   }
-  if (out.length < list.length / 2) throw new Error(`only ${out.length} of ${list.length} places read; keeping the old visit.json`);
+  const listed = out.length;
+  try {
+    const r = await fetch(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(SPARQL)}`, { headers: { 'user-agent': UA, accept: 'application/sparql-results+json' }, signal: AbortSignal.timeout(120000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const seen = new Set(out.map(p => p.id));
+    for (const row of (await r.json()).results.bindings) { const p = fromRow(row); if (p && !seen.has(p.id)) { seen.add(p.id); out.push(p); } }
+    console.log(`worldwide from Wikidata: ${out.length - listed} more`);
+  } catch (err) { console.log(`worldwide query FAILED ${err.message}`); }
+  if (listed < list.length / 2) throw new Error(`only ${out.length} of ${list.length} places read; keeping the old visit.json`);
   await writeFile('data/visit.json', JSON.stringify(out).replace(/\},\{"id"/g, '},\n{"id"') + '\n');
   console.log(`${out.length} of ${list.length} places`);
 }
