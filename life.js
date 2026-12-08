@@ -56,6 +56,7 @@ let timer;
 $('q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { picked = null; render(true); }, 250); });
 $('whole').addEventListener('click', () => { whole = !whole; picked = null; render(true); });
 $('placeoff').addEventListener('click', () => { place = ''; picked = null; render(true); });
+addEventListener('hashchange', () => { const y = +location.hash.slice(1); if (y >= MIN && y <= MAX && y !== year) { year = y; whole = false; picked = null; render(true); } });
 ruler();
 render(true);
 
