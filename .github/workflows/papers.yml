@@ -1,0 +1,23 @@
+name: Gather Gandhi's newspapers
+on:
+  schedule:
+    - cron: '55 22 * * 0' # weekly, Sundays; new scans appear slowly
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/papers.mjs]
+permissions:
+  contents: write
+concurrency: papers
+jobs:
+  papers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node test/papers.test.mjs
+      - run: node scripts/papers.mjs
+      - run: scripts/commit.sh "Update Gandhi's newspapers" data/papers.json

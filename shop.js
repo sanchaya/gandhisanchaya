@@ -10,7 +10,7 @@ const GROUPS = ['all', 'works', 'indian', 'lives'];
 apply(); switcher();
 document.title = t('shop_title');
 $('tabs').replaceChildren(el('a', { href: 'life' }, t('tab_life'), el('small', {}, '1869–1948')),
-  el('a', { href: 'photos' }, t('tab_photos'), el('small', {}, '')),
+  el('a', { href: 'photos' }, t('tab_photos'), el('small', {}, '')), el('a', { href: 'papers' }, t('tab_papers'), el('small', {}, '1903–1956')),
   el('a', { href: 'day' }, t('tab_day'), el('small', {}, '')),
   el('a', { href: 'games' }, t('tab_games'), el('small', {}, '')),
   el('a', { href: 'shop', ariaCurrent: 'page' }, t('tab_shop'), el('small', {}, '')),
