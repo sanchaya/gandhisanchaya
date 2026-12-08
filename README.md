@@ -29,7 +29,9 @@ Every source also has `id`, `name`, `org`, `home`, optional `type` (`book, manus
 - `data/milestones.json`, the main events of his life, written by hand.
 - `data/life.json`, built by `scripts/life.mjs` (Action `.github/workflows/life.yml`, monthly and when the script or the place list changes). It reads the OCR text of every public scan of *The Collected Works of Mahatma Gandhi* on Internet Archive and takes each document's header (number, title, place, date) as one dated event. When several scans of one volume exist, the one that yields the most dated documents is kept.
 
-Places are matched against `data/places.json` (name, latitude, longitude, other spellings). The run log and `life.json`'s `unmatched` list name the places it could not match, most common first; add a line to `places.json` for each and they appear on the map at the next run. Test: `node test/life.test.mjs`. Map: [Leaflet](https://leafletjs.com) (in `vendor/`) with CARTO light tiles from OpenStreetMap data.
+Places are matched against `data/places.json` (name, latitude, longitude, other spellings). The run log and `life.json`'s `unmatched` list name the places it could not match, most common first; add a line to `places.json` for each and they appear on the map at the next run. Test: `node test/life.test.mjs`.
+
+The page has a year ruler (the needle stays in the middle and the years slide beneath it, as in the Karnata Sanchaya timeline, after [Palimpsest](https://github.com/bebhuvan/Palimpsest)), a map of that year and a row of story cards. The map is [Leaflet](https://leafletjs.com) (in `vendor/`) drawing outline files kept in `data/`, so it needs no tile server and no key: `world.geojson` (Natural Earth 1:50m land and borders, from the `world-atlas` package, rounded to 0.01°), and `india-boundary.geojson` and `south-asia-states.geojson` from Karnata Sanchaya (India's boundary as on the official map of India).
 
 ## News
 

@@ -79,6 +79,7 @@
  "life_failed": "Could not load. Check your connection and try again.",
  "life_writings": "{n} writings",
  "life_writing1": "1 writing",
+ "life_ruler": "Year: drag the ruler, tap a year or use the arrow keys",
  "life_none": "Nothing matches.",
  "life_map": "Map of the places in Gandhi's life",
  "see_all": "See all",
