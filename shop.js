@@ -6,7 +6,6 @@ const $ = id => document.getElementById(id);
 const el = (tag, { href, ...props } = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); if (href) e.href = href; e.append(...kids.filter(k => k != null)); return e; };
 const TABS = ['', 'news', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
 const GROUPS = ['all', 'works', 'indian', 'lives'];
-const LANG = { en: 'English', kn: 'ಕನ್ನಡ', hi: 'हिन्दी' };
 
 apply(); switcher();
 document.title = t('shop_title');
@@ -40,15 +39,18 @@ const cover = b => {
 };
 
 const pick = $('pick');
-pick.replaceChildren(...GROUPS.map(g => el('button', { type: 'button', className: 'chip', textContent: t(`shop_${g}`), onclick: () => { location.hash = g; } })));
+const langs = el('select', { ariaLabel: t('shop_lang'), onchange: () => route() }, el('option', { value: '' }, t('shop_any_lang')),
+  ...Object.entries(data.langs).map(([code, name]) => el('option', { value: code, lang: code }, name)));
+pick.replaceChildren(...GROUPS.map(g => el('button', { type: 'button', className: 'chip', textContent: t(`shop_${g}`), onclick: () => { location.hash = g; } })), langs);
 
 function route() {
   const g = GROUPS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'all';
+  const l = langs.value;
   pick.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', GROUPS[i] === g));
-  $('books').replaceChildren(...data.books.filter(b => g === 'all' || b.g === g).map(b => el('li', { className: 'book', lang: b.l },
+  $('books').replaceChildren(...data.books.filter(b => (g === 'all' || b.g === g) && (!l || b.l === l)).map(b => el('li', { className: 'book', lang: b.l },
     cover(b),
-    el('small', {}, [LANG[b.l], b.pub].filter(Boolean).join(' · ')),
-    el('h2', {}, b.t),
+    el('small', {}, [data.langs[b.l], b.pub].filter(Boolean).join(' · ')),
+    el('h2', { dir: 'auto' }, b.t),
     el('p', {}, b.by),
     el('a', { href: link(b), target: '_blank', rel: 'sponsored noopener', lang: document.documentElement.lang }, t('shop_buy')))));
 }
