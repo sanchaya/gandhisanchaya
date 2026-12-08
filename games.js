@@ -19,7 +19,7 @@ document.title = t('games_title');
 $('tabs').replaceChildren(el('a', { href: 'life' }, t('tab_life'), el('small', {}, '1869–1948')),
   el('a', { href: 'photos' }, t('tab_photos'), el('small', {}, '')),
   el('a', { href: 'day' }, t('tab_day'), el('small', {}, '')),
-  el('a', { href: 'games', ariaCurrent: 'page' }, t('tab_games'), el('small', {}, '')),
+  el('a', { href: 'games', ariaCurrent: 'page' }, t('tab_games'), el('small', {}, '')), el('a', { href: 'shop' }, t('tab_shop'), el('small', {}, '')),
   ...TABS.map(id => el('a', { href: './#' + (id || 'all') }, t(`tab_${id || 'all'}`), el('small', {}, ''))));
 $('tabs').querySelector('[aria-current]').scrollIntoView({ inline: 'center', block: 'nearest' });
 
