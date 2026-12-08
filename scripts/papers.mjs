@@ -6,7 +6,7 @@ import { READERS } from './sources.mjs';
 
 // The title starts with the paper's name followed by a volume, number, year or date, or nothing at all: many books,
 // reports and even a record label carry these words ("Harijan" above all) without being the paper.
-const named = names => { const re = new RegExp(`^(the\\s+)?(${names})\\s*([,.:(\\-]|vol|no\\.?\\s*\\d|pustak|ank|\\d|[०-९૦-૯]|$)`, 'i'); return t => re.test(t); };
+const named = names => { const re = new RegExp(`^(the\\s+)?(${names})\\s*([,.:(\\-]|vol|no\\.?\\s*\\d|pustak|ank|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\s+\\d|\\d|[०-९૦-૯]|$)`, 'i'); return t => re.test(t); };
 const NAVAJIVAN = 'title:(navajivan OR navjivan OR नवजीवन OR નવજીવન)'; // one search; the language sorts Gujarati from Hindi
 const GHP = id => `https://www.gandhiheritageportal.org/journals/${id}`;
 // is: does an Internet Archive title (and language) belong to this paper.

@@ -16,7 +16,7 @@ assert.ok(is('young-india', 'Young India, Vol. 2, No. 01') && is('young-india', 
 for (const t of ['Young India Gujarati, Hindustani & Urdu August 1937', 'Young India Records - Marathi', 'Young India; an interpretation and a history', 'Young India : an interpretation and a history', 'New Schools For Young India'])
   assert.ok(!is('young-india', t), t);
 for (const t of ['Harijan Welfare Schools', 'Harijan Hostel at Embal', 'Harijan and Girijan Hostels']) assert.ok(!is('harijan', t), t);
-assert.ok(is('harijan', 'Harijan') && is('harijan', 'Harijan, Volume 14'));
+assert.ok(is('harijan', 'Harijan April 14 1946') && is('harijan', 'Harijan') && !is('harijan', 'Harijan Mandir Pravesh Ac 510') && is('harijan', 'Harijan, Volume 14'));
 assert.ok(is('navajivan', 'Navajivan Ane Satya-2', 'Gujarati') && !is('navajivan', 'Navjivan Rastogi Introduction To The Tantraloka') && !is('navajivan', 'Hindi Navjivan (1924)ac 2482'));
 assert.ok(is('navajivan-hindi', 'Hindi Navjivan (1924)ac 2482'));
 assert.ok(is('harijan-sevak', 'Harijan Sewak (1934) Vol 2 Ac2496') && !is('harijanbandhu', 'Harijanbandhu Weekly As a Source for Historiography'));
