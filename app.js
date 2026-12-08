@@ -148,12 +148,15 @@ function showOrgs() {
   pool = orgFilter('district', 2, pool);
   if (q) pool = pool.filter(o => fold(Object.values(o.name).join(' ') + ' ' + (o.place?.en || '') + ' ' + o.loc.join(' ')).includes(q));
   $('orgcount').textContent = t('n_orgs', { n: num(pool.length) });
+  const pic = o => (o.photo ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(o.photo.replace(/ /g, '_'))}?width=320` : safe(o.pic));
+  const link = (u, label) => safe(u) && el('a', { href: safe(u), target: '_blank', rel: 'noopener', textContent: label });
   $('orglist').replaceChildren(...pool.map(o => el('li', {},
+    pic(o) ? el('img', { className: 'orgpic', src: pic(o), alt: '', loading: 'lazy', onerror() { this.remove(); } }) : null,
     el('h3', {}, el('a', { href: safe(o.url) || safe(o.wiki), target: '_blank', rel: 'noopener', textContent: here(o.name) })),
     el('p', { textContent: [here(o.place), ...o.loc.slice(0, 3).reverse().map(region)].filter((x, i, a) => x && a.indexOf(x) === i).join(', ') }),
     total(o) || o.gone ? el('p', { textContent: [total(o) && t('n_indexed', { n: num(total(o)) }), o.gone && t('site_gone')].filter(Boolean).join(' · ') }) : null,
     o.about ? el('p', { textContent: here(o.about) }) : null,
-    o.wiki && o.url ? el('p', {}, el('a', { href: safe(o.wiki), target: '_blank', rel: 'noopener', textContent: 'Wikipedia' })) : null)));
+    o.url || o.wiki ? el('p', { className: 'links' }, link(o.url, `${t('website')} ↗`), link(o.wiki, 'Wikipedia ↗')) : null)));
   $('srclist').replaceChildren(...cat.sources.map(s => el('li', {},
     el('a', { href: safe(s.home), target: '_blank', rel: 'noopener', textContent: s.name }),
     el('span', { className: 'n' + (s.ok ? '' : ' bad'), title: s.err || '', textContent: (s.ok ? '' : t('not_responding') + ' · ') + num(s.n) }))));

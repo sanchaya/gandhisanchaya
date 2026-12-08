@@ -5,6 +5,7 @@
 // Run: node scripts/orgs.mjs
 import { readFile, writeFile } from 'node:fs/promises';
 import { text, httpUrl } from './sources.mjs';
+import { pagePicture } from './news.mjs';
 
 const UA = 'GandhiSanchaya/1.0 (+https://github.com/sanchaya/gandhisanchaya)';
 const LANGS = ['en', 'kn', 'hi'];
@@ -42,7 +43,8 @@ export function fromList(o, e, get) {
   const name = { ...labels(e), en: o.name }, about = Object.fromEntries(LANGS.map(l => [l, text(e?.descriptions?.[l]?.value).slice(0, 200)]).filter(([, v]) => v));
   if (o.about) about.en = o.about;
   const url = https(o.url) || https(values(e, 'P856')[0]), wiki = https(e?.sitelinks?.enwiki?.url);
-  return { id: e?.id || 'list-' + slug(o.name), name, ...(Object.keys(about).length && { about }), ...(url && { url }), ...(wiki && { wiki }),
+  const photo = [o.photo, values(e, 'P154')[0], values(e, 'P18')[0]].find(v => typeof v === 'string'); // a Commons file: logo, else a picture
+  return { id: e?.id || 'list-' + slug(o.name), name, ...(Object.keys(about).length && { about }), ...(url && { url }), ...(wiki && { wiki }), ...(photo && { photo: text(photo) }),
     loc: [o.country || w.country.en || '', o.state || w.state.en || '', o.district || w.district.en || ''],
     ...(o.place ? { place: { en: o.place } } : w.place.en && { place: w.place }), list: true, _regions: [w.country, w.state, w.district] };
 }
@@ -62,10 +64,33 @@ export function regionNames(orgs, hand) {
   return { ...names, ...hand };
 }
 
-async function getJson(url) {
-  const r = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(120000) });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  return r.json();
+// The Wikidata query service answers 500/504 now and then, so a failed call is tried three times.
+async function getJson(url, accept = 'application/json') {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const r = await fetch(url, { headers: { 'user-agent': UA, accept }, signal: AbortSignal.timeout(120000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return await r.json();
+    } catch (err) {
+      if (attempt === 3) throw err;
+      console.log(`${new URL(url).host}: ${err.message}, trying again`);
+      await new Promise(ok => setTimeout(ok, attempt * 20000));
+    }
+  }
+}
+
+// Organisations with a website but no Commons picture get the picture their home page gives for sharing.
+async function addPictures(orgs) {
+  const todo = orgs.filter(o => o.url && !o.photo);
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let o; (o = todo.shift());) {
+      try {
+        const r = await fetch(o.url, { headers: { 'user-agent': UA, accept: 'text/html' }, redirect: 'follow', signal: AbortSignal.timeout(15000) });
+        const p = r.ok && /html/.test(r.headers.get('content-type') || '') && pagePicture(await r.text(), r.url);
+        if (p) o.pic = p.replace(/^http:/, 'https:');
+      } catch { /* stays without a picture */ }
+    }
+  }));
 }
 
 const cache = new Map(), get = id => cache.get(id);
@@ -103,7 +128,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const o of list) if (o.wiki && !byTitle[o.wiki]) console.log(`${o.wiki}: not on Wikidata under this English Wikipedia title`);
   const orgs = list.map(o => fromList(o, byTitle[o.wiki], get)), seen = new Set(orgs.map(o => o.id)), urls = new Set(orgs.map(o => o.url).filter(Boolean));
   try {
-    const ids = (await getJson(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(SPARQL)}`)).results.bindings
+    const ids = (await getJson(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(SPARQL)}`, 'application/sparql-results+json')).results.bindings
       .map(b => b.item.value.split('/').pop()).filter(id => /^Q\d+$/.test(id) && !seen.has(id));
     await withPlaces(ids);
     const found = ids.map(id => get(id) && fromWikidata(get(id), get)).filter(o => o && !urls.has(o.url));
@@ -114,6 +139,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     orgs.push(...keep);
     console.log(`Wikidata query FAILED ${err.message}; kept the ${keep.length} found last time`);
   }
+  await addPictures(orgs);
+  console.log(`pictures: ${orgs.filter(o => o.photo).length} from Commons, ${orgs.filter(o => o.pic).length} from websites`);
   const names = { ...old.names, ...regionNames(orgs, hand) };
   for (const o of orgs) delete o._regions;
   const per = Object.groupBy(orgs, o => o.loc[0]); // countries with most organisations first (India), then by state and district

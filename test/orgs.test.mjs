@@ -12,7 +12,7 @@ const db = Object.fromEntries([
   ent('Q1505', 'Ahmedabad', { claims: { P131: { id: 'Q1070' } } }),
 ].map(e => [e.id, e]));
 const get = id => db[id];
-const ashram = ent('Q1', 'Sabarmati Ashram', { labels: { kn: { value: 'ಸಾಬರಮತಿ ಆಶ್ರಮ' } }, claims: { P17: { id: 'Q668' }, P131: { id: 'Q1505' }, P856: 'http://gandhiashramsabarmati.org/' },
+const ashram = ent('Q1', 'Sabarmati Ashram', { labels: { kn: { value: 'ಸಾಬರಮತಿ ಆಶ್ರಮ' } }, claims: { P17: { id: 'Q668' }, P131: { id: 'Q1505' }, P856: 'http://gandhiashramsabarmati.org/', P18: 'Hriday Kunj.jpg' },
   rest: { descriptions: { en: { value: 'ashram <i>in</i> Ahmedabad' } }, sitelinks: { enwiki: { url: 'https://en.wikipedia.org/wiki/Sabarmati_Ashram' } } } });
 
 assert.deepEqual(locate(ashram, get), { country: { en: 'India', kn: 'ಭಾರತ' }, state: { en: 'Gujarat' }, district: { en: 'Ahmedabad', hi: 'अहमदाबाद' }, place: { en: 'Ahmedabad' } }, 'city, district, state, country; "district" dropped');
@@ -22,6 +22,7 @@ assert.deepEqual(locate(loop, id => (id === 'Q9' ? loop : undefined)).state, {},
 const o = fromWikidata(ashram, get);
 assert.equal(o.url, 'https://gandhiashramsabarmati.org/', 'links made https');
 assert.deepEqual(o.loc, ['India', 'Gujarat', 'Ahmedabad']);
+assert.equal(o.photo, 'Hriday Kunj.jpg', 'picture from Commons');
 assert.deepEqual(o.about, { en: 'ashram in Ahmedabad' });
 assert.equal(o.list, undefined);
 assert.equal(fromWikidata({ ...ashram, claims: {} }, get), null, 'no country, not shown');
