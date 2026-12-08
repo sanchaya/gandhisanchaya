@@ -20,7 +20,7 @@ const SHAPE = { land: { stroke: false, fillColor: '#f1efe8', fillOpacity: 1 }, b
 // A life event's photo is a Wikimedia Commons file name in milestones.json ("photo"); Commons serves it at any width.
 const commons = name => `https://commons.wikimedia.org/wiki/${encodeURIComponent(`File:${name}`.replace(/ /g, '_'))}`;
 const photo = (name, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(name.replace(/ /g, '_'))}?width=${w}`;
-const img = (name, w) => { const i = el('img', { src: photo(name, w), alt: '', loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' }); i.onerror = () => i.remove(); return i; };
+const img = (name, w) => { const i = el('img', { src: photo(name, w), alt: '', loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' }); i.onerror = () => (i.closest('figure') || i).remove(); return i; };
 const HALF = w => Math.max(8, Math.min(40, w * 0.028)); // years either side of the needle grow with the ruler's width
 
 let life = { events: [], places: {}, volumes: [] }, milestones = [], places = {};
@@ -33,7 +33,7 @@ $('tabs').replaceChildren(el('a', { href: 'life', ariaCurrent: 'page' }, t('tab_
 $('tabs').querySelector('[aria-current]').scrollIntoView({ inline: 'center', block: 'nearest' });
 
 const get = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
-const [l, m, p, world, india, states] = await Promise.all(['data/life.json', 'data/milestones.json', 'data/places.json', 'data/world.geojson', 'data/india-boundary.geojson', 'data/south-asia-states.geojson'].map(get));
+const [l, m, p, world, india, states, visit] = await Promise.all(['data/life.json', 'data/milestones.json', 'data/places.json', 'data/world.geojson', 'data/india-boundary.geojson', 'data/south-asia-states.geojson', 'data/visit.json'].map(get));
 if (!m || !p) { $('status').textContent = t('life_failed'); throw new Error('life data did not load'); }
 if (l) life = l;
 milestones = m.map(x => ({ ...x, t: x[lang] || x.t, at: at(x.d) }));
@@ -48,6 +48,12 @@ outline(world);
 outline(states && { ...states, features: states.features.filter(f => f.properties.country === 'IN') }, 'state');
 outline(india);
 layer = L.layerGroup().addTo(map);
+// Places to visit today (from Wikidata, scripts/visit.mjs): their own layer, shown over every year.
+const GLYPH = { ashram: '⌂', museum: '▣', archive: '▤', memorial: '✦' }, local = o => o?.[lang] || o?.en || '';
+const visitLayer = L.layerGroup((visit || []).map(v => L.marker(v.ll, { title: local(v.name), icon: L.divIcon({ className: 'vpin', html: GLYPH[v.kind] || '•', iconSize: [20, 20] }) })
+  .on('click', () => { picked = { visit: v }; render(false); }))).addTo(map);
+$('visit').hidden = !visit?.length;
+$('visit').addEventListener('click', () => { const on = $('visit').getAttribute('aria-pressed') !== 'true'; $('visit').setAttribute('aria-pressed', String(on)); on ? visitLayer.addTo(map) : visitLayer.remove(); });
 let lastFit = null; // the map's box settles after fonts and the ruler load: fit the year's places again when it does
 new ResizeObserver(() => { map.invalidateSize(); if (lastFit && !picked) map.fitBounds(lastFit, { padding: [40, 40], maxZoom: 6 }); }).observe($('map'));
 map.on('dragstart', () => { lastFit = null; });
@@ -180,7 +186,7 @@ function drawMap(st, counts, ms, fit) {
       .on('click', () => { picked = { ms: x, p: x.p }; render(false); }).addTo(layer);
     if (!counts[x.p] && (!whole || ms.length < 12)) label(places[x.p], x.p, [5, 0]);
   }
-  const focus = picked && places[picked.p];
+  const focus = picked && (picked.visit?.ll || places[picked.p]);
   if (focus) map.setView(focus, Math.max(map.getZoom(), 5));
   else if (fit && pts.length) { lastFit = pts; map.invalidateSize().fitBounds(pts, { padding: [40, 40], maxZoom: 6 }); }
 }
@@ -214,6 +220,10 @@ function showDetail() {
   d.hidden = !picked;
   if (!picked) return;
   const close = el('button', { type: 'button', className: 'close', ariaLabel: t('life_close'), textContent: '×', onclick: () => { picked = null; render(false); } });
+  const v = picked.visit, link = (href, label) => href && el('a', { href, target: '_blank', rel: 'noopener', textContent: label });
+  if (v) return d.replaceChildren(close, v.photo ? el('figure', {}, el('a', { href: commons(v.photo), target: '_blank', rel: 'noopener' }, img(v.photo, 760)), el('figcaption', {}, link(commons(v.photo), t('life_photo')))) : null,
+    el('h3', { textContent: local(v.name) }), el('p', { className: 'when', textContent: [t(`visit_${v.kind}`), local(v.about)].filter(Boolean).join(' · ') }),
+    el('p', { className: 'links' }, ...[link(v.url, t('visit_site')), link(local(v.wiki), t('visit_wiki')), link(`https://www.openstreetmap.org/?mlat=${v.ll[0]}&mlon=${v.ll[1]}#map=16/${v.ll[0]}/${v.ll[1]}`, t('visit_map'))].filter(Boolean).flatMap((a, i) => (i ? [' · ', a] : [a]))));
   const ms = picked.ms;
   if (ms) return d.replaceChildren(close, ms.photo ? el('figure', {}, el('a', { href: commons(ms.photo), target: '_blank', rel: 'noopener' }, img(ms.photo, 760)), el('figcaption', {}, el('a', { href: commons(ms.photo), target: '_blank', rel: 'noopener', textContent: t('life_photo') }))) : null,
     el('h3', { textContent: `${fmt(ms.d)}${ms.d.length > 4 ? ' ' + ms.d.slice(0, 4) : ''} · ${ms.t}` }), ms.p ? el('p', { className: 'when', textContent: ms.p }) : null,

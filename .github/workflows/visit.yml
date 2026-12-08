@@ -1,0 +1,24 @@
+name: Read places to visit from Wikidata
+on:
+  schedule:
+    - cron: '25 22 * * 0' # weekly, Sundays
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/visit.mjs, data/visit-places.json] # a new place shows up right away
+permissions:
+  contents: write
+concurrency: visit-json
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node test/visit.test.mjs
+      - run: node scripts/visit.mjs
+      - name: Commit visit.json if it changed
+        run: scripts/commit.sh "Update places to visit from Wikidata" data/visit.json
