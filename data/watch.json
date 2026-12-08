@@ -120,10 +120,9 @@
   },
   {
    "name": "Prasar Bharati Archives",
-   "yt": "@PrasarBharatiArchives",
+   "yt": "c/DDARCHIVES",
    "about": "Doordarshan and All India Radio archives: his prayer speeches and programmes about him.",
-   "url": "https://www.youtube.com/@PrasarBharatiArchives",
-   "gone": 1
+   "url": "https://www.youtube.com/c/DDARCHIVES"
   },
   {
    "name": "Films Division",
@@ -133,6 +132,41 @@
   }
  ],
  "films": [
+  {
+   "id": "Q1855824",
+   "name": {
+    "en": "Nine Hours to Rama"
+   },
+   "about": {
+    "en": "1963 film by Mark Robson"
+   },
+   "y": "1963",
+   "wiki": "https://en.wikipedia.org/wiki/Nine_Hours_to_Rama"
+  },
+  {
+   "id": "Q6733475",
+   "name": {
+    "en": "Mahatma: Life of Gandhi, 1869–1948",
+    "kn": "ಮಹಾತ್ಮ: ಲೈಫ್ ಆಫ್ ಗಾಂಧಿ , ೧೮೬೯ ೧೯೪೮"
+   },
+   "about": {
+    "en": "1968 film by Vithalbhai Jhaveri",
+    "hi": "हिन्दी फ़िल्म"
+   },
+   "y": "1968",
+   "wiki": "https://en.wikipedia.org/wiki/Mahatma:_Life_of_Gandhi,_1869%E2%80%931948"
+  },
+  {
+   "id": "Q12125978",
+   "name": {
+    "en": "The Making of the Mahatma"
+   },
+   "about": {
+    "en": "1996 film by Shyam Benegal"
+   },
+   "y": "1996",
+   "wiki": "https://en.wikipedia.org/wiki/The_Making_of_the_Mahatma"
+  },
   {
    "id": "Q3234769",
    "name": {
@@ -147,6 +181,88 @@
    },
    "y": "1998",
    "wiki": "https://en.wikipedia.org/wiki/Jinnah_(film)"
+  },
+  {
+   "id": "Q188991",
+   "name": {
+    "en": "Dr. Babasaheb Ambedkar",
+    "hi": "डॉ. बाबासाहेब आम्बेडकर"
+   },
+   "about": {
+    "en": "2000 film by Jabbar Patel"
+   },
+   "y": "2000",
+   "wiki": "https://en.wikipedia.org/wiki/Dr._Babasaheb_Ambedkar_(film)"
+  },
+  {
+   "id": "Q760266",
+   "name": {
+    "en": "Hey Ram",
+    "kn": "ಹೇ ರಾಮ್",
+    "hi": "हे राम (2000 फ़िल्म)"
+   },
+   "about": {
+    "en": "2000 Tamil film directed by Kamal Haasan",
+    "kn": "ಹಿಂದಿ ಚಲನಚಿತ್ರ",
+    "hi": "हिन्दी फ़िल्म"
+   },
+   "y": "2000",
+   "wiki": "https://en.wikipedia.org/wiki/Hey_Ram"
+  },
+  {
+   "id": "Q3141206",
+   "name": {
+    "en": "Maine Gandhi Ko Nahin Mara",
+    "kn": "ಮೇನ್ ಗಾಂಧಿ ಕೊ ನಹಿನ್ ಮೇರ",
+    "hi": "मैंने गाँधी को नहीं मारा"
+   },
+   "about": {
+    "en": "2005 film by Jahnu Barua",
+    "hi": "हिन्दी फ़िल्म"
+   },
+   "y": "2005",
+   "wiki": "https://en.wikipedia.org/wiki/Maine_Gandhi_Ko_Nahin_Mara"
+  },
+  {
+   "id": "Q980677",
+   "name": {
+    "en": "Lage Raho Munna Bhai",
+    "kn": "ಲಗೇ ರಹೋ ಮುನ್ನ ಭೈ",
+    "hi": "लगे रहो मुन्ना भाई"
+   },
+   "about": {
+    "en": "2006 film by Rajkumar Hirani",
+    "hi": "हिन्दी फ़िल्म"
+   },
+   "y": "2006",
+   "wiki": "https://en.wikipedia.org/wiki/Lage_Raho_Munna_Bhai"
+  },
+  {
+   "id": "Q1343328",
+   "name": {
+    "en": "Gandhi, My Father",
+    "kn": "ಗಾಂಧಿ , ಮೈ ಫಾದರ್"
+   },
+   "about": {
+    "en": "2007 film by Feroz Abbas Khan",
+    "kn": "ಹಿಂದಿ ಚಲನಚಿತ್ರ",
+    "hi": "हिन्दी फ़िल्म"
+   },
+   "y": "2007",
+   "wiki": "https://en.wikipedia.org/wiki/Gandhi,_My_Father"
+  },
+  {
+   "id": "Q7339557",
+   "name": {
+    "en": "Road to Sangam",
+    "hi": "रोड टू संगम"
+   },
+   "about": {
+    "en": "2009 film by Amit Rai",
+    "hi": "हिन्दी फ़िल्म"
+   },
+   "y": "2009",
+   "wiki": "https://en.wikipedia.org/wiki/Road_to_Sangam"
   },
   {
    "id": "Q20950016",
@@ -178,16 +294,6 @@
  ],
  "wdSeries": [
   {
-   "id": "Q1058740",
-   "name": {
-    "en": "Epic Rap Battles of History"
-   },
-   "about": {
-    "en": "YouTube video series"
-   },
-   "wiki": "https://en.wikipedia.org/wiki/Epic_Rap_Battles_of_History"
-  },
-  {
    "id": "Q124326466",
    "name": {
     "en": "Freedom At Midnight",
@@ -211,52 +317,10 @@
  ],
  "episodes": [
   {
-   "t": "Pediatric Airway Health: Your Most Common Questions Answered with Dr. Piya Gandhi",
-   "u": "https://podcasts.apple.com/us/podcast/pediatric-airway-health-your-most-common-questions/id1834280386?i=1000805564355&uo=4",
-   "show": "The Pediatric Breathing Project with Dr. Piya Gandhi, DDS",
-   "d": "2026-12-03"
-  },
-  {
    "t": "Gandhi Never Said “Be the Change”",
    "u": "https://podcasts.apple.com/us/podcast/gandhi-never-said-be-the-change/id1376577202?i=1000796208233&uo=4",
    "show": "Decoder Ring",
    "d": "2026-10-14"
-  },
-  {
-   "t": "Decoder Ring | Gandhi Never Said “Be the Change”",
-   "u": "https://podcasts.apple.com/us/podcast/decoder-ring-gandhi-never-said-be-the-change/id1315040130?i=1000796269214&uo=4",
-   "show": "Slow Burn",
-   "d": "2026-10-14"
-  },
-  {
-   "t": "Decoder Ring - Gandhi Never Said “Be the Change”",
-   "u": "https://podcasts.apple.com/us/podcast/decoder-ring-gandhi-never-said-be-the-change/id279188498?i=1000796264376&uo=4",
-   "show": "Slate Culture Feed",
-   "d": "2026-10-14"
-  },
-  {
-   "t": "Decoder Ring - Gandhi Never Said “Be the Change”",
-   "u": "https://podcasts.apple.com/us/podcast/decoder-ring-gandhi-never-said-be-the-change/id75089978?i=1000796266019&uo=4",
-   "show": "Slate Daily Feed",
-   "d": "2026-10-14"
-  },
-  {
-   "t": "Slow Burn - Decoder Ring | Gandhi Never Said “Be the Change”",
-   "u": "https://podcasts.apple.com/us/podcast/slow-burn-decoder-ring-gandhi-never-said-be-the-change/id75089978?i=1000796269035&uo=4",
-   "show": "Slate Daily Feed",
-   "d": "2026-10-14"
-  },
-  {
-   "t": "Around the Room: Gandhi Can't Stop Laughing at Her Friend's Accident",
-   "u": "https://podcasts.apple.com/us/podcast/around-the-room-gandhi-cant-stop-laughing-at-her/id1218892983?i=1000794058465&uo=4",
-   "show": "Elvis Duran and the Morning Show ON DEMAND",
-   "d": "2026-10-09"
-  },
-  {
-   "t": "Ep 454: The Ideas of Gandhi",
-   "u": "https://podcasts.apple.com/us/podcast/ep-454-the-ideas-of-gandhi/id1190896090?i=1000793174430&uo=4",
-   "show": "The Seen and the Unseen - hosted by Amit Varma",
-   "d": "2026-10-05"
   },
   {
    "t": "NationalInterest: India has always been a hard state under Gandhian cover. Nehru to Modi, leaders have reinforced it",
@@ -271,28 +335,10 @@
    "d": "2026-10-04"
   },
   {
-   "t": "Around the Room: Elvis and Gandhi’s Jumping Video Is Going Viral",
-   "u": "https://podcasts.apple.com/us/podcast/around-the-room-elvis-and-gandhis-jumping-video-is/id1218892983?i=1000792576144&uo=4",
-   "show": "Elvis Duran and the Morning Show ON DEMAND",
-   "d": "2026-10-01"
-  },
-  {
-   "t": "The architecture of happiness with Omar Gandhi, Alvar Aalto and Louis Kahn",
-   "u": "https://podcasts.apple.com/us/podcast/the-architecture-of-happiness-with-omar-gandhi/id474762601?i=1000792247484&uo=4",
-   "show": "Monocle on Design",
-   "d": "2026-09-29"
-  },
-  {
    "t": "EP-451 l Mahatma Gandhi, India’s History, Leftist Historians, Savarkar & Tipu Sultan | Vikram Sampath",
    "u": "https://podcasts.apple.com/us/podcast/ep-451-l-mahatma-gandhi-indias-history-leftist/id1646927006?i=1000790702720&uo=4",
    "show": "ANI Podcast with Smita Prakash",
    "d": "2026-09-19"
-  },
-  {
-   "t": "Tigmanshu Dhulia & Pratik Gandhi on Ghamasaan, Arshad Warsi & Breaking Bollywood Clichés | Cyrus Says",
-   "u": "https://podcasts.apple.com/us/podcast/tigmanshu-dhulia-pratik-gandhi-on-ghamasaan-arshad/id979118845?i=1000789884158&uo=4",
-   "show": "Cyrus Says",
-   "d": "2026-09-16"
   },
   {
    "t": "Why Gandhi's vision for an inclusive India never materialized",
@@ -301,82 +347,16 @@
    "d": "2026-08-25"
   },
   {
-   "t": "The Basement: Mitch Horowitz | Gandhi, Reagan, and the Occultists History Erased",
-   "u": "https://podcasts.apple.com/us/podcast/the-basement-mitch-horowitz-gandhi-reagan-and/id1631738803?i=1000783850166&uo=4",
-   "show": "The Why Files: Operation Podcast",
-   "d": "2026-08-17"
-  },
-  {
-   "t": "The Love Is Gone | Gandhi on Warped Religion",
-   "u": "https://podcasts.apple.com/us/podcast/the-love-is-gone-gandhi-on-warped-religion/id1493055485?i=1000781981758&uo=4",
-   "show": "Wisdom of the Sages",
-   "d": "2026-08-10"
-  },
-  {
-   "t": "Why We Crave Gurus: A Skeptic's Reckoning With Belief, Bitcoin, and Burning Man | Vikram Gandhi",
-   "u": "https://podcasts.apple.com/us/podcast/why-we-crave-gurus-a-skeptics-reckoning-with/id1087147821?i=1000776947771&uo=4",
-   "show": "10% Happier with Dan Harris",
-   "d": "2026-07-17"
-  },
-  {
-   "t": "Netflix’s Maternal Instinct, Embryo Mixup at IVF Clinic, Conspiracy Theories, and More with Sauce on the Side Host, Gandhi!",
-   "u": "https://podcasts.apple.com/us/podcast/netflixs-maternal-instinct-embryo-mixup-at-ivf-clinic/id1702754024?i=1000774201448&uo=4",
-   "show": "Mother Knows Death",
-   "d": "2026-06-25"
-  },
-  {
-   "t": "Dating in Midlife…Oh My! | Bela Gandhi",
-   "u": "https://podcasts.apple.com/us/podcast/dating-in-midlife-oh-my-bela-gandhi/id647826736?i=1000771135549&uo=4",
-   "show": "Good Life Project",
-   "d": "2026-06-04"
-  },
-  {
    "t": "Gandhi Eats Cinnamon!",
    "u": "https://podcasts.apple.com/us/podcast/gandhi-eats-cinnamon/id1727422047?i=1000769444726&uo=4",
    "show": "Sauce On The Side With Gandhi",
    "d": "2026-05-25"
   },
   {
-   "t": "Grampa Gandhi’s Night-Time Boner Test | Mahatma Gandhi (Part 4/4)",
-   "u": "https://podcasts.apple.com/us/podcast/grampa-gandhis-night-time-boner-test-mahatma-gandhi-part-4-4/id1790458615?i=1000766547973&uo=4",
-   "show": "Fin vs History",
-   "d": "2026-05-07"
-  },
-  {
-   "t": "681. Was Gandhi a RACIST? | Yamaneika Saunders, Dante Nero, Akeem Woods, and Vishnu Vaka",
-   "u": "https://podcasts.apple.com/us/podcast/681-was-gandhi-a-racist-yamaneika-saunders-dante/id1422511043?i=1000766512827&uo=4",
-   "show": "In Godfrey We Trust",
-   "d": "2026-05-06"
-  },
-  {
-   "t": "Hindu Mussolini’s Vulva Envy | Mahatma Gandhi (Part 3/4)",
-   "u": "https://podcasts.apple.com/us/podcast/hindu-mussolinis-vulva-envy-mahatma-gandhi-part-3-4/id1790458615?i=1000765962012&uo=4",
-   "show": "Fin vs History",
-   "d": "2026-05-04"
-  },
-  {
    "t": "Dev Vader | Mahatma Gandhi (Part 2/4)",
    "u": "https://podcasts.apple.com/us/podcast/dev-vader-mahatma-gandhi-part-2-4/id1790458615?i=1000764621517&uo=4",
    "show": "Fin vs History",
    "d": "2026-04-30"
-  },
-  {
-   "t": "No Nut Falafelmaxxing | Mahatma Gandhi (Part 1/4)",
-   "u": "https://podcasts.apple.com/us/podcast/no-nut-falafelmaxxing-mahatma-gandhi-part-1-4/id1790458615?i=1000763742290&uo=4",
-   "show": "Fin vs History",
-   "d": "2026-04-27"
-  },
-  {
-   "t": "Daily Game: Connections Without Gandhi",
-   "u": "https://podcasts.apple.com/us/podcast/daily-game-connections-without-gandhi/id1218892983?i=1000761099993&uo=4",
-   "show": "Elvis Duran and the Morning Show ON DEMAND",
-   "d": "2026-04-13"
-  },
-  {
-   "t": "Dr. Piya Gandhi On Why You And Your Kids Are Breathing Wrong - How It's Affecting Your Jawline, Sleep & Overall Health",
-   "u": "https://podcasts.apple.com/us/podcast/dr-piya-gandhi-on-why-you-and-your-kids-are-breathing/id1093028505?i=1000758795939&uo=4",
-   "show": "The Bossticks",
-   "d": "2026-04-02"
   },
   {
    "t": "Gandhi's Salt March",
@@ -409,18 +389,6 @@
    "d": "2025-08-20"
   },
   {
-   "t": "Welcome to The Pediatric Breathing Project with Dr. Piya Gandhi, DDS",
-   "u": "https://podcasts.apple.com/us/podcast/welcome-to-the-pediatric-breathing-project-with-dr/id1834280386?i=1000722722484&uo=4",
-   "show": "The Pediatric Breathing Project with Dr. Piya Gandhi, DDS",
-   "d": "2025-08-19"
-  },
-  {
-   "t": "Mahatma Gandhi And His DARK True Story",
-   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi-and-his-dark-true-story/id1652084242?i=1000721803876&uo=4",
-   "show": "Camp Gagnon",
-   "d": "2025-08-13"
-  },
-  {
    "t": "Mahatma Gandhi (1869-1948)",
    "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi-1869-1948/id1707004110?i=1000709898059&uo=4",
    "show": "Sleep With History",
@@ -449,12 +417,6 @@
    "u": "https://podcasts.apple.com/us/podcast/gandhi/id1731562748?i=1000645687679&uo=4",
    "show": "Scumbags Of History",
    "d": "2024-02-06"
-  },
-  {
-   "t": "Dr. Jigar Gandhi, Biologic Dentist | The Link Between Dental Bacteria, Meridian Pathways, and Your Overall Health",
-   "u": "https://podcasts.apple.com/us/podcast/dr-jigar-gandhi-biologic-dentist-the-link-between/id1709740887?i=1000638303223&uo=4",
-   "show": "The Ultimate Human with Gary Brecka",
-   "d": "2023-12-12"
   },
   {
    "t": "Mahatma Gandhi",
@@ -511,40 +473,10 @@
    "d": "2022-09-04"
   },
   {
-   "t": "293 Gandhi Part 3",
-   "u": "https://podcasts.apple.com/us/podcast/293-gandhi-part-3/id1124549378?i=1000577414972&uo=4",
-   "show": "The Cine-Files",
-   "d": "2022-08-26"
-  },
-  {
-   "t": "292 Gandhi Part 2",
-   "u": "https://podcasts.apple.com/us/podcast/292-gandhi-part-2/id1124549378?i=1000576573452&uo=4",
-   "show": "The Cine-Files",
-   "d": "2022-08-19"
-  },
-  {
-   "t": "291 Gandhi Part 1",
-   "u": "https://podcasts.apple.com/us/podcast/291-gandhi-part-1/id1124549378?i=1000575852959&uo=4",
-   "show": "The Cine-Files",
-   "d": "2022-08-12"
-  },
-  {
-   "t": "Ramachandra Guha on Gandhi’s Extraordinary Life and Legacy",
-   "u": "https://podcasts.apple.com/us/podcast/ramachandra-guha-on-gandhis-extraordinary-life-and-legacy/id1430315931?i=1000567672214&uo=4",
-   "show": "The Daily Stoic",
-   "d": "2022-06-25"
-  },
-  {
    "t": "Gandhi, Indian Architecture",
    "u": "https://podcasts.apple.com/us/podcast/gandhi-indian-architecture/id140685432?i=1000562291663&uo=4",
    "show": "Free Thinking",
    "d": "2022-05-18"
-  },
-  {
-   "t": "Madame Gandhi: Tiny Desk (Home) Concert",
-   "u": "https://podcasts.apple.com/us/podcast/madame-gandhi-tiny-desk-home-concert/id657476401?i=1000535513410&uo=4",
-   "show": "Tiny Desk Concerts - Audio",
-   "d": "2021-09-16"
   },
   {
    "t": "Mahatma Gandhi Ki Jai!",
@@ -559,22 +491,10 @@
    "d": "2021-02-17"
   },
   {
-   "t": "#253 COVID-19 Vaccines with Dr Monica Gandhi",
-   "u": "https://podcasts.apple.com/us/podcast/253-covid-19-vaccines-with-dr-monica-gandhi/id1198732014?i=1000506722866&uo=4",
-   "show": "The Curbsiders Internal Medicine Podcast",
-   "d": "2021-01-27"
-  },
-  {
    "t": "9. Assassination of Mahatma Gandhi - India",
    "u": "https://podcasts.apple.com/us/podcast/9-assassination-of-mahatma-gandhi-india/id1518305061?i=1000645296785&uo=4",
    "show": "The Desi Crime Podcast",
    "d": "2020-10-03"
-  },
-  {
-   "t": "BONUS BUGLE: Gaddafi, Gandhi and randy",
-   "u": "https://podcasts.apple.com/us/podcast/bonus-bugle-gaddafi-gandhi-and-randy/id265799883?i=1000490085560&uo=4",
-   "show": "The Bugle",
-   "d": "2020-09-04"
   },
   {
    "t": "032 | Jia Jiang: \"People Like Martin Luther King Jr, Like Mahatma Gandhi, Nelson Mandela Or Even Jesus Christ, These People Did Not Let Rejection Define Them.\"",
@@ -593,18 +513,6 @@
    "u": "https://podcasts.apple.com/us/podcast/boys-gone-wild-episode-17-mahatma-gandhi/id1530467231?i=1000490009928&uo=4",
    "show": "Boys Gone Wild",
    "d": "2020-05-04"
-  },
-  {
-   "t": "Series 1: Gandhi",
-   "u": "https://podcasts.apple.com/us/podcast/series-1-gandhi/id1356142765?i=1000409122226&uo=4",
-   "show": "Evil Genius with Russell Kane",
-   "d": "2018-04-18"
-  },
-  {
-   "t": "#31: Skeery Talks To Gandhi - Brody Rants At The Hotel Staff!",
-   "u": "https://podcasts.apple.com/us/podcast/31-skeery-talks-to-gandhi-brody-rants-at-the-hotel-staff/id1220206951?i=1000406474188&uo=4",
-   "show": "The Brooklyn Boys Podcast",
-   "d": "2018-03-15"
   },
   {
    "t": "Mahatma Gandhi",
