@@ -53,6 +53,10 @@ Partners can paste a small card of the day into their own pages ("Embed on your 
 <iframe src="https://sanchaya.github.io/gandhisanchaya/embed?lang=kn" width="360" height="420" style="border:1px solid #e8e8e8;border-radius:8px" loading="lazy"></iframe>
 ```
 
+## Through the years
+
+`photos.html` shows how Gandhi looked across his life, one dated photograph at a time, from a boy of seven in 1876 to his last fast in January 1948. Swipe, use ‹ ›, the arrow keys or the strip of years; `photos#1930` opens that year, and each photo links to its year on the life map. The list is `data/photos.json`, written by hand: the Wikimedia Commons file name, the date (year, or year-month or a full date when known), the place and a caption in English, Kannada and Hindi. The author and licence are read live from Commons, so they always match the file page. To add a photo, add a line in date order; test: `node test/photos.test.mjs`.
+
 ## Games
 
 `games.html` has four games about Gandhi's life, in English, Kannada and Hindi: a ten-question quiz (which year, where, which came first), matching events to their years, a picture puzzle (swap the pieces of a photo until it is whole) and a crossword drawn fresh each time. Everything comes from two files, so every answer can be checked: after each answer a link opens that year on the life map.

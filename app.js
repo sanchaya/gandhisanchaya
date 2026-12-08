@@ -39,7 +39,7 @@ function route() {
   const counts = Object.groupBy(cat.items, i => i.k);
   $('tabs').replaceChildren(...TABS.map(id => el('a', { href: '#' + (id || 'all'), ...(id === tab && { ariaCurrent: 'page' }) }, t(`tab_${id || 'all'}`),
     el('small', {}, id === '' ? num(cat.items.length) : counts[id] ? num(counts[id].length) : ''))));
-  $('tabs').prepend(el('a', { href: 'life' }, t('tab_life'), el('small', {}, '1869–1948')), el('a', { href: 'day' }, t('tab_day'), el('small', {}, '')), el('a', { href: 'games' }, t('tab_games'), el('small', {}, '')));
+  $('tabs').prepend(el('a', { href: 'life' }, t('tab_life'), el('small', {}, '1869–1948')), el('a', { href: 'photos' }, t('tab_photos'), el('small', {}, '')), el('a', { href: 'day' }, t('tab_day'), el('small', {}, '')), el('a', { href: 'games' }, t('tab_games'), el('small', {}, '')));
   $('browse').hidden = tab === 'orgs' || tab === 'contribute';
   $('orgs').hidden = tab !== 'orgs';
   $('contribute').hidden = tab !== 'contribute';

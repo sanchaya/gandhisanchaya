@@ -1,0 +1,31 @@
+/* Gandhi through the years: one photograph fills the screen, the years run along the bottom. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.chip { font: inherit; font-size: .85rem; padding: 4px 13px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--mute); cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; text-decoration: none; }
+.chip:hover { color: var(--ink); border-color: #999; }
+.stage { flex: 1; min-height: 0; display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.stage > .btn { flex: none; min-width: 56px; font-size: 1.2rem; line-height: 1; padding: 8px 14px; }
+.stage > .btn:disabled { opacity: .3; cursor: default; background: #fff; color: var(--ink); }
+.pcard { flex: 1; min-width: 0; height: 100%; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: center; touch-action: pan-y; user-select: none; }
+.pcard figure { margin: 0; height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; background: var(--soft); border-radius: 6px; }
+.pcard figure img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; -webkit-user-drag: none; }
+.pcard .year { font: 700 2.6rem/1.1 var(--serif); margin: 0; }
+.pcard .age { font: 13px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin: 8px 0 0; }
+:lang(kn) .pcard .age, :lang(hi) .pcard .age { font: 1rem var(--serif); letter-spacing: 0; }
+.pcard h2 { font: 600 1.4rem/1.35 var(--serif); margin: 14px 0 12px; }
+.pcard .credit { font-size: .8rem; color: var(--mute); margin: 0 0 16px; overflow-wrap: anywhere; }
+.pcard .credit a { color: inherit; }
+.count { flex: none; text-align: center; font: 12px var(--mono); color: var(--mute); margin: 8px 0 4px; }
+.strip { flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 6px 2px 4px; border-top: 1px solid var(--line); scrollbar-width: thin; }
+.strip button { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 3px; border: 1px solid transparent; border-radius: 4px; background: #fff; cursor: pointer; font: 11px var(--mono); color: var(--mute); }
+.strip img { width: 46px; height: 46px; object-fit: contain; background: var(--soft); }
+.strip button:hover, .strip button[aria-current] { color: var(--ink); border-color: var(--ink); }
+@media (max-width: 720px) {
+  .stage { gap: 6px; }
+  .stage > .btn { min-width: 40px; padding: 6px 8px; }
+  .pcard { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
+  .pcard .year { font-size: 1.6rem; }
+  .pcard h2 { font-size: 1.05rem; margin: 6px 0; }
+  .pcard .age { margin-top: 4px; }
+  .pcard .credit { margin-bottom: 8px; }
+  .strip img { width: 36px; height: 36px; }
+}
