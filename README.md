@@ -33,6 +33,26 @@ Places are matched against `data/places.json` (name, latitude, longitude, other 
 
 The page has a year ruler (the needle stays in the middle and the years slide beneath it, as in the Karnata Sanchaya timeline, after [Palimpsest](https://github.com/bebhuvan/Palimpsest)), a map of that year and a row of story cards. The map is [Leaflet](https://leafletjs.com) (in `vendor/`) drawing outline files kept in `data/`, so it needs no tile server and no key: `world.geojson` (Natural Earth 1:50m land and borders, from the `world-atlas` package, rounded to 0.01°), and `india-boundary.geojson` and `south-asia-states.geojson` from Karnata Sanchaya (India's boundary as on the official map of India).
 
+## On this day and share cards
+
+`day.html` shows where Gandhi was and what he wrote on today's date (India time), with ‹ › and swipes to move a day. `scripts/today.mjs` (Action `.github/workflows/today.yml`, daily just after midnight in India) writes one small file per calendar day, `data/days/MM-DD.json`, from `data/life.json` and `data/milestones.json`: the life events of that date and up to six writings, one per year where it can, spread across his life, with OCR-garbled titles and double scans left out. It also writes `feed.xml` (RSS) and `feed.json` (JSON Feed) with the last seven days, for feed readers and for anyone posting the daily card to WhatsApp, X, Mastodon or Telegram by hand or with a bot. Test: `node test/today.test.mjs`.
+
+Every entry is a share card with a short link:
+
+| link | shows |
+|------|-------|
+| `day.html#04-06` | 6 April across his life; `#04-06/2` puts the third entry on the card |
+| `day.html#1930-04-06` | one date, every writing of it (the life map's share links) |
+| `day.html#c/<id>` | a catalogue item (photo, stamp, book…); the id is a hash of its link (`id.js`), and every card in the collection has a Share link |
+
+Share uses the phone's share sheet with a 1080 × 1080 picture of the card (drawn on a canvas, so nothing is rendered on a server), and falls back to WhatsApp, Copy link and Download image. A picture from a site that does not allow it (no CORS) is left off the image.
+
+Partners can paste a small card of the day into their own pages ("Embed on your site" copies this):
+
+```html
+<iframe src="https://sanchaya.github.io/gandhisanchaya/embed.html?lang=kn" width="360" height="420" style="border:1px solid #e8e8e8;border-radius:8px" loading="lazy"></iframe>
+```
+
 ## News
 
 The News tab shows reports about Gandhi from the press worldwide, and old newspapers. `news-sources.json` lists the news sources; `.github/workflows/news.yml` runs `scripts/news.mjs` every three hours and writes `data/news.json`.
@@ -56,6 +76,7 @@ Sources marked `"old": true` are historical and are read afresh each run. Today'
 | `harvest.yml` | daily, and when `sources.json` or a script changes | `data/catalog.json`: every source, with fresh thumbnails |
 | `news.yml` | every 3 hours | `data/news.json` |
 | `life.yml` | monthly | `data/life.json`: the life map from the Collected Works |
+| `today.yml` | daily, just after midnight in India | `data/days/`, `feed.xml`, `feed.json`: On this day |
 | `check-links.yml` | weekly | `data/dead.json`: item pages, pictures and organisation sites that are gone; the page hides them |
 | `add-collection.yml` | when an organisation opens an issue | `sources.json`, `orgs.json` |
 | `test.yml` | every push and pull request | runs all tests |

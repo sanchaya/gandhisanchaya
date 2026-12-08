@@ -137,3 +137,4 @@ footer { padding: 6px 16px 8px; line-height: 1.5; }
   body { height: auto; overflow: auto; }
   #list { flex: none; height: 80vh; }
 }
+.meta .share { margin-right: 6px; color: var(--ink); }
