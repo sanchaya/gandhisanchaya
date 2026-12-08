@@ -38,11 +38,11 @@ assert.deepEqual(m.sources.map(s => [s.id, s.n, s.ok, s.err]), [['a', 1, true, u
 assert.equal(merge([{ id: 'a' }, { id: 'b' }], { a: [{ t: '1', u: 'https://x/1', k: 'book' }], b: [{ t: '1', u: 'https://x/1', k: 'book' }] }, {}).items.length, 1);
 
 // Collection submissions
-const body = (where, ref, type = 'Books') => `### Organisation name\n\nSevagram Ashram\n\n### Organisation website\n\nhttps://gandhiashramsevagram.org\n\n### City or place\n\nWardha\n\n### Where is the collection?\n\n${where}\n\n### Collection identifier or link\n\n${ref}\n\n### Kind of material\n\n${type}\n\n### About the collection\n\n_No response_`;
+const body = (where, ref, type = 'Books') => `### Organisation name\n\nSevagram Ashram\n\n### Organisation website\n\nhttps://gandhiashramsevagram.org\n\n### District\n\nWardha\n\n### City or place\n\nSevagram\n\n### Where is the collection?\n\n${where}\n\n### Collection identifier or link\n\n${ref}\n\n### Kind of material\n\n${type}\n\n### About the collection\n\n_No response_`;
 const known = JSON.parse(readFileSync(new URL('../sources.json', import.meta.url)));
 let v = validate(parseIssue(body('Internet Archive collection', 'https://archive.org/details/sevagram-books?tab=about')), known);
 assert.deepEqual(v.src, { id: 'org-sevagram-ashram', org: 'Sevagram Ashram', home: 'https://gandhiashramsevagram.org/', name: 'Sevagram Ashram', type: 'book', max: 5000, kind: 'ia', q: 'collection:(sevagram-books)' });
-assert.deepEqual(v.org, { name: 'Sevagram Ashram', url: 'https://gandhiashramsevagram.org/', place: 'Wardha' });
+assert.deepEqual(v.org, { name: 'Sevagram Ashram', url: 'https://gandhiashramsevagram.org/', district: 'Wardha', place: 'Sevagram' });
 v = validate(parseIssue(body('Wikimedia Commons category', 'https://commons.wikimedia.org/wiki/Category:Sevagram_Ashram', 'Mixed (decide per item)')), [...known, { id: 'org-sevagram-ashram' }]);
 assert.equal(v.src.id, 'org-sevagram-ashram-2');
 assert.equal(v.src.category, 'Sevagram Ashram');
@@ -68,5 +68,14 @@ console.log('ok');
   assert.deepEqual(t(['Glimpses of Gandhiji', 'Książę Małżonek królem Zjednoczonego Królestwa!', 'Rahul Gandhi On Mahatma Gandhi', 'Gandhi Nagar, Bangalore (2024) 01',
     'KALW 91.7 FM : October 02, 2019', 'Satyache Prayog Khanda 1', 'Mahatma Gandhi 1869-1948 (1968)']),
     ['Glimpses of Gandhiji', 'Satyache Prayog Khanda 1', 'Mahatma Gandhi 1869-1948 (1968)']);
+  console.log('ok');
+}
+
+// Takedown block list
+{
+  const { blocker } = await import('../scripts/sources.mjs');
+  const b = blocker([{ url: 'https://archive.org/details/abc' }, { url: 'https://example.org/coll/*' }]);
+  assert.ok(b('https://archive.org/details/abc') && b('https://example.org/coll/1'));
+  assert.ok(!b('https://archive.org/details/abcd') && !b('https://example.org/other'), 'exact unless the entry ends in *');
   console.log('ok');
 }

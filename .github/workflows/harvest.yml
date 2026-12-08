@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [sources.json, scripts/**] # a new source shows up right away
+    paths: [sources.json, data/blocklist.json, scripts/**] # a new source shows up right away
 permissions:
   contents: write
 concurrency: catalog-json

@@ -2,7 +2,7 @@
 // A source that fails keeps its last items and is marked not responding until it recovers.
 // Run: node scripts/harvest.mjs [source-id ...]   (ids limit the run to those sources)
 import { readFile, writeFile } from 'node:fs/promises';
-import { harvest } from './sources.mjs';
+import { harvest, loadBlocker } from './sources.mjs';
 
 // Pure: combine this run's results with the previous catalog. results: { [id]: items[] | Error }
 export function merge(sources, results, prev) {
@@ -30,7 +30,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     try { results[src.id] = await harvest(src); console.log(`${src.id}: ${results[src.id].length}`); }
     catch (e) { results[src.id] = e; console.log(`${src.id}: FAILED ${e.message}`); }
   }
-  const cat = merge(sources, results, prev);
+  const cat = merge(sources, results, prev), blocked = await loadBlocker();
+  cat.items = cat.items.filter(i => !blocked(i.u));
   await writeFile('data/catalog.json', JSON.stringify(cat).replace(/\},\{"t"/g, '},\n{"t"') + '\n'); // one item a line keeps git diffs small
   console.log(`${cat.items.length} items from ${cat.sources.length} sources`);
 }

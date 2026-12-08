@@ -1,5 +1,5 @@
 // Handles an "Index your collection" issue: validates the form, reads the collection once,
-// and adds it to sources.json (and the organisation to orgs.json). The issue body is untrusted,
+// and adds it to sources.json (and the organisation to orgs.json, whose Organisations tab scripts/orgs.mjs builds). The issue body is untrusted,
 // read only from the ISSUE_BODY env var. Writes the reply to reply.md; exits 0 when added, 1 when not.
 import { readFile, writeFile } from 'node:fs/promises';
 import { harvest } from './sources.mjs';
@@ -21,6 +21,10 @@ export function safeUrl(s) {
 
 const clean = s => s.replace(/[\u0000-\u001f\u007f<>`"\\[\]*_]/g, '').replace(/\s+/g, ' ').trim();
 const slug = s => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'org';
+// The organisation's country, state and district (optional on the collection form), for browsing the Organisations tab.
+export const location = f => Object.fromEntries(['Country', 'State or province', 'District', 'City or place'].map((k, i) => [['country', 'state', 'district', 'place'][i], clean(f[k] || '').slice(0, 60)]).filter(([, v]) => v));
+export const sameOrg = (a, b) => (a.url && b.url && a.url.replace(/\/+$/, '') === b.url.replace(/\/+$/, '')) || a.name.toLowerCase() === b.name.toLowerCase();
+
 export const WHERE = { 'Internet Archive collection': 'ia', 'Wikimedia Commons category': 'commons', 'A list we publish (CSV or JSON link)': 'list' };
 export const TYPES = { 'Books': 'book', 'Manuscripts and letters': 'manuscript', 'Audio': 'audio', 'Video': 'video', 'Photographs': 'photo', 'Stamps': 'stamp', 'Articles': 'article', 'Mixed (decide per item)': '' };
 
@@ -28,7 +32,6 @@ export function validate(f, sources) {
   const org = clean(f['Organisation name'] || ''), home = safeUrl(f['Organisation website'] || '');
   const where = WHERE[f['Where is the collection?']], type = TYPES[f['Kind of material']];
   const ref = (f['Collection identifier or link'] || '').trim(), about = clean(f['About the collection'] || '').slice(0, 200);
-  const place = clean(f['City or place'] || '').slice(0, 60);
   const errs = [];
   if (org.length < 3 || org.length > 100) errs.push('The organisation name must be 3 to 100 characters.');
   if (!home) errs.push('The website must be a public `https://` address.');
@@ -54,7 +57,7 @@ export function validate(f, sources) {
   const base = `org-${slug(org)}`;
   let id = base, n = 1;
   while (sources.some(s => s.id === id)) id = `${base}-${++n}`;
-  return { src: { id, ...src }, org: { name: org, url: home, ...(place && { place }), ...(about && { about }) } };
+  return { src: { id, ...src }, org: { name: org, url: home, ...location(f), ...(about && { about }) } };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -66,7 +69,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   try { items = await harvest(v.src); } catch (e) { await reply(`❌ Could not read the collection (${clean(e.message)}). Edit the issue to try again.`, false); }
   if (!items.length) await reply('❌ We found no items with a title and a link in this collection. For a list, use the columns `title,url,type,year,creator,language,thumbnail`. Edit the issue to try again.', false);
   sources.push(v.src);
-  if (!orgs.some(o => o.url.replace(/\/+$/, '') === v.org.url.replace(/\/+$/, ''))) orgs.push(v.org);
+  if (!orgs.some(o => sameOrg(o, v.org))) orgs.push(v.org);
   await writeFile('sources.json', '[\n' + sources.map(s => ' ' + JSON.stringify(s)).join(',\n') + '\n]\n');
   await writeFile('orgs.json', '[\n' + orgs.map(o => ' ' + JSON.stringify(o)).join(',\n') + '\n]\n');
   const kinds = Object.entries(Object.groupBy(items, i => i.k)).map(([k, l]) => `${l.length} ${k}`).join(', ');

@@ -166,3 +166,6 @@ footer { padding: 6px 16px 8px; line-height: 1.5; }
   .air { padding: 2px 9px; font-size: .74rem; min-height: 28px; }
   .radiobar img { display: none; }
 }
+/* Text pages (takedown): the text scrolls inside, the header stays */
+main.page { display: block; overflow: auto; }
+main.page h1 { font: 700 1.5rem var(--serif); margin: 8px 0 10px; }

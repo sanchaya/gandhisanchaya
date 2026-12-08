@@ -53,6 +53,10 @@ Partners can paste a small card of the day into their own pages ("Embed on your 
 <iframe src="https://sanchaya.github.io/gandhisanchaya/embed?lang=kn" width="360" height="420" style="border:1px solid #e8e8e8;border-radius:8px" loading="lazy"></iframe>
 ```
 
+## Through the years
+
+`photos.html` shows how Gandhi looked across his life, one dated photograph at a time, from a boy of seven in 1876 to his last fast in January 1948. Swipe, use ‹ ›, the arrow keys or the strip of years; `photos#1930` opens that year, and each photo links to its year on the life map. The list is `data/photos.json`, written by hand: the Wikimedia Commons file name, the date (year, or year-month or a full date when known), the place and a caption in English, Kannada and Hindi. The author and licence are read live from Commons, so they always match the file page. To add a photo, add a line in date order; test: `node test/photos.test.mjs`.
+
 ## TV and Radio
 
 Every page has **TV** and **Radio** buttons in the header (`player.js`). They play the catalogue's video and audio items one after another, like a channel: today's line-up is a shuffle fixed for the India date (the same for everyone that day, new the next), a viewer tunes in somewhere in it, and each item plays all its parts before the next. Next skips; an item that will not play is skipped by itself.
@@ -97,6 +101,8 @@ Sources marked `"old": true` are historical and are read afresh each run. Today'
 | `today.yml` | daily, just after midnight in India | `data/days/`, `feed.xml`, `feed.json`: On this day |
 | `check-links.yml` | weekly | `data/dead.json`: item pages, pictures and organisation sites that are gone; the page hides them |
 | `add-collection.yml` | when an organisation opens an issue | `sources.json`, `orgs.json` |
+| `add-org.yml` | when an organisation opens an "Add your organisation" issue | `orgs.json` |
+| `orgs.yml` | weekly, and when `orgs.json` changes | `data/orgs.json` |
 | `test.yml` | every push and pull request | runs all tests |
 
 Each workflow writes only its own files and commits through `scripts/commit.sh`, which retries the push when another workflow pushed first, so they never overwrite each other. GitHub emails the repository owner when a scheduled run fails.
@@ -105,11 +111,23 @@ Each workflow writes only its own files and commits through `scripts/commit.sh`,
 
 The home map's "Places to visit" layer shows Gandhian ashrams, museums, archives and memorials. `data/visit-places.json` lists each by its English Wikipedia article and kind (`ashram`, `museum`, `archive`, `memorial`). `scripts/visit.mjs` (Action `visit.yml`, weekly and when the list changes) reads each one from Wikidata (names and descriptions in English, Kannada and Hindi, location, photo, website, Wikipedia links) into `data/visit.json`, then adds every Gandhi statue, memorial, museum, monument, park and garden in the world that Wikidata has with a location (things that commemorate Gandhi, statues that depict him, and memorials, museums, parks and gardens named after him). The map can show all of them or one kind at a time. To add a place, add a line to the list; a place whose Wikidata item has no location is skipped and named in the run log. Test: `node test/visit.test.mjs`.
 
+## Takedown requests
+
+The `takedown` page explains how rights holders ask for an entry to be removed: the public [Takedown request](https://github.com/sanchaya/gandhisanchaya/issues/new?template=takedown.yml) issue form, or an email address (set `EMAIL` in `takedown.html`). A maintainer reviews each request and adds the links to `data/blocklist.json`:
+
+```json
+[{ "url": "https://archive.org/details/some-item", "issue": 42, "date": "2026-12-08" }]
+```
+
+An entry matches that exact link, or every link that starts with it when it ends in `*`. The collection and news harvesters drop listed links before writing, and pushing the file re-runs both, so the entry disappears within minutes and stays out of every later update.
+
 ## Index a collection
 
 Gandhian organisations open an [Index your collection](https://github.com/sanchaya/gandhisanchaya/issues/new?template=add-collection.yml) issue. The `add-collection.yml` workflow validates it, reads the collection once, adds it to `sources.json` and the organisation to `orgs.json`, replies and closes the issue. To remove a source, delete its line from `sources.json`.
 
-To add an organisation that has no collection to index yet, add a line to `orgs.json`.
+Organisations without a collection open an [Add your organisation](https://github.com/sanchaya/gandhisanchaya/issues/new?template=add-organisation.yml) issue (label `org-submission`); `add-org.yml` adds them to `orgs.json`. You can also add a line to `orgs.json` by hand: `name`, `country`, `state`, `district`, `place`, and optionally `url`, `about` and `wiki` (its English Wikipedia title, so Wikidata fills in Kannada and Hindi names).
+
+The Organisations tab reads `data/orgs.json`, which `orgs.yml` builds weekly (and whenever `orgs.json` changes) with `scripts/orgs.mjs`: the `orgs.json` list plus every organisation on Wikidata that Gandhi founded or that is named after him, each placed by country, state and district. Kannada and Hindi place names come from `data/regions.json`, then from Wikidata.
 
 ## Languages
 

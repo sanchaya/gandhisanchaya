@@ -28,7 +28,7 @@ let year = Math.min(MAX, Math.max(MIN, +location.hash.slice(1) || 1930)), whole 
 
 apply(); switcher();
 document.title = t('life_title');
-$('tabs').replaceChildren(el('a', { href: 'life', ariaCurrent: 'page' }, t('tab_life'), el('small', {}, '1869–1948')), el('a', { href: 'day' }, t('tab_day'), el('small', {}, '')), el('a', { href: 'games' }, t('tab_games'), el('small', {}, '')), el('a', { href: 'shop' }, t('tab_shop'), el('small', {}, '')),
+$('tabs').replaceChildren(el('a', { href: 'life', ariaCurrent: 'page' }, t('tab_life'), el('small', {}, '1869–1948')), el('a', { href: 'photos' }, t('tab_photos'), el('small', {}, '')), el('a', { href: 'day' }, t('tab_day'), el('small', {}, '')), el('a', { href: 'games' }, t('tab_games'), el('small', {}, '')), el('a', { href: 'shop' }, t('tab_shop'), el('small', {}, '')),
   ...TABS.map(id => el('a', { href: './#' + (id || 'all') }, t(`tab_${id || 'all'}`), el('small', {}, ''))));
 $('tabs').querySelector('[aria-current]').scrollIntoView({ inline: 'center', block: 'nearest' });
 

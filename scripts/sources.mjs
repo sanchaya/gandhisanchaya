@@ -123,6 +123,11 @@ async function list(src) {
 }
 
 export const READERS = { ia, wiki, list };
+// Takedown requests: links listed in data/blocklist.json are never published. An entry's url matches
+// exactly, or as a prefix when it ends in * (a whole collection or site).
+export const blocker = list => u => list.some(b => (b.url.endsWith('*') ? u.startsWith(b.url.slice(0, -1)) : u === b.url));
+export const loadBlocker = async () => blocker(JSON.parse(await (await import('node:fs/promises')).readFile('data/blocklist.json', 'utf8').catch(() => '[]')));
+
 // Optional per-source title filters (case-insensitive regexes over title and creator): `must` keeps only
 // matches, `not` drops matches. Used where an archive's full-text search pulls in namesakes and noise.
 export function keep(items, src) {
