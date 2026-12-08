@@ -59,7 +59,15 @@
   <section id="orgs" hidden>
     <h2 data-i18n="orgs_h">Gandhian organisations</h2>
     <p class="lede" data-i18n="orgs_p">Ashrams, museums, trusts and archives keeping Gandhi's work. Organisations whose collections are indexed here show how many items we list from them.</p>
+    <div class="toolbar">
+      <input id="orgq" type="search" placeholder="Search organisations" aria-label="Search organisations" data-i18n-attr="placeholder:org_search aria-label:org_search" autocomplete="off">
+      <select id="country" aria-label="Country" data-i18n-attr="aria-label:country"></select>
+      <select id="state" aria-label="State" data-i18n-attr="aria-label:state"></select>
+      <select id="district" aria-label="District" data-i18n-attr="aria-label:district"></select>
+    </div>
+    <p id="orgcount" class="status" role="status"></p>
     <ul id="orglist" class="orgs"></ul>
+    <p data-i18n-html="org_add"></p>
     <h2 data-i18n="sources_h">Sources</h2>
     <p class="lede" data-i18n="sources_p">Every source is read again each day. A source that does not answer keeps its last items until it recovers.</p>
     <ul id="srclist" class="srcs"></ul>
@@ -87,6 +95,6 @@
   <a href="#contribute" data-i18n="footer_add">Index your collection</a> · <span data-i18n-html="footer_by"></span><span data-i18n-html="footer_host"></span>
 </footer>
 
-<script data-cfasync="false" src="app.js?v=7" type="module"></script>
+<script data-cfasync="false" src="app.js?v=8" type="module"></script>
 </body>
 </html>

@@ -40,7 +40,7 @@
  "n_items": "{n} items",
  "updated": "updated {date}",
  "orgs_h": "Gandhian organisations",
- "orgs_p": "Ashrams, museums, trusts and archives keeping Gandhi's work. Organisations whose collections are indexed here show how many items we list from them.",
+ "orgs_p": "Ashrams, museums, trusts, archives and study centres carrying on Gandhi's work, in India and abroad. Browse by country, state and district. The list is checked against Wikidata every week.",
  "n_indexed": "{n} items indexed",
  "not_indexed": "not yet indexed",
  "sources_h": "Sources",
@@ -156,5 +156,14 @@
  "c_check": "Check",
  "c_reveal": "Show answers",
  "c_new": "New crossword",
- "c_done": "Solved!"
+ "c_done": "Solved!",
+ "org_search": "Search organisations",
+ "country": "Country",
+ "state": "State",
+ "district": "District",
+ "all_country": "All countries",
+ "all_state": "All states",
+ "all_district": "All districts",
+ "n_orgs": "{n} organisations",
+ "org_add": "Is your organisation missing, or in the wrong place? <a href=\"https://github.com/sanchaya/gandhisanchaya/issues/new?template=add-organisation.yml\">Add your organisation</a> (a free GitHub account is needed)."
 }

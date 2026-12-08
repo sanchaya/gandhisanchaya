@@ -88,6 +88,8 @@ Sources marked `"old": true` are historical and are read afresh each run. Today'
 | `today.yml` | daily, just after midnight in India | `data/days/`, `feed.xml`, `feed.json`: On this day |
 | `check-links.yml` | weekly | `data/dead.json`: item pages, pictures and organisation sites that are gone; the page hides them |
 | `add-collection.yml` | when an organisation opens an issue | `sources.json`, `orgs.json` |
+| `add-org.yml` | when an organisation opens an "Add your organisation" issue | `orgs.json` |
+| `orgs.yml` | weekly, and when `orgs.json` changes | `data/orgs.json` |
 | `test.yml` | every push and pull request | runs all tests |
 
 Each workflow writes only its own files and commits through `scripts/commit.sh`, which retries the push when another workflow pushed first, so they never overwrite each other. GitHub emails the repository owner when a scheduled run fails.
@@ -100,7 +102,9 @@ The home map's "Places to visit" layer shows Gandhian ashrams, museums, archives
 
 Gandhian organisations open an [Index your collection](https://github.com/sanchaya/gandhisanchaya/issues/new?template=add-collection.yml) issue. The `add-collection.yml` workflow validates it, reads the collection once, adds it to `sources.json` and the organisation to `orgs.json`, replies and closes the issue. To remove a source, delete its line from `sources.json`.
 
-To add an organisation that has no collection to index yet, add a line to `orgs.json`.
+Organisations without a collection open an [Add your organisation](https://github.com/sanchaya/gandhisanchaya/issues/new?template=add-organisation.yml) issue (label `org-submission`); `add-org.yml` adds them to `orgs.json`. You can also add a line to `orgs.json` by hand: `name`, `country`, `state`, `district`, `place`, and optionally `url`, `about` and `wiki` (its English Wikipedia title, so Wikidata fills in Kannada and Hindi names).
+
+The Organisations tab reads `data/orgs.json`, which `orgs.yml` builds weekly (and whenever `orgs.json` changes) with `scripts/orgs.mjs`: the `orgs.json` list plus every organisation on Wikidata that Gandhi founded or that is named after him, each placed by country, state and district. Kannada and Hindi place names come from `data/regions.json`, then from Wikidata.
 
 ## Languages
 

@@ -1,6 +1,6 @@
 // Gandhi Sanchaya: loads data/catalog.json (built by scripts/harvest.mjs) and data/news.json (scripts/news.mjs) and lets people browse them.
 // Catalogue text is untrusted, so it only ever goes into the page as text, and links only as http(s).
-import { t, num, date, apply, switcher } from './i18n/i18n.js';
+import { t, num, date, apply, switcher, lang } from './i18n/i18n.js';
 import { itemId } from './id.js';
 const $ = id => document.getElementById(id);
 const TABS = ['', 'news', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
@@ -8,19 +8,20 @@ const safe = u => (/^https:\/\//.test(u || '') ? u : null);
 const fold = s => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const el = (tag, { href, ...props } = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); if (href) e.href = href; e.append(...kids.filter(k => k != null)); return e; };
 
-let cat = { items: [], sources: [] }, orgs = [], srcById = {}, tab = '', shown = [];
+let cat = { items: [], sources: [] }, orgs = [], places = {}, srcById = {}, tab = '', shown = [];
 
 async function load() {
   try {
     const get = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : Promise.reject()));
     let news, dead;
-    [cat, orgs, news, dead] = await Promise.all([get('data/catalog.json'), get('orgs.json'), get('data/news.json').catch(() => ({ items: [], sources: [] })), get('data/dead.json').catch(() => ({}))]);
+    [cat, orgs, news, dead] = await Promise.all([get('data/catalog.json'), get('data/orgs.json'), get('data/news.json').catch(() => ({ items: [], sources: [] })), get('data/dead.json').catch(() => ({}))]);
     cat.items.push(...news.items); // news items are kind "news", so they get their own tab
     cat.sources.push(...news.sources);
     // the weekly link check (scripts/check-links.mjs) lists pages and pictures that are gone
     const goneItem = new Set(dead.items), goneThumb = new Set(dead.thumbs), goneOrg = new Set(dead.orgs);
     cat.items = cat.items.filter(i => !goneItem.has(i.u));
     for (const i of cat.items) if (goneThumb.has(i.i)) delete i.i;
+    ({ orgs, names: places } = orgs); // data/orgs.json, built by scripts/orgs.mjs
     for (const o of orgs) o.gone = goneOrg.has(o.url);
   } catch {
     $('status').textContent = t('load_failed');
@@ -128,13 +129,31 @@ function card(i) {
     el('p', { className: 'meta' }, i.k === 'news' ? null : el('a', { className: 'share', href: `day#c/${itemId(i.u)}`, textContent: t('share') }), s?.org || s?.name || ''));
 }
 
+// Organisations: browse by country, then state, then district; each list counts what the others leave.
+const here = o => o?.[lang] || o?.en || '', region = en => (lang !== 'en' && places[en]?.[lang]) || en;
+function orgFilter(id, level, pool) {
+  const keep = $(id).value, by = Object.entries(Object.groupBy(pool, o => o.loc[level])).filter(([k]) => k)
+    .sort((a, b) => region(a[0]).localeCompare(region(b[0]), lang));
+  $(id).replaceChildren(new Option(t(`all_${id}`), ''), ...by.map(([k, l]) => new Option(`${region(k)} (${num(l.length)})`, k)));
+  $(id).value = by.some(([k]) => k === keep) ? keep : '';
+  $(id).hidden = !by.length;
+  return $(id).value ? pool.filter(o => o.loc[level] === $(id).value) : pool;
+}
 function showOrgs() {
   const n = Object.groupBy(cat.sources, s => s.org);
-  const total = o => (n[o.name] || []).reduce((a, s) => a + s.n, 0);
-  $('orglist').replaceChildren(...orgs.map(o => el('li', {},
-    el('h3', {}, el('a', { href: safe(o.url), target: '_blank', rel: 'noopener', textContent: o.name })),
-    el('p', { textContent: [o.place, total(o) ? t('n_indexed', { n: num(total(o)) }) : t('not_indexed'), o.gone && t('site_gone')].filter(Boolean).join(' · ') }),
-    o.about && el('p', { textContent: o.about }))));
+  const total = o => (n[o.name.en] || []).reduce((a, s) => a + s.n, 0);
+  const q = fold($('orgq').value.trim());
+  let pool = orgFilter('country', 0, orgs);
+  pool = orgFilter('state', 1, pool);
+  pool = orgFilter('district', 2, pool);
+  if (q) pool = pool.filter(o => fold(Object.values(o.name).join(' ') + ' ' + (o.place?.en || '') + ' ' + o.loc.join(' ')).includes(q));
+  $('orgcount').textContent = t('n_orgs', { n: num(pool.length) });
+  $('orglist').replaceChildren(...pool.map(o => el('li', {},
+    el('h3', {}, el('a', { href: safe(o.url) || safe(o.wiki), target: '_blank', rel: 'noopener', textContent: here(o.name) })),
+    el('p', { textContent: [here(o.place), ...o.loc.slice(0, 3).reverse().map(region)].filter((x, i, a) => x && a.indexOf(x) === i).join(', ') }),
+    total(o) || o.gone ? el('p', { textContent: [total(o) && t('n_indexed', { n: num(total(o)) }), o.gone && t('site_gone')].filter(Boolean).join(' · ') }) : null,
+    o.about ? el('p', { textContent: here(o.about) }) : null,
+    o.wiki && o.url ? el('p', {}, el('a', { href: safe(o.wiki), target: '_blank', rel: 'noopener', textContent: 'Wikipedia' })) : null)));
   $('srclist').replaceChildren(...cat.sources.map(s => el('li', {},
     el('a', { href: safe(s.home), target: '_blank', rel: 'noopener', textContent: s.name }),
     el('span', { className: 'n' + (s.ok ? '' : ' bad'), title: s.err || '', textContent: (s.ok ? '' : t('not_responding') + ' · ') + num(s.n) }))));
@@ -143,6 +162,8 @@ function showOrgs() {
 let timer;
 $('q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 200); });
 for (const id of ['source', 'lang', 'sort']) $(id).addEventListener('change', render);
+for (const id of ['country', 'state', 'district']) $(id).addEventListener('change', showOrgs);
+$('orgq').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(showOrgs, 200); });
 $('prev').addEventListener('click', () => page(-1));
 $('next').addEventListener('click', () => page(1));
 addEventListener('keydown', e => {

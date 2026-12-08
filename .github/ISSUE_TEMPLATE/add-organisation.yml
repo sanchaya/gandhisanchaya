@@ -1,0 +1,50 @@
+name: Add your organisation
+description: List a Gandhian organisation on Gandhi Sanchaya's Organisations tab, by country, state and district.
+title: "Add organisation: "
+labels: ["org-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For ashrams, Gandhi Smarak Nidhis, Sarvodaya and khadi bodies, museums, study centres and Gandhian groups anywhere in the world.
+        A bot checks the form within a few minutes, adds the organisation and replies here. To have your books, photographs or recordings searchable too, use the [Index your collection](https://github.com/sanchaya/gandhisanchaya/issues/new?template=add-collection.yml) form.
+  - type: input
+    id: org
+    attributes:
+      label: Organisation name
+      placeholder: Gandhi Smarak Nidhi, Haryana
+    validations:
+      required: true
+  - type: input
+    id: home
+    attributes:
+      label: Organisation website
+      description: Optional. A public https:// address.
+      placeholder: https://www.gandhismaraknidhi.org
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      placeholder: India
+    validations:
+      required: true
+  - type: input
+    id: state
+    attributes:
+      label: State or province
+      placeholder: Haryana
+  - type: input
+    id: district
+    attributes:
+      label: District
+      placeholder: Panipat
+  - type: input
+    id: place
+    attributes:
+      label: City or place
+      placeholder: Samalkha
+  - type: input
+    id: about
+    attributes:
+      label: About the organisation
+      description: Optional. One line, in English, Kannada or Hindi.
