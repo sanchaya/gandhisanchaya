@@ -13,7 +13,7 @@ const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 
 const DATE = new RegExp(`^(.*?)\\b(?:(?:on or )?(?:before|after|about|circa|c\\.)\\s+)?(${MONTHS.join('|')})\\.?\\s+(?:(\\d{1,2})\\s*,?\\s+)?(1[89]\\d\\d)\\b`, 'i');
 const TITLE = /^\s*(\d{1,4})\s*[.,]\s+(.{4,})$/;
 const MOVING = /\b(TRAIN|BOARD|S\.\s?S\.|STEAMER|EN ROUTE|ON (THE )?WAY|AT SEA)\b/i;
-const NOT_PLACE = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|silence day|prior to|on or|end of|post|unrevised|not revised|morning|evening|night|diwali|first|second|chaitra|vaishakha?|jeth|jyaishtha|ashadha?|shravana?|bhadrapada?|aso|ashvin|kartika?|magshar|margashirsha|posh|pausha|magha?|phagan|phalguna?|sud|vad|krishna|shukla|\d+)\b[,^]?/gi;
+const NOT_PLACE = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|silence day|prior to|on or|camp|on tour|end of|post|unrevised|not revised|morning|evening|night|diwali|first|second|chaitra|vaishakha?|jeth|jyaishtha|ashadha?|shravana?|bhadrapada?|aso|ashvin|kartika?|magshar|margashirsha|posh|pausha|magha?|phagan|phalguna?|sud|vad|krishna|shukla|\d+)\b[,^]?/gi;
 const SMALL = new Set(['a', 'an', 'the', 'to', 'of', 'at', 'in', 'on', 'and', 'or', 'for', 'by', 'from', 'with']);
 
 const letters = s => s.replace(/[^A-Za-z]/g, '');

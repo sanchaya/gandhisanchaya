@@ -57,6 +57,15 @@ Partners can paste a small card of the day into their own pages ("Embed on your 
 
 `photos.html` shows how Gandhi looked across his life, one dated photograph at a time, from a boy of seven in 1876 to his last fast in January 1948. Swipe, use ‹ ›, the arrow keys or the strip of years; `photos#1930` opens that year, and each photo links to its year on the life map. The list is `data/photos.json`, written by hand: the Wikimedia Commons file name, the date (year, or year-month or a full date when known), the place and a caption in English, Kannada and Hindi. The author and licence are read live from Commons, so they always match the file page. To add a photo, add a line in date order; test: `node test/photos.test.mjs`.
 
+## TV and Radio
+
+Every page has **TV** and **Radio** buttons in the header (`player.js`). They play the catalogue's video and audio items one after another, like a channel: today's line-up is a shuffle fixed for the India date (the same for everyone that day, new the next), a viewer tunes in somewhere in it, and each item plays all its parts before the next. Next skips; an item that will not play is skipped by itself.
+
+- **TV** (`tv`) plays videos with now playing, a link to the item at its source, and the next six. If the browser will not start sound without a tap, it plays muted with a "Tap for sound" button.
+- **Radio** opens a mini player at the foot of the page. It remembers the item and second (localStorage) and carries on from there on the next page; where the browser wants a tap first, the play button does it. Phones show it on the lock screen (Media Session).
+
+Nothing is copied or harvested again: Internet Archive items are played from their own files (`archive.org/metadata/<id>` picks one format, in track order) and Commons files through `Special:FilePath`. Spoken pronunciations of the name and recordings about other Gandhis are kept off the air (`channel-core.js`). Test: `node test/channel.test.mjs`.
+
 ## Games
 
 `games.html` has four games about Gandhi's life, in English, Kannada and Hindi: a ten-question quiz (which year, where, which came first), matching events to their years, a picture puzzle (swap the pieces of a photo until it is whole) and a crossword drawn fresh each time. Everything comes from two files, so every answer can be checked: after each answer a link opens that year on the life map.

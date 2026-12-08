@@ -138,3 +138,31 @@ footer { padding: 6px 16px 8px; line-height: 1.5; }
   #list { flex: none; height: 80vh; }
 }
 .meta .share { margin-right: 6px; color: var(--ink); }
+
+/* TV and Radio buttons in the header (player.js), and the radio's mini player at the foot of every page. */
+.onair { display: flex; gap: 6px; flex: none; }
+.air { display: inline-flex; align-items: center; gap: 6px; font: 600 .82rem var(--mono); letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+  padding: 2px 12px; min-height: 30px; border: 1px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }
+.air:hover, .air[aria-current], .air[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.air .dot { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid currentColor; }
+.air.live .dot { background: #c0392b; border-color: #c0392b; animation: onair 1.6s ease-in-out infinite; }
+@keyframes onair { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .air.live .dot { animation: none; } }
+:lang(kn) .air, :lang(hi) .air { font-family: inherit; letter-spacing: 0; text-transform: none; }
+.radiobar { flex: none; position: relative; display: flex; align-items: center; gap: 10px; padding: 6px max(12px, calc(50% - 570px)); border-top: 1px solid var(--line); background: #fff; }
+.radiobar .rp { position: absolute; left: 0; top: -1px; height: 2px; background: var(--ink); width: 0; }
+.radiobar button { flex: none; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--ink); font-size: .95rem; cursor: pointer; }
+.radiobar button.pp { border-color: var(--ink); }
+.radiobar button:hover { background: var(--ink); color: #fff; }
+.radiobar img { flex: none; width: 40px; height: 40px; object-fit: contain; background: var(--soft); border-radius: 3px; }
+.rtext { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.ron { font: 600 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.rt { font: 600 .88rem var(--serif); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rt:hover { text-decoration: underline; }
+.rm { font-size: .75rem; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 640px) {
+  .onair { order: 3; }
+  .tagline { flex: 1 1 50%; }
+  .air { padding: 2px 9px; font-size: .74rem; min-height: 28px; }
+  .radiobar img { display: none; }
+}

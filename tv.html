@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gandhi TV – films and recordings of Gandhi, one after another – Gandhi Sanchaya</title>
+<meta name="description" content="Films, newsreels and recordings about Mahatma Gandhi from Internet Archive and Wikimedia Commons, played one after another like a TV channel, with a new line-up every day.">
+<meta property="og:title" content="Gandhi TV – Gandhi Sanchaya">
+<meta property="og:image" content="img/charkha.svg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/charkha.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Kannada:wght@500;700&family=Noto+Serif+Devanagari:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="tv.css?v=1">
+</head>
+<body>
+<div class="rule"></div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Gandhi Sanchaya home">
+    <img src="img/charkha.svg" alt="" width="40" height="40">
+    <span>
+      <span class="name" data-i18n="name">Gandhi Sanchaya</span>
+      <span class="deva quote"><span data-i18n="quote">“My life is my message.”</span> <span class="by" data-i18n="quote_by">— M. K. Gandhi</span></span>
+    </span>
+  </a>
+  <p class="tagline" data-i18n="eyebrow">Gandhian resources from many archives, in one place</p>
+  <nav class="langs" data-langs></nav>
+</header>
+
+<nav class="tabs" aria-label="Sections" id="tabs"></nav>
+
+<main id="main" class="tv">
+  <div class="screen">
+    <video id="video" controls playsinline preload="none"></video>
+    <button id="sound" class="btn chip" type="button" hidden data-i18n="ch_sound">Tap for sound</button>
+  </div>
+  <section class="np" aria-live="polite">
+    <div class="np-text">
+      <span class="tag" data-i18n="ch_now">Now playing</span> <span id="part" class="tag" hidden></span>
+      <h1 id="title" data-i18n="ch_loading">Tuning in…</h1>
+      <p id="meta" class="meta"></p>
+    </div>
+    <div class="np-btns">
+      <button id="skip" class="btn" type="button" data-i18n="ch_next">Next ⏭</button>
+      <a id="open" class="btn" target="_blank" rel="noopener" data-i18n="ch_open">Open at the source</a>
+    </div>
+  </section>
+  <section class="later">
+    <h2 data-i18n="ch_upnext">Up next</h2>
+    <ol id="upnext" class="upnext"></ol>
+  </section>
+</main>
+
+<footer>
+  <span data-i18n="tv_p">A new line-up every day</span> · <span data-i18n-html="footer_by"></span>
+</footer>
+
+<script src="tv.js?v=2" type="module"></script>
+</body>
+</html>
