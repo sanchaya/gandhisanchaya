@@ -221,5 +221,6 @@
  "shop_lang": "भाषा",
  "shop_any_lang": "सभी भाषाएँ",
  "website": "वेबसाइट",
- "org_map": "संस्थाओं का नक्शा"
+ "org_map": "संस्थाओं का नक्शा",
+ "footer_license": "साइट का डिज़ाइन और पाठ: <a href=\"https://creativecommons.org/licenses/by/4.0/\" rel=\"license\">CC BY 4.0</a> · जिन सामग्रियों की कड़ी दी गई है, उन पर उनका अपना लाइसेंस लागू है"
 }

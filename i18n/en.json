@@ -221,5 +221,6 @@
  "shop_lang": "Language",
  "shop_any_lang": "All languages",
  "website": "Website",
- "org_map": "Map of organisations"
+ "org_map": "Map of organisations",
+ "footer_license": "Site design and text: <a href=\"https://creativecommons.org/licenses/by/4.0/\" rel=\"license\">CC BY 4.0</a> · linked items keep their own licences"
 }
