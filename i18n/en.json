@@ -219,5 +219,7 @@
  "takedown_after_h": "What happens next",
  "takedown_after": "We review each request and usually remove the entry within 15 days. Removing it here does not remove the item from its source; for that, please also contact the site that hosts it, such as Internet Archive or Wikimedia Commons.",
  "shop_lang": "Language",
- "shop_any_lang": "All languages"
+ "shop_any_lang": "All languages",
+ "website": "Website",
+ "org_map": "Map of organisations"
 }
