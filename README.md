@@ -111,6 +111,16 @@ Each workflow writes only its own files and commits through `scripts/commit.sh`,
 
 The home map's "Places to visit" layer shows Gandhian ashrams, museums, archives and memorials. `data/visit-places.json` lists each by its English Wikipedia article and kind (`ashram`, `museum`, `archive`, `memorial`). `scripts/visit.mjs` (Action `visit.yml`, weekly and when the list changes) reads each one from Wikidata (names and descriptions in English, Kannada and Hindi, location, photo, website, Wikipedia links) into `data/visit.json`, then adds every Gandhi statue, memorial, museum, monument, park and garden in the world that Wikidata has with a location (things that commemorate Gandhi, statues that depict him, and memorials, museums, parks and gardens named after him). The map can show all of them or one kind at a time. To add a place, add a line to the list; a place whose Wikidata item has no location is skipped and named in the run log. Test: `node test/visit.test.mjs`.
 
+## Takedown requests
+
+The `takedown` page explains how rights holders ask for an entry to be removed: the public [Takedown request](https://github.com/sanchaya/gandhisanchaya/issues/new?template=takedown.yml) issue form, or an email address (set `EMAIL` in `takedown.html`). A maintainer reviews each request and adds the links to `data/blocklist.json`:
+
+```json
+[{ "url": "https://archive.org/details/some-item", "issue": 42, "date": "2026-12-08" }]
+```
+
+An entry matches that exact link, or every link that starts with it when it ends in `*`. The collection and news harvesters drop listed links before writing, and pushing the file re-runs both, so the entry disappears within minutes and stays out of every later update.
+
 ## Index a collection
 
 Gandhian organisations open an [Index your collection](https://github.com/sanchaya/gandhisanchaya/issues/new?template=add-collection.yml) issue. The `add-collection.yml` workflow validates it, reads the collection once, adds it to `sources.json` and the organisation to `orgs.json`, replies and closes the issue. To remove a source, delete its line from `sources.json`.

@@ -1,0 +1,31 @@
+name: Takedown request
+description: Ask for an entry to be removed from Gandhi Sanchaya (for rights holders and people an item concerns).
+title: "Takedown: "
+labels: ["takedown"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gandhi Sanchaya only links to items kept on other sites. We remove the entry here and keep it out of future updates; to remove the item itself, please also contact the site that hosts it.
+        **This issue is public.** Do not put private details here. Without a GitHub account, or for anything private, see https://sanchaya.github.io/gandhisanchaya/takedown
+  - type: textarea
+    id: links
+    attributes:
+      label: Links to remove
+      description: One per line. The link on Gandhi Sanchaya, or the item's page at its source (archive.org, commons.wikimedia.org, ...).
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: Who you are
+      description: Your name or organisation.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: How the item concerns you
+      description: For example, you hold the copyright, or the item shows you or your family.
+    validations:
+      required: true

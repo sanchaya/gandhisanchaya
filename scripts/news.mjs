@@ -3,7 +3,7 @@
 // and kept for KEEP_DAYS; old newspapers (sources marked "old") are read afresh each time.
 // Run: node scripts/news.mjs [source-id ...]   (ids limit the run to those sources)
 import { readFile, writeFile } from 'node:fs/promises';
-import { item, text, httpUrl, get, READERS } from './sources.mjs';
+import { item, text, httpUrl, get, READERS, loadBlocker } from './sources.mjs';
 const UA = 'GandhiSanchaya/1.0 (+https://github.com/sanchaya/gandhisanchaya)';
 import { merge } from './harvest.mjs';
 
@@ -166,7 +166,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   const known = new Set((prev.items || []).map(i => i.u));
   await addPictures(Object.values(results).filter(Array.isArray).flat().filter(i => !i.h && !known.has(i.u)));
-  const cat = build(sources, results, prev);
+  const cat = build(sources, results, prev), blocked = await loadBlocker();
+  cat.items = cat.items.filter(i => !blocked(i.u)); // takedown requests
   await writeFile('data/news.json', JSON.stringify(cat).replace(/\},\{"t"/g, '},\n{"t"') + '\n');
   console.log(`${cat.items.length} news items from ${cat.sources.length} sources`);
 }
