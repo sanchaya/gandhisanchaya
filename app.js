@@ -3,6 +3,7 @@
 import { t, num, date, apply, switcher, lang } from './i18n/i18n.js';
 import { itemId } from './id.js';
 import { nav } from './nav.js';
+import { icon } from './icons.js';
 const $ = id => document.getElementById(id);
 const TABS = ['', 'news', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
 const safe = u => (/^https:\/\//.test(u || '') ? u : null);
@@ -124,7 +125,7 @@ function card(i) {
   return el('li', { className: 'card' }, cover(i),
     el('h3', {}, el('a', { href, target: '_blank', rel: 'noopener', textContent: i.t })),
     el('p', { className: 'meta' }, el('span', { className: 'tag', textContent: t(`kind_${i.k}`) }), (i.d ? [i.d.length > 4 ? date(i.d + 'T12:00:00') : i.d, i.c, i.l] : [i.c, i.y, i.l]).filter(Boolean).join(' · ')),
-    el('p', { className: 'meta' }, i.k === 'news' ? null : el('a', { className: 'share', href: `day#c/${itemId(i.u)}`, textContent: t('share') }), s?.org || s?.name || ''));
+    el('p', { className: 'meta' }, i.k === 'news' ? null : el('a', { className: 'share', href: `day#c/${itemId(i.u)}`, textContent: t('share') }), el('span', { className: 'org' }, icon(/archive\.org/.test(i.u) ? 'archive' : /wiki(pedia|source)\.org/.test(i.u) ? 'wikipedia' : /commons\.wikimedia/.test(i.u) ? 'photo' : 'website'), s?.org || s?.name || '')));
 }
 
 // Organisations: browse by country, then state, then district; each list counts what the others leave.
@@ -175,14 +176,14 @@ function showOrgs() {
   if (q) pool = pool.filter(o => fold(Object.values(o.name).join(' ') + ' ' + (o.place?.en || '') + ' ' + o.loc.join(' ')).includes(q));
   $('orgcount').textContent = t('n_orgs', { n: num(pool.length) });
   const pic = o => (o.photo ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(o.photo.replace(/ /g, '_'))}?width=320` : safe(o.pic));
-  const link = (u, label) => safe(u) && el('a', { href: safe(u), target: '_blank', rel: 'noopener', textContent: label });
+  const link = (u, ic, label) => safe(u) && el('a', { href: safe(u), target: '_blank', rel: 'noopener', className: 'ilink', title: label, ariaLabel: label }, icon(ic));
   const cards = pool.map(o => [o, el('li', {},
     pic(o) ? el('img', { className: 'orgpic', src: pic(o), alt: '', loading: 'lazy', onerror() { this.remove(); } }) : null,
     el('h3', {}, el('a', { href: safe(o.url) || safe(o.wiki), target: '_blank', rel: 'noopener', textContent: here(o.name) })),
     el('p', { textContent: [here(o.place), ...o.loc.slice(0, 3).reverse().map(region)].filter((x, i, a) => x && a.indexOf(x) === i).join(', ') }),
     total(o) || o.gone ? el('p', { textContent: [total(o) && t('n_indexed', { n: num(total(o)) }), o.gone && t('site_gone')].filter(Boolean).join(' · ') }) : null,
     o.about ? el('p', { textContent: here(o.about) }) : null,
-    o.url || o.wiki ? el('p', { className: 'links' }, link(o.url, `${t('website')} ↗`), link(o.wiki, 'Wikipedia ↗')) : null)]);
+    o.url || o.wiki ? el('p', { className: 'links' }, link(o.url, 'website', t('website')), link(o.wiki, 'wikipedia', 'Wikipedia')) : null)]);
   $('orglist').replaceChildren(...cards.map(([, li]) => li));
   pinOrgs(cards);
   orgMap();

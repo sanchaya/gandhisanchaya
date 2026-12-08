@@ -4,6 +4,7 @@
 // (localStorage), so it carries on, from the same second, on the next page. tv.js uses channel() for the TV page.
 // Catalogue text is untrusted: it goes into the page only as text, and links only as https.
 import { t } from './i18n/i18n.js';
+import { icon } from './icons.js';
 import { lineup, iaTracks, where, onAir } from './channel-core.js';
 
 const el = (tag, { href, ...props } = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); if (href) e.href = href; e.append(...kids.filter(k => k != null)); return e; };
@@ -70,9 +71,9 @@ const save = s => { try { s ? localStorage.setItem(KEY, JSON.stringify(s)) : loc
 const top = document.querySelector('.top');
 let radio, audio, bar, radioBtn;
 if (top) {
-  radioBtn = el('button', { type: 'button', className: 'air', ariaPressed: 'false' }, el('span', { className: 'dot', ariaHidden: 'true' }), t('radio'));
+  radioBtn = el('button', { type: 'button', className: 'air', ariaPressed: 'false' }, el('span', { className: 'dot', ariaHidden: 'true' }), icon('radio'), t('radio'));
   radioBtn.title = t('radio_hint');
-  const tv = el('a', { href: 'tv', className: 'air', title: t('tv_hint') }, el('span', { className: 'dot', ariaHidden: 'true' }), t('tv'));
+  const tv = el('a', { href: 'tv', className: 'air', title: t('tv_hint') }, el('span', { className: 'dot', ariaHidden: 'true' }), icon('tv'), t('tv'));
   if (/\/tv$/.test(location.pathname)) tv.setAttribute('aria-current', 'page');
   top.querySelector('.langs')?.before(el('nav', { className: 'onair', ariaLabel: t('onair') }, tv, radioBtn));
   radioBtn.addEventListener('click', () => (radio ? stop() : start(true)));
