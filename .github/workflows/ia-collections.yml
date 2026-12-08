@@ -1,9 +1,6 @@
 name: Survey IA collections
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [scripts/ia-collections.mjs, .github/workflows/ia-collections.yml]
 permissions:
   contents: write
 jobs:

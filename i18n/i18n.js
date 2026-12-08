@@ -25,7 +25,8 @@ export const date = d => new Date(d).toLocaleDateString(LOCALE[lang], { day: 'nu
 
 export function setLang(l) {
   try { localStorage.setItem('gs-lang', l); } catch { /* private mode: the choice lasts for this page only */ }
-  const u = new URL(location); u.searchParams.delete('lang'); location.replace(u);
+  const u = new URL(location); u.searchParams.delete('lang'); history.replaceState(null, '', u);
+  location.reload(); // not location.replace(u): with a #hash in the address that only scrolls, and the page stays in the old language
 }
 
 export function apply(root = document) {

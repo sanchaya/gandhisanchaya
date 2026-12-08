@@ -20,7 +20,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 :lang(kn) .tagline, :lang(hi) .tagline { font: 13px/1.4 inherit; letter-spacing: 0; }
 .quote .by { font-style: normal; color: var(--mute); font-size: .8rem; }
 .langs { display: flex; gap: 4px; flex: none; }
-.langs button { font: inherit; font-size: .8rem; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--mute); cursor: pointer; min-height: 30px; }
+.langs button { font: inherit; font-size: .85rem; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; min-height: 36px; min-width: 44px; }
+.langs button:hover { border-color: var(--ink); }
 .langs button[aria-current] { background: var(--ink); border-color: var(--ink); color: #fff; }
 /* Menus (nav.js): five menus in one row; each opens a list below it. On phones, one Menu button opens them all as a list. */
 .tabs { position: relative; z-index: 30; background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -96,7 +97,7 @@ footer { text-align: center; padding: 18px 16px 26px; font: 12px/1.8 var(--mono)
   .top { flex-wrap: wrap; row-gap: 2px; }
   .tagline { order: 3; flex-basis: 100%; text-align: left; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .brand img { width: 32px; height: 32px; }
-  .langs button { padding: 2px 7px; }
+  .langs button { padding: 2px 9px; min-height: 36px; }
   main { padding: 14px 14px 30px; }
   .tabs { justify-content: space-between; }
   .menubtn { display: flex; gap: 8px; align-items: baseline; font: inherit; font-size: .92rem; background: none; border: 0; padding: 10px 4px; min-height: 44px; color: var(--ink); cursor: pointer; }

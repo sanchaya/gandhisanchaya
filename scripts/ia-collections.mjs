@@ -2,7 +2,7 @@
 // and how many of those the catalogue already has. Writes data/ia-collections.json and a table to the job summary.
 import { readFile, writeFile, appendFile } from 'node:fs/promises';
 
-const src = JSON.parse(await readFile('sources.json', 'utf8')).find(s => s.id === 'ia-books');
+const src = JSON.parse(await readFile('sources.json', 'utf8')).find(s => s.id === 'ia-books'); // its query already has the Indic titles below; repeating them is harmless
 const INDIC = 'गांधी OR गाँधी OR ગાંધી OR ಗಾಂಧಿ OR காந்தி OR గాంధీ OR ഗാന്ധി OR গান্ধী OR "हिंद स्वराज" OR "सत्य के प्रयोग"';
 const q = `(${src.q}) OR (title:(${INDIC}) AND mediatype:texts)`;
 const get = async u => { for (let n = 0; ; n++) { const r = await fetch(u); if (r.ok) return r.json(); if (n > 4) throw new Error(`${r.status} ${u}`); await new Promise(w => setTimeout(w, 3000 * (n + 1))); } };
