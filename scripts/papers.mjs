@@ -7,6 +7,7 @@ import { READERS } from './sources.mjs';
 // The title starts with the paper's name followed by a volume, number, year or date, or nothing at all: many books,
 // reports and even a record label carry these words ("Harijan" above all) without being the paper.
 const named = names => { const re = new RegExp(`^(the\\s+)?(${names})\\s*([,.:(\\-]|vol|no\\.?\\s*\\d|pustak|ank|\\d|[०-९૦-૯]|$)`, 'i'); return t => re.test(t); };
+const NAVAJIVAN = 'title:(navajivan OR navjivan OR नवजीवन OR નવજીવન)'; // one search; the language sorts Gujarati from Hindi
 const GHP = id => `https://www.gandhiheritageportal.org/journals/${id}`;
 // is: does an Internet Archive title (and language) belong to this paper.
 export const PAPERS = [
@@ -23,19 +24,19 @@ export const PAPERS = [
       kn: 'ಗಾಂಧೀಜಿ 1919ರಿಂದ 1932ರವರೆಗೆ ಸಂಪಾದಿಸಿದ ಇಂಗ್ಲಿಷ್ ವಾರಪತ್ರಿಕೆ: ಅಸಹಕಾರ ಮತ್ತು ಉಪ್ಪಿನ ಸತ್ಯಾಗ್ರಹದ ದನಿ.',
       hi: 'गांधीजी द्वारा 1919 से 1932 तक संपादित अंग्रेज़ी साप्ताहिक: असहयोग और नमक सत्याग्रह की आवाज़।' },
     ghp: [['', GHP('Mw=='), 625]],
-    q: 'title:("young india")', is: named('young\\s+india') },
+    q: 'title:("young india")', is: t => named('young\\s+india')(t) && !/interpretation/i.test(t) }, // not Lajpat Rai's book of that name
   { id: 'navajivan', from: 1919, to: 1932, lang: 'Gujarati', place: 'Ahmedabad',
     name: { en: 'Navajivan', kn: 'ನವಜೀವನ', hi: 'नवजीवन', native: 'નવજીવન' },
     about: { en: 'Gandhi’s Gujarati weekly from 1919, read across Gujarat’s towns and villages.',
       kn: '1919ರಿಂದ ಗಾಂಧೀಜಿಯವರ ಗುಜರಾತಿ ವಾರಪತ್ರಿಕೆ, ಗುಜರಾತಿನ ಊರು ಹಳ್ಳಿಗಳಲ್ಲಿ ಓದಲ್ಪಟ್ಟಿತು.',
       hi: '1919 से गांधीजी का गुजराती साप्ताहिक, गुजरात के कस्बों और गाँवों में पढ़ा गया।' },
     ghp: [['', GHP('NQ=='), 643]],
-    q: 'title:(navajivan OR navjivan OR નવજીવન)', is: (t, l) => (named('nava?jivan|navjivan|નવજીવન')(t) || /^nava?jivan ane satya/i.test(t)) && l !== 'Hindi' }, // Navajivan ane Satya: the monthly Gandhi took over and made Navajivan
+    q: NAVAJIVAN, is: (t, l) => (named('nava?jivan|navjivan|નવજીવન')(t) || /^nava?jivan ane satya/i.test(t)) && l !== 'Hindi' }, // Navajivan ane Satya: the monthly Gandhi took over and made Navajivan
   { id: 'navajivan-hindi', from: 1921, to: 1932, lang: 'Hindi', place: 'Ahmedabad',
     name: { en: 'Hindi Navajivan', kn: 'ಹಿಂದಿ ನವಜೀವನ', hi: 'हिंदी नवजीवन' },
     about: { en: 'The Hindi edition of Navajivan, from 1921.', kn: '1921ರಿಂದ ನವಜೀವನದ ಹಿಂದಿ ಆವೃತ್ತಿ.', hi: '1921 से नवजीवन का हिंदी संस्करण।' },
     ghp: [['', GHP('NDU='), 364]],
-    q: 'title:(नवजीवन OR "hindi navjivan" OR "hindi navajivan" OR (navajivan AND language:(hin OR hindi)))', is: (t, l) => named('hindi\\s+nava?jivan|hindi\\s+navjivan|नवजीवन')(t) || (named('nava?jivan')(t) && l === 'Hindi') },
+    q: NAVAJIVAN, is: (t, l) => named('hindi\\s+nava?jivan|hindi\\s+navjivan|नवजीवन')(t) || (named('nava?jivan')(t) && l === 'Hindi') },
   { id: 'harijan', from: 1933, to: 1956, lang: 'English', place: 'Poona · Ahmedabad',
     name: { en: 'Harijan', kn: 'ಹರಿಜನ', hi: 'हरिजन' },
     about: { en: 'The English weekly Gandhi started in 1933 against untouchability; he wrote for it until 1948.',
@@ -73,11 +74,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     try {
       const found = await READERS.ia({ q: `${q} AND mediatype:texts AND NOT collection:(tvarchive)`, max: 2000 });
       items = scans(found, { ...p, is });
-      if (!items.length) throw new Error('no scans found'); // a changed search should not empty the page
       const left = found.filter(i => !is(i.t, i.l)).slice(0, 8).map(i => i.t);
       console.log(`${p.id}: ${items.length} of ${found.length}${left.length ? ` · left out e.g. ${left.join(' | ')}` : ''}`);
+      if (!items.length) throw new Error('no scans found'); // a changed search should not empty the page
     } catch (e) {
-      items = prev.papers?.find(x => x.id === p.id)?.items || [];
+      items = scans(prev.papers?.find(x => x.id === p.id)?.items || [], { ...p, is }); // checked again: the rules may have changed
       console.log(`${p.id}: FAILED ${e.message}, kept ${items.length}`);
     }
     papers.push({ ...p, items });

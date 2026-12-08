@@ -13,7 +13,7 @@ assert.ok(is('navajivan', 'Navajivan 1920', 'Gujarati') && is('navajivan', 'ન�
 assert.ok(is('navajivan-hindi', 'नवजीवन १९२२') && is('navajivan-hindi', 'Navajivan 1922', 'Hindi'));
 assert.ok(is('indian-opinion', 'Indian Opinion, Volume 2'));
 assert.ok(is('young-india', 'Young India, Vol. 2, No. 01') && is('young-india', 'Young India') && is('young-india', 'Young India Vol-vi'));
-for (const t of ['Young India Gujarati, Hindustani & Urdu August 1937', 'Young India Records - Marathi', 'Young India; an interpretation and a history', 'New Schools For Young India'])
+for (const t of ['Young India Gujarati, Hindustani & Urdu August 1937', 'Young India Records - Marathi', 'Young India; an interpretation and a history', 'Young India : an interpretation and a history', 'New Schools For Young India'])
   assert.ok(!is('young-india', t), t);
 for (const t of ['Harijan Welfare Schools', 'Harijan Hostel at Embal', 'Harijan and Girijan Hostels']) assert.ok(!is('harijan', t), t);
 assert.ok(is('harijan', 'Harijan') && is('harijan', 'Harijan, Volume 14'));
