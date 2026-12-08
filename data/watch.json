@@ -171,6 +171,19 @@
    "wiki": "https://en.wikipedia.org/wiki/Gandhi_(film)"
   },
   {
+   "id": "Q7423672",
+   "name": {
+    "en": "Sardar",
+    "hi": "सरदार"
+   },
+   "about": {
+    "en": "1993 film by Ketan Mehta",
+    "hi": "हिन्दी फ़िल्म"
+   },
+   "y": "1993",
+   "wiki": "https://en.wikipedia.org/wiki/Sardar_(1993_film)"
+  },
+  {
    "id": "Q12125978",
    "name": {
     "en": "The Making of the Mahatma"
@@ -277,6 +290,20 @@
    },
    "y": "2009",
    "wiki": "https://en.wikipedia.org/wiki/Road_to_Sangam"
+  },
+  {
+   "id": "Q5246862",
+   "name": {
+    "en": "Dear Friend Hitler",
+    "kn": "ಡಿಯರ್ ಫ್ರೆಂ"
+   },
+   "about": {
+    "en": "2011 film by Rakesh Ranjan Kumar",
+    "kn": "ಹಿಂದಿ ಚಲನಚಿತ್ರ",
+    "hi": "हिन्दी फ़िल्म"
+   },
+   "y": "2011",
+   "wiki": "https://en.wikipedia.org/wiki/Dear_Friend_Hitler"
   },
   {
    "id": "Q20950016",
@@ -493,12 +520,6 @@
    "d": "2020-10-03"
   },
   {
-   "t": "032 | Jia Jiang: \"People Like Martin Luther King Jr, Like Mahatma Gandhi, Nelson Mandela Or Even Jesus Christ, These People Did Not Let Rejection Define Them.\"",
-   "u": "https://podcasts.apple.com/us/podcast/032-jia-jiang-people-like-martin-luther-king-jr-like/id1239816008?i=1000487881751&uo=4",
-   "show": "Depression Detox Show | Daily Inspirational Talks",
-   "d": "2020-08-12"
-  },
-  {
    "t": "Biggest Murder Mystery of Independent India (Mahatma Gandhi Murder Mystery)",
    "u": "https://podcasts.apple.com/us/podcast/biggest-murder-mystery-of-independent-india-mahatma/id1519678050?i=1000478946690&uo=4",
    "show": "Biggest Murder Mystery Of Independent India (Murder Mystery Of Mahatma Gandhi)",
@@ -509,12 +530,6 @@
    "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi/id1155392992?i=1000406157821&uo=4",
    "show": "Bedtime History: Inspirational Stories for Kids and Families",
    "d": "2018-03-13"
-  },
-  {
-   "t": "Listen to The Teachings of Gandhi: 300 Days of Inspiration and Growth by Mahatma Gandhi by Mahatma Gandhi",
-   "u": "https://podcasts.apple.com/us/podcast/listen-to-the-teachings-of-gandhi-300-days/id6812937737?i=1000790254789&uo=4",
-   "show": "Download Full Top-Rated Alternative Health Audiobooks on a long contemplative walk with a Free Trial",
-   "d": "2016-06-14"
   },
   {
    "t": "Aishwary Kumar on Gandhi and Ambedkar – Part 2",
