@@ -28,11 +28,8 @@ const name = x => (typeof x.name === 'string' ? x.name : x.name[lang] || x.name.
 const about = x => (typeof x.about === 'string' ? x.about : x.about?.[lang] || x.about?.en);
 // The picture, whole (never cropped); without one, or if it fails to load, the section's icon.
 const picture = (pic, ic) => {
-  const box = el('span', { className: 'pic' }, icon(ic));
-  if (safe(pic)) {
-    const img = el('img', { src: pic, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' });
-    img.addEventListener('load', () => box.replaceChildren(img), { once: true });
-  }
+  const box = el('span', { className: 'thumb' }, icon(ic));
+  if (safe(pic)) box.append(el('img', { src: pic, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', onerror() { this.remove(); } }));
   return box;
 };
 const card = (meta, title, text, links, pic, ic) => el('li', { className: 'book' }, picture(pic, ic),

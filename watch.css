@@ -3,10 +3,11 @@
 .wl .grid { margin: 0 0 14px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; align-content: start; }
 .wl h3 { font: 600 .8rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--mute); margin: 6px 0 10px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; }
-.book .pic { display: grid; place-items: center; aspect-ratio: 16 / 10; background: #f6f5f1; border-radius: 6px; margin-bottom: 6px; color: #b9b5aa; overflow: hidden; }
-.book .pic .icon { width: 44px; height: 44px; }
-.book .pic img { width: 100%; height: 100%; object-fit: contain; } /* whole picture, never cropped */
-.book .links { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 8px; }
+.wl .book { grid-template-columns: 84px 1fr; }
+.wl .thumb { width: 84px; color: #b9b5aa; position: relative; }
+.wl .thumb img { position: absolute; inset: 0; background: var(--soft); } /* shop.css's cover box: the whole picture, never cropped */
+.wl .thumb .icon { width: 34px; height: 34px; }
+.book .links { align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 8px; }
 .book .links a { margin-top: 0; display: inline-flex; align-items: center; gap: 6px; }
 .book .links a.ic { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50%; }
 .book .links a.ic .icon { width: 22px; height: 22px; }
