@@ -33,6 +33,15 @@ Places are matched against `data/places.json` (name, latitude, longitude, other 
 
 The page has a year ruler (the needle stays in the middle and the years slide beneath it, as in the Karnata Sanchaya timeline, after [Palimpsest](https://github.com/bebhuvan/Palimpsest)), a map of that year and a row of story cards. The map is [Leaflet](https://leafletjs.com) (in `vendor/`) drawing outline files kept in `data/`, so it needs no tile server and no key: `world.geojson` (Natural Earth 1:50m land and borders, from the `world-atlas` package, rounded to 0.01°), and `india-boundary.geojson` and `south-asia-states.geojson` from Karnata Sanchaya (India's boundary as on the official map of India).
 
+## Games
+
+`games.html` has four games about Gandhi's life, in English, Kannada and Hindi: a ten-question quiz (which year, where, which came first), matching events to their years, a picture puzzle (swap the pieces of a photo until it is whole) and a crossword drawn fresh each time. Everything comes from two files, so every answer can be checked: after each answer a link opens that year on the life map.
+
+- `data/milestones.json` gives the events. Each event carries its text in Kannada (`kn`) and Hindi (`hi`) as well; the life map shows them too. Any event with a `photo` becomes a picture puzzle.
+- `data/games.json` gives Kannada and Hindi names for the places in the events, and the crossword words: the answer in each language, a clue in each language, and `d`, the date of the event in `milestones.json` it rests on.
+
+Kannada and Hindi crosswords put one akshara in each square (a consonant cluster with its vowel sign, such as ತ್ಯಾ or त्या). The logic is in `games-core.js`; test: `node test/games.test.mjs`.
+
 ## News
 
 The News tab shows reports about Gandhi from the press worldwide, and old newspapers. `news-sources.json` lists the news sources; `.github/workflows/news.yml` runs `scripts/news.mjs` every three hours and writes `data/news.json`.

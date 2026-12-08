@@ -28,7 +28,7 @@ let year = Math.min(MAX, Math.max(MIN, +location.hash.slice(1) || 1930)), whole 
 
 apply(); switcher();
 document.title = t('life_title');
-$('tabs').replaceChildren(el('a', { href: 'life.html', ariaCurrent: 'page' }, t('tab_life'), el('small', {}, '1869–1948')),
+$('tabs').replaceChildren(el('a', { href: 'life.html', ariaCurrent: 'page' }, t('tab_life'), el('small', {}, '1869–1948')), el('a', { href: 'games.html' }, t('tab_games'), el('small', {}, '')),
   ...TABS.map(id => el('a', { href: './#' + (id || 'all') }, t(`tab_${id || 'all'}`), el('small', {}, ''))));
 $('tabs').querySelector('[aria-current]').scrollIntoView({ inline: 'center', block: 'nearest' });
 
@@ -36,7 +36,7 @@ const get = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : nu
 const [l, m, p, world, india, states] = await Promise.all(['data/life.json', 'data/milestones.json', 'data/places.json', 'data/world.geojson', 'data/india-boundary.geojson', 'data/south-asia-states.geojson'].map(get));
 if (!m || !p) { $('status').textContent = t('life_failed'); throw new Error('life data did not load'); }
 if (l) life = l;
-milestones = m.map(x => ({ ...x, at: at(x.d) }));
+milestones = m.map(x => ({ ...x, t: x[lang] || x.t, at: at(x.d) }));
 places = { ...Object.fromEntries(Object.entries(p).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.slice(0, 2)])), ...life.places };
 for (const e of life.events) e.f = fold(e[2]);
 
