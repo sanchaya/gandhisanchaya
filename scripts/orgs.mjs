@@ -15,11 +15,12 @@ const labels = e => Object.fromEntries(LANGS.map(l => [l, bare(e?.labels?.[l]?.v
 const https = u => httpUrl(u)?.replace(/^http:/, 'https:'); // the page links only https
 const slug = s => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 
-// Gandhi (Q1001) founded it, or it is named after him and is an organisation but not a school, hospital, company, party or club.
+// Gandhi (Q1001) founded it, or it is named after him and is directly typed as an organisation, foundation, trust-like
+// nonprofit, museum, library, archive or institute (a subclass walk times out on the query service).
 export const SPARQL = `SELECT DISTINCT ?item WHERE {
-  { ?item wdt:P112 wd:Q1001 } UNION { ?item wdt:P138 wd:Q1001 .
-    FILTER NOT EXISTS { VALUES ?no { wd:Q2385804 wd:Q16917 wd:Q4830453 wd:Q7278 wd:Q847017 } ?item wdt:P31/wdt:P279* ?no } }
-  ?item wdt:P31/wdt:P279* wd:Q43229 ; wdt:P17 [] .
+  { ?item wdt:P112 wd:Q1001 } UNION { ?item wdt:P138 wd:Q1001 ; wdt:P31 ?t .
+    VALUES ?t { wd:Q43229 wd:Q157031 wd:Q163740 wd:Q79913 wd:Q708676 wd:Q33506 wd:Q31855 wd:Q7075 wd:Q166118 wd:Q1664720 wd:Q2085381 } }
+  ?item wdt:P17 [] .
 }`;
 
 // Pure: walks "located in" (P131) up from an entity. get(qid) gives a fetched entity or undefined.
@@ -70,7 +71,9 @@ async function getJson(url) {
 const cache = new Map(), get = id => cache.get(id);
 async function fetchEntities(params) {
   const q = new URLSearchParams({ action: 'wbgetentities', props: 'labels|descriptions|claims|sitelinks/urls', languages: LANGS.join('|'), sitefilter: 'enwiki', format: 'json', ...params });
-  const found = Object.values((await getJson(`https://www.wikidata.org/w/api.php?${q}`)).entities || {}).filter(e => !e.missing && e.id);
+  const r = await getJson(`https://www.wikidata.org/w/api.php?${q}`);
+  if (r.error) throw new Error(r.error.info || r.error.code);
+  const found = Object.values(r.entities || {}).filter(e => !e.missing && e.id);
   for (const e of found) cache.set(e.id, e);
   return found;
 }
@@ -90,7 +93,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   try {
     const titles = list.filter(o => o.wiki).map(o => o.wiki);
     for (let i = 0; i < titles.length; i += 50) {
-      for (const e of await fetchEntities({ sites: 'enwiki', titles: titles.slice(i, i + 50).join('|'), normalize: '1' })) {
+      for (const e of await fetchEntities({ sites: 'enwiki', titles: titles.slice(i, i + 50).join('|') })) {
         const t = e.sitelinks?.enwiki?.title;
         if (t) byTitle[t] = e;
       }
