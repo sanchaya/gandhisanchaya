@@ -13,7 +13,7 @@
  {"id":"wikisource-en","name":"Wikisource · Works by Gandhi (English)","org":"Wikisource","home":"https://en.wikisource.org","kind":"wiki","site":"en.wikisource.org","type":"book","max":500,"links":"Author:Mohandas Karamchand Gandhi"},
  {"id":"wp-en","name":"Wikipedia (English)","org":"Wikipedia","home":"https://en.wikipedia.org","kind":"wiki","site":"en.wikipedia.org","type":"article","max":500,"category":"Mahatma Gandhi"},
  {"id":"wp-en-gandhism","name":"Wikipedia · Gandhism (English)","org":"Wikipedia","home":"https://en.wikipedia.org","kind":"wiki","site":"en.wikipedia.org","type":"article","max":300,"category":"Gandhism"},
- {"id":"wp-hi","name":"विकिपीडिया (हिन्दी)","org":"Wikipedia","home":"https://hi.wikipedia.org","kind":"wiki","site":"hi.wikipedia.org","type":"article","max":80,"search":"morelike:महात्मा गांधी"},
+ {"id":"wp-hi","name":"विकिपीडिया (हिन्दी)","org":"Wikipedia","home":"https://hi.wikipedia.org","kind":"wiki","site":"hi.wikipedia.org","type":"article","max":80,"search":"intitle:गांधी -intitle:इंदिरा -intitle:राजीव -intitle:सोनिया -intitle:राहुल -intitle:प्रियंका -intitle:संजय -intitle:वरुण -intitle:मेनका"},
  {"id":"wp-gu","name":"વિકિપીડિયા (ગુજરાતી)","org":"Wikipedia","home":"https://gu.wikipedia.org","kind":"wiki","site":"gu.wikipedia.org","type":"article","max":80,"search":"morelike:મહાત્મા ગાંધી"},
  {"id":"wp-kn","name":"ವಿಕಿಪೀಡಿಯ (ಕನ್ನಡ)","org":"Wikipedia","home":"https://kn.wikipedia.org","kind":"wiki","site":"kn.wikipedia.org","type":"article","max":80,"search":"morelike:ಮಹಾತ್ಮ ಗಾಂಧಿ"},
  {"id":"wp-ta","name":"விக்கிப்பீடியா (தமிழ்)","org":"Wikipedia","home":"https://ta.wikipedia.org","kind":"wiki","site":"ta.wikipedia.org","type":"article","max":80,"search":"morelike:மோகன்தாசு கரம்சந்த் காந்தி"},
