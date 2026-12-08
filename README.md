@@ -28,6 +28,10 @@ Gandhian organisations open an [Index your collection](https://github.com/sancha
 
 To add an organisation that has no collection to index yet, add a line to `orgs.json`.
 
-Run locally: `node scripts/harvest.mjs && python3 -m http.server`, then open http://localhost:8000. Gather only some sources: `node scripts/harvest.mjs wp-en ia-cwmg`. Test: `node test/harvest.test.mjs` (Node 22).
+## Languages
+
+The interface is in English, Kannada and Hindi. All of its words are in `i18n/en.json`, `i18n/kn.json` and `i18n/hi.json`; any page can use them through `i18n/i18n.js` (`data-i18n` attributes in HTML, `t('key')` in scripts). A key missing from a language falls back to English. To correct a translation, edit that file; to add a language, copy `en.json`, translate it and add the code to `LANGS` in `i18n.js`. `node test/i18n.test.mjs` checks that every file has the same keys. The Kannada and Hindi text is a first draft that needs review by native speakers.
+
+Run locally: `node scripts/harvest.mjs && python3 -m http.server`, then open http://localhost:8000. Gather only some sources: `node scripts/harvest.mjs wp-en ia-cwmg`. Test: `node test/harvest.test.mjs && node test/i18n.test.mjs` (Node 22).
 
 © [Sanchaya](https://sanchaya.org) and [Sanchi Foundation](https://sanchifoundation.org)

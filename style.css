@@ -1,10 +1,10 @@
 /* White, ink and khadi: the look of sanchaya/gandhi, with the tab layout of the other Sanchaya sites. */
-:root { --ink:#1a1a1a; --mute:#6b6b6b; --line:#e8e8e8; --soft:#f6f5f1; --serif:'Noto Serif','Noto Serif Devanagari',Georgia,serif; --mono:'JetBrains Mono',ui-monospace,monospace; }
+:root { --ink:#1a1a1a; --mute:#6b6b6b; --line:#e8e8e8; --soft:#f6f5f1; --serif:'Noto Serif','Noto Serif Kannada','Noto Serif Devanagari',Georgia,serif; --mono:'JetBrains Mono',ui-monospace,monospace; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-padding-top: 70px; }
 body { margin: 0; background: #fff; color: var(--ink);
-  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans", "Nirmala UI", sans-serif; }
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Kannada", "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, .cards a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 8px 14px; border: 1px solid var(--ink); z-index: 20; }
@@ -14,10 +14,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .top { max-width: 1180px; margin: 0 auto; padding: 22px 20px 14px; text-align: center; }
 .brand { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
 .brand .name { display: block; font: 700 2.1rem/1.1 var(--serif); letter-spacing: .01em; }
-.brand .deva { display: block; font: 500 1.05rem/1.4 'Noto Serif Devanagari', var(--serif); color: var(--mute); text-align: left; }
+.brand .deva { display: block; font: 500 1rem/1.4 var(--serif); color: var(--mute); text-align: left; }
 .eyebrow { font: 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin: 12px 0 0; }
 .quote { font: italic 1rem var(--serif); margin: 6px 0 0; }
-.quote span { font-style: normal; color: var(--mute); font-size: .85rem; }
+.langs { display: flex; gap: 4px; justify-content: center; margin: 12px 0 0; }
+.langs button { font: inherit; font-size: .85rem; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--mute); cursor: pointer; min-height: 32px; }
+.langs button[aria-current] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.quote .by { font-style: normal; color: var(--mute); font-size: .85rem; }
 
 .tabs { position: sticky; top: 0; z-index: 10; background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
   display: flex; gap: 2px; overflow-x: auto; justify-content: safe center; padding: 0 12px; scrollbar-width: none; }
@@ -37,7 +40,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 18px 20px 40px; }
 .cards { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 28px 22px; outline: none; }
 .card { min-width: 0; }
 .cover { display: block; aspect-ratio: 3 / 4; background: var(--soft); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; position: relative; }
-.cover img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(.15); }
+.cover img { position: relative; width: 100%; height: 100%; object-fit: contain; display: block; background: var(--soft); } /* the whole picture, never cropped */
 .cover.wide { aspect-ratio: 4 / 3; }
 .cover .ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 14px; text-align: center; font: 600 .9rem/1.35 var(--serif); color: var(--mute); }
 .card h3 { font: 600 .96rem/1.4 var(--serif); margin: 10px 0 2px; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -76,3 +79,5 @@ footer { text-align: center; padding: 18px 16px 26px; font: 12px/1.8 var(--mono)
   .toolbar select { flex: 1 1 40%; max-width: none; }
   .cards { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 22px 14px; }
 }
+/* Spaced capitals in a monospace suit English only. */
+:lang(kn) .eyebrow, :lang(hi) .eyebrow, :lang(kn) .status, :lang(hi) .status, :lang(kn) footer, :lang(hi) footer { font-family: inherit; letter-spacing: 0; font-size: 13px; }
