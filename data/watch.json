@@ -1,1 +1,646 @@
-{"built":"2026-12-08","sites":[],"series":[],"youtube":[],"podcasts":[],"films":[],"wdSeries":[],"play":[],"videos":[],"episodes":[]}
+{
+ "built": "2026-12-08",
+ "sites": [
+  {
+   "name": "mkgandhi.org",
+   "url": "https://www.mkgandhi.org/",
+   "about": "The complete site on Mahatma Gandhi: his writings, photographs, articles and the Collected Works, by Bombay Sarvodaya Mandal and Gandhi Research Foundation."
+  },
+  {
+   "name": "Gandhi Heritage Portal",
+   "url": "https://www.gandhiheritageportal.org/",
+   "about": "Sabarmati Ashram's portal: the Collected Works, his journals, photographs, films and heritage sites."
+  },
+  {
+   "name": "Sevagram Ashram",
+   "url": "https://www.gandhiashramsevagram.org/",
+   "about": "Sevagram Ashram Pratishthan, Wardha: his life, writings and books online."
+  },
+  {
+   "name": "Gandhi Smriti and Darshan Samiti",
+   "url": "https://gandhismriti.gov.in/",
+   "about": "The museum at Gandhi Smriti, New Delhi, where he spent his last days, and Gandhi Darshan at Rajghat."
+  },
+  {
+   "name": "Mani Bhavan",
+   "url": "https://www.gandhi-manibhavan.org/",
+   "about": "His Mumbai home, now a museum and library, with his writings, photographs and videos."
+  },
+  {
+   "name": "Gandhi Research Foundation",
+   "url": "https://www.gandhifoundation.net/",
+   "about": "Gandhi Teerth, Jalgaon: archive, museum and research on his life and work."
+  },
+  {
+   "name": "GandhiServe – The Gandhi Archives",
+   "url": "https://gandhiserve.net/",
+   "about": "Photographs, films, sound recordings and documents of his life, kept by the GandhiServe Foundation."
+  },
+  {
+   "name": "Films Division – Mahatma",
+   "url": "https://filmsdivision.nfdcindia.com/shop/mahatma",
+   "about": "Films Division (now NFDC) documentaries on Gandhi, to watch or buy."
+  }
+ ],
+ "series": [
+  {
+   "name": "Gandhi (TV series)",
+   "url": "https://en.wikipedia.org/wiki/Gandhi_(TV_series)",
+   "y": "Coming",
+   "about": "Hansal Mehta's drama series with Pratik Gandhi, from Ramachandra Guha's biographies. Premiered at the Toronto festival in 2025; not yet on streaming."
+  },
+  {
+   "name": "Bharat Ek Khoj",
+   "url": "https://en.wikipedia.org/wiki/Bharat_Ek_Khoj",
+   "y": "1988",
+   "about": "Shyam Benegal's Doordarshan series from Nehru's The Discovery of India; its last episodes cover Gandhi and the freedom movement."
+  }
+ ],
+ "podcasts": [
+  {
+   "name": "The Seen and the Unseen – Ep 454: The Ideas of Gandhi",
+   "url": "https://www.seenunseen.in/",
+   "show": "Amit Varma with Ramachandra Guha",
+   "y": "2026"
+  },
+  {
+   "name": "The Seen and the Unseen – Ep 105: Understanding Gandhi, Part 2: Mahatma",
+   "url": "https://www.seenunseen.in/episodes/2019/1/28/episode-105-understanding-gandhi-part-2-mahatma",
+   "show": "Amit Varma with Ramachandra Guha",
+   "y": "2019"
+  },
+  {
+   "name": "Gandhi: The Final Years",
+   "url": "https://podcasts.apple.com/podcast/id1667748868",
+   "show": "Tushar Gandhi on 1942–1948, in six episodes (Ideabrew Studios)",
+   "y": "2023"
+  },
+  {
+   "name": "Incarnations: India in 50 Lives – Gandhi: In the Palm of Our Hands",
+   "url": "https://www.bbc.co.uk/programmes/b072mvvr",
+   "show": "Sunil Khilnani, BBC Radio 4",
+   "y": "2016"
+  },
+  {
+   "name": "Start the Week – Gandhi's Early Years",
+   "url": "https://www.bbc.co.uk/programmes/b03hng16",
+   "show": "BBC Radio 4, with Ramachandra Guha",
+   "y": "2013"
+  },
+  {
+   "name": "Talking Politics – Gandhi's Politics",
+   "url": "https://shows.acast.com/talkingpolitics/episodes/gandhispolitics",
+   "show": "David Runciman with Ramachandra Guha",
+   "y": "2018"
+  },
+  {
+   "name": "Grand Tamasha – Why We Still Argue About Gandhi",
+   "url": "https://carnegieendowment.org/podcasts/grand-tamasha/why-we-still-argue-about-gandhi",
+   "show": "Milan Vaishnav, Carnegie Endowment"
+  },
+  {
+   "name": "LSE – Gandhi: The Years that Changed the World",
+   "url": "https://www.lse.ac.uk/ideas/podcasts/guha",
+   "show": "Ramachandra Guha at the London School of Economics",
+   "y": "2018"
+  }
+ ],
+ "youtube": [
+  {
+   "name": "British Pathé",
+   "yt": "@BritishPathe",
+   "about": "Newsreels of Gandhi from the 1920s to 1948.",
+   "url": "https://www.youtube.com/@BritishPathe"
+  },
+  {
+   "name": "AP Archive",
+   "yt": "@APArchive",
+   "about": "Associated Press newsreels, including the Salt March, the Round Table Conference and his funeral.",
+   "url": "https://www.youtube.com/@APArchive"
+  },
+  {
+   "name": "Prasar Bharati Archives",
+   "yt": "@PrasarBharatiArchives",
+   "about": "Doordarshan and All India Radio archives: his prayer speeches and programmes about him.",
+   "url": "https://www.youtube.com/@PrasarBharatiArchives",
+   "gone": 1
+  },
+  {
+   "name": "Films Division",
+   "yt": "@FilmsDivision",
+   "about": "Government of India documentaries, among them several on Gandhi.",
+   "url": "https://www.youtube.com/@FilmsDivision"
+  }
+ ],
+ "films": [
+  {
+   "id": "Q3234769",
+   "name": {
+    "en": "Jinnah",
+    "kn": "ಜಿನ್ನಾ",
+    "hi": "जिन्नाह"
+   },
+   "about": {
+    "en": "1998 film by Jamil Dehlavi",
+    "kn": "ಜಮಿಲ್ ಡೆಹ್ಲಾವಿ ಅವರ 1998 ರ ಚಲನಚಿತ್ರ",
+    "hi": "फिल्म"
+   },
+   "y": "1998",
+   "wiki": "https://en.wikipedia.org/wiki/Jinnah_(film)"
+  },
+  {
+   "id": "Q20950016",
+   "name": {
+    "en": "Viceroy's House",
+    "kn": "ವೈಸ್ರಾಯ್ ಹೌಸ್",
+    "hi": "वाइसराय हाउस"
+   },
+   "about": {
+    "en": "2017 film directed by Gurinder Chadha",
+    "kn": "ಗಿರಿಂದರ್ ಚಧಾ ಅವರ 2017 ಚಿತ್ರ",
+    "hi": "गुरिंदर चढ़ा से प्रदर्शित चलचित्र"
+   },
+   "y": "2017",
+   "wiki": "https://en.wikipedia.org/wiki/Viceroy%27s_House_(film)"
+  },
+  {
+   "id": "Q116675748",
+   "name": {
+    "en": "Gandhi Godse – Ek Yudh",
+    "hi": "गांधी गोडसे - एक युद्ध"
+   },
+   "about": {
+    "en": "2023 film by Rajkumar Santoshi"
+   },
+   "y": "2023",
+   "wiki": "https://en.wikipedia.org/wiki/Gandhi_Godse_%E2%80%93_Ek_Yudh"
+  }
+ ],
+ "wdSeries": [
+  {
+   "id": "Q1058740",
+   "name": {
+    "en": "Epic Rap Battles of History"
+   },
+   "about": {
+    "en": "YouTube video series"
+   },
+   "wiki": "https://en.wikipedia.org/wiki/Epic_Rap_Battles_of_History"
+  },
+  {
+   "id": "Q124326466",
+   "name": {
+    "en": "Freedom At Midnight",
+    "hi": "फ्रीडम ऍट मिडनाइट"
+   },
+   "about": {
+    "en": "Indian web series"
+   },
+   "wiki": "https://en.wikipedia.org/wiki/Freedom_at_Midnight_(TV_series)"
+  }
+ ],
+ "play": [],
+ "videos": [
+  {
+   "t": "Dawn of Gandhian Era",
+   "u": "https://www.youtube.com/watch?v=nU0jf2tQmLA",
+   "i": "https://i.ytimg.com/vi/nU0jf2tQmLA/mqdefault.jpg",
+   "d": "2022-08-13",
+   "ch": "Films Division"
+  }
+ ],
+ "episodes": [
+  {
+   "t": "Pediatric Airway Health: Your Most Common Questions Answered with Dr. Piya Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/pediatric-airway-health-your-most-common-questions/id1834280386?i=1000805564355&uo=4",
+   "show": "The Pediatric Breathing Project with Dr. Piya Gandhi, DDS",
+   "d": "2026-12-03"
+  },
+  {
+   "t": "Gandhi Never Said “Be the Change”",
+   "u": "https://podcasts.apple.com/us/podcast/gandhi-never-said-be-the-change/id1376577202?i=1000796208233&uo=4",
+   "show": "Decoder Ring",
+   "d": "2026-10-14"
+  },
+  {
+   "t": "Decoder Ring | Gandhi Never Said “Be the Change”",
+   "u": "https://podcasts.apple.com/us/podcast/decoder-ring-gandhi-never-said-be-the-change/id1315040130?i=1000796269214&uo=4",
+   "show": "Slow Burn",
+   "d": "2026-10-14"
+  },
+  {
+   "t": "Decoder Ring - Gandhi Never Said “Be the Change”",
+   "u": "https://podcasts.apple.com/us/podcast/decoder-ring-gandhi-never-said-be-the-change/id279188498?i=1000796264376&uo=4",
+   "show": "Slate Culture Feed",
+   "d": "2026-10-14"
+  },
+  {
+   "t": "Decoder Ring - Gandhi Never Said “Be the Change”",
+   "u": "https://podcasts.apple.com/us/podcast/decoder-ring-gandhi-never-said-be-the-change/id75089978?i=1000796266019&uo=4",
+   "show": "Slate Daily Feed",
+   "d": "2026-10-14"
+  },
+  {
+   "t": "Slow Burn - Decoder Ring | Gandhi Never Said “Be the Change”",
+   "u": "https://podcasts.apple.com/us/podcast/slow-burn-decoder-ring-gandhi-never-said-be-the-change/id75089978?i=1000796269035&uo=4",
+   "show": "Slate Daily Feed",
+   "d": "2026-10-14"
+  },
+  {
+   "t": "Around the Room: Gandhi Can't Stop Laughing at Her Friend's Accident",
+   "u": "https://podcasts.apple.com/us/podcast/around-the-room-gandhi-cant-stop-laughing-at-her/id1218892983?i=1000794058465&uo=4",
+   "show": "Elvis Duran and the Morning Show ON DEMAND",
+   "d": "2026-10-09"
+  },
+  {
+   "t": "Ep 454: The Ideas of Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/ep-454-the-ideas-of-gandhi/id1190896090?i=1000793174430&uo=4",
+   "show": "The Seen and the Unseen - hosted by Amit Varma",
+   "d": "2026-10-05"
+  },
+  {
+   "t": "NationalInterest: India has always been a hard state under Gandhian cover. Nehru to Modi, leaders have reinforced it",
+   "u": "https://podcasts.apple.com/us/podcast/nationalinterest-india-has-always-been-a-hard-state/id1488735954?i=1000793262925&uo=4",
+   "show": "ThePrint",
+   "d": "2026-10-05"
+  },
+  {
+   "t": "A Different Drumcree, Gandhi’s Legacy, Pádraig Ó Tuama",
+   "u": "https://podcasts.apple.com/us/podcast/a-different-drumcree-gandhis-legacy-p%C3%A1draig-%C3%B3-tuama/id263166592?i=1000793067398&uo=4",
+   "show": "Everyday Ethics",
+   "d": "2026-10-04"
+  },
+  {
+   "t": "Around the Room: Elvis and Gandhi’s Jumping Video Is Going Viral",
+   "u": "https://podcasts.apple.com/us/podcast/around-the-room-elvis-and-gandhis-jumping-video-is/id1218892983?i=1000792576144&uo=4",
+   "show": "Elvis Duran and the Morning Show ON DEMAND",
+   "d": "2026-10-01"
+  },
+  {
+   "t": "The architecture of happiness with Omar Gandhi, Alvar Aalto and Louis Kahn",
+   "u": "https://podcasts.apple.com/us/podcast/the-architecture-of-happiness-with-omar-gandhi/id474762601?i=1000792247484&uo=4",
+   "show": "Monocle on Design",
+   "d": "2026-09-29"
+  },
+  {
+   "t": "EP-451 l Mahatma Gandhi, India’s History, Leftist Historians, Savarkar & Tipu Sultan | Vikram Sampath",
+   "u": "https://podcasts.apple.com/us/podcast/ep-451-l-mahatma-gandhi-indias-history-leftist/id1646927006?i=1000790702720&uo=4",
+   "show": "ANI Podcast with Smita Prakash",
+   "d": "2026-09-19"
+  },
+  {
+   "t": "Tigmanshu Dhulia & Pratik Gandhi on Ghamasaan, Arshad Warsi & Breaking Bollywood Clichés | Cyrus Says",
+   "u": "https://podcasts.apple.com/us/podcast/tigmanshu-dhulia-pratik-gandhi-on-ghamasaan-arshad/id979118845?i=1000789884158&uo=4",
+   "show": "Cyrus Says",
+   "d": "2026-09-16"
+  },
+  {
+   "t": "Why Gandhi's vision for an inclusive India never materialized",
+   "u": "https://podcasts.apple.com/us/podcast/why-gandhis-vision-for-an-inclusive-india-never/id151485663?i=1000785798267&uo=4",
+   "show": "Ideas",
+   "d": "2026-08-25"
+  },
+  {
+   "t": "The Basement: Mitch Horowitz | Gandhi, Reagan, and the Occultists History Erased",
+   "u": "https://podcasts.apple.com/us/podcast/the-basement-mitch-horowitz-gandhi-reagan-and/id1631738803?i=1000783850166&uo=4",
+   "show": "The Why Files: Operation Podcast",
+   "d": "2026-08-17"
+  },
+  {
+   "t": "The Love Is Gone | Gandhi on Warped Religion",
+   "u": "https://podcasts.apple.com/us/podcast/the-love-is-gone-gandhi-on-warped-religion/id1493055485?i=1000781981758&uo=4",
+   "show": "Wisdom of the Sages",
+   "d": "2026-08-10"
+  },
+  {
+   "t": "Why We Crave Gurus: A Skeptic's Reckoning With Belief, Bitcoin, and Burning Man | Vikram Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/why-we-crave-gurus-a-skeptics-reckoning-with/id1087147821?i=1000776947771&uo=4",
+   "show": "10% Happier with Dan Harris",
+   "d": "2026-07-17"
+  },
+  {
+   "t": "Netflix’s Maternal Instinct, Embryo Mixup at IVF Clinic, Conspiracy Theories, and More with Sauce on the Side Host, Gandhi!",
+   "u": "https://podcasts.apple.com/us/podcast/netflixs-maternal-instinct-embryo-mixup-at-ivf-clinic/id1702754024?i=1000774201448&uo=4",
+   "show": "Mother Knows Death",
+   "d": "2026-06-25"
+  },
+  {
+   "t": "Dating in Midlife…Oh My! | Bela Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/dating-in-midlife-oh-my-bela-gandhi/id647826736?i=1000771135549&uo=4",
+   "show": "Good Life Project",
+   "d": "2026-06-04"
+  },
+  {
+   "t": "Gandhi Eats Cinnamon!",
+   "u": "https://podcasts.apple.com/us/podcast/gandhi-eats-cinnamon/id1727422047?i=1000769444726&uo=4",
+   "show": "Sauce On The Side With Gandhi",
+   "d": "2026-05-25"
+  },
+  {
+   "t": "Grampa Gandhi’s Night-Time Boner Test | Mahatma Gandhi (Part 4/4)",
+   "u": "https://podcasts.apple.com/us/podcast/grampa-gandhis-night-time-boner-test-mahatma-gandhi-part-4-4/id1790458615?i=1000766547973&uo=4",
+   "show": "Fin vs History",
+   "d": "2026-05-07"
+  },
+  {
+   "t": "681. Was Gandhi a RACIST? | Yamaneika Saunders, Dante Nero, Akeem Woods, and Vishnu Vaka",
+   "u": "https://podcasts.apple.com/us/podcast/681-was-gandhi-a-racist-yamaneika-saunders-dante/id1422511043?i=1000766512827&uo=4",
+   "show": "In Godfrey We Trust",
+   "d": "2026-05-06"
+  },
+  {
+   "t": "Hindu Mussolini’s Vulva Envy | Mahatma Gandhi (Part 3/4)",
+   "u": "https://podcasts.apple.com/us/podcast/hindu-mussolinis-vulva-envy-mahatma-gandhi-part-3-4/id1790458615?i=1000765962012&uo=4",
+   "show": "Fin vs History",
+   "d": "2026-05-04"
+  },
+  {
+   "t": "Dev Vader | Mahatma Gandhi (Part 2/4)",
+   "u": "https://podcasts.apple.com/us/podcast/dev-vader-mahatma-gandhi-part-2-4/id1790458615?i=1000764621517&uo=4",
+   "show": "Fin vs History",
+   "d": "2026-04-30"
+  },
+  {
+   "t": "No Nut Falafelmaxxing | Mahatma Gandhi (Part 1/4)",
+   "u": "https://podcasts.apple.com/us/podcast/no-nut-falafelmaxxing-mahatma-gandhi-part-1-4/id1790458615?i=1000763742290&uo=4",
+   "show": "Fin vs History",
+   "d": "2026-04-27"
+  },
+  {
+   "t": "Daily Game: Connections Without Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/daily-game-connections-without-gandhi/id1218892983?i=1000761099993&uo=4",
+   "show": "Elvis Duran and the Morning Show ON DEMAND",
+   "d": "2026-04-13"
+  },
+  {
+   "t": "Dr. Piya Gandhi On Why You And Your Kids Are Breathing Wrong - How It's Affecting Your Jawline, Sleep & Overall Health",
+   "u": "https://podcasts.apple.com/us/podcast/dr-piya-gandhi-on-why-you-and-your-kids-are-breathing/id1093028505?i=1000758795939&uo=4",
+   "show": "The Bossticks",
+   "d": "2026-04-02"
+  },
+  {
+   "t": "Gandhi's Salt March",
+   "u": "https://podcasts.apple.com/us/podcast/gandhis-salt-march/id1591095413?i=1000753120827&uo=4",
+   "show": "History Daily",
+   "d": "2026-03-12"
+  },
+  {
+   "t": "Mahatma Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi/id1843406704?i=1000751582843&uo=4",
+   "show": "Biographies for Sleep",
+   "d": "2026-02-25"
+  },
+  {
+   "t": "Mahatma Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi/id1758917860?i=1000748367357&uo=4",
+   "show": "Eine kurze Geschichte über...",
+   "d": "2026-02-24"
+  },
+  {
+   "t": "Who Was Mahatma Gandhi The Peace Hero?",
+   "u": "https://podcasts.apple.com/us/podcast/who-was-mahatma-gandhi-the-peace-hero/id1852047160?i=1000747312007&uo=4",
+   "show": "History for Kids / History's Not Boring: The Kids History Podcast",
+   "d": "2026-01-30"
+  },
+  {
+   "t": "Mahatma Gandhi The Voice of Truth and Nonviolence",
+   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi-the-voice-of-truth-and-nonviolence/id6804216259?i=1000785119044&uo=4",
+   "show": "Biography",
+   "d": "2025-08-20"
+  },
+  {
+   "t": "Welcome to The Pediatric Breathing Project with Dr. Piya Gandhi, DDS",
+   "u": "https://podcasts.apple.com/us/podcast/welcome-to-the-pediatric-breathing-project-with-dr/id1834280386?i=1000722722484&uo=4",
+   "show": "The Pediatric Breathing Project with Dr. Piya Gandhi, DDS",
+   "d": "2025-08-19"
+  },
+  {
+   "t": "Mahatma Gandhi And His DARK True Story",
+   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi-and-his-dark-true-story/id1652084242?i=1000721803876&uo=4",
+   "show": "Camp Gagnon",
+   "d": "2025-08-13"
+  },
+  {
+   "t": "Mahatma Gandhi (1869-1948)",
+   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi-1869-1948/id1707004110?i=1000709898059&uo=4",
+   "show": "Sleep With History",
+   "d": "2025-06-16"
+  },
+  {
+   "t": "Mahatma Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi/id1773203948?i=1000698646998&uo=4",
+   "show": "Stuff For Kids",
+   "d": "2025-03-10"
+  },
+  {
+   "t": "Gandhi - The Beginning Trailer",
+   "u": "https://podcasts.apple.com/us/podcast/gandhi-the-beginning-trailer/id1771180063?i=1000671074297&uo=4",
+   "show": "Gandhi - The Beginning",
+   "d": "2024-09-28"
+  },
+  {
+   "t": "Mahatma Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi/id1579040306?i=1000654056930&uo=4",
+   "show": "Short History Of...",
+   "d": "2024-05-19"
+  },
+  {
+   "t": "Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/gandhi/id1731562748?i=1000645687679&uo=4",
+   "show": "Scumbags Of History",
+   "d": "2024-02-06"
+  },
+  {
+   "t": "Dr. Jigar Gandhi, Biologic Dentist | The Link Between Dental Bacteria, Meridian Pathways, and Your Overall Health",
+   "u": "https://podcasts.apple.com/us/podcast/dr-jigar-gandhi-biologic-dentist-the-link-between/id1709740887?i=1000638303223&uo=4",
+   "show": "The Ultimate Human with Gary Brecka",
+   "d": "2023-12-12"
+  },
+  {
+   "t": "Mahatma Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi/id1567515589?i=1000615118151&uo=4",
+   "show": "Déjame contarte la Historia : History Stories in Spanish for Kids & Families",
+   "d": "2023-05-31"
+  },
+  {
+   "t": "Mahatma Gandhi: Die Vision der großen Seele",
+   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi-die-vision-der-gro%C3%9Fen-seele/id1756494712?i=1000661774673&uo=4",
+   "show": "GEO Epoche - Menschen, die Geschichte machten",
+   "d": "2023-04-17"
+  },
+  {
+   "t": "Mahatma Gandhi's Vision For India #DailyWisdom",
+   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhis-vision-for-india-dailywisdom/id347854569?i=1000596732137&uo=4",
+   "show": "The Sadhguru Podcast - Of Mystics and Mistakes",
+   "d": "2023-01-26"
+  },
+  {
+   "t": "Gandhi: The Final Years",
+   "u": "https://podcasts.apple.com/us/podcast/gandhi-the-final-years/id1667748868?i=1000596443303&uo=4",
+   "show": "Gandhi: The Final Years",
+   "d": "2023-01-24"
+  },
+  {
+   "t": "Mahatma Gandhi & Marie Antoinette",
+   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi-marie-antoinette/id1612489478?i=1000581640952&uo=4",
+   "show": "The Who Was? Podcast",
+   "d": "2022-10-05"
+  },
+  {
+   "t": "7. Mahatma Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/7-mahatma-gandhi/id1639561921?i=1000579998562&uo=4",
+   "show": "Empire: World History",
+   "d": "2022-09-20"
+  },
+  {
+   "t": "Mahatma Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi/id1629903765?i=1000579897743&uo=4",
+   "show": "Respect The Dead",
+   "d": "2022-09-19"
+  },
+  {
+   "t": "Episode 220: Mahatma Gandhi, the Revolutionary Pacifist - Part 2",
+   "u": "https://podcasts.apple.com/us/podcast/episode-220-mahatma-gandhi-the-revolutionary-pacifist/id1352327304?i=1000579093162&uo=4",
+   "show": "Half-Arsed History",
+   "d": "2022-09-11"
+  },
+  {
+   "t": "Episode 219: Mahatma Gandhi, the Revolutionary Pacifist - Part 1",
+   "u": "https://podcasts.apple.com/us/podcast/episode-219-mahatma-gandhi-the-revolutionary-pacifist/id1352327304?i=1000578320532&uo=4",
+   "show": "Half-Arsed History",
+   "d": "2022-09-04"
+  },
+  {
+   "t": "293 Gandhi Part 3",
+   "u": "https://podcasts.apple.com/us/podcast/293-gandhi-part-3/id1124549378?i=1000577414972&uo=4",
+   "show": "The Cine-Files",
+   "d": "2022-08-26"
+  },
+  {
+   "t": "292 Gandhi Part 2",
+   "u": "https://podcasts.apple.com/us/podcast/292-gandhi-part-2/id1124549378?i=1000576573452&uo=4",
+   "show": "The Cine-Files",
+   "d": "2022-08-19"
+  },
+  {
+   "t": "291 Gandhi Part 1",
+   "u": "https://podcasts.apple.com/us/podcast/291-gandhi-part-1/id1124549378?i=1000575852959&uo=4",
+   "show": "The Cine-Files",
+   "d": "2022-08-12"
+  },
+  {
+   "t": "Ramachandra Guha on Gandhi’s Extraordinary Life and Legacy",
+   "u": "https://podcasts.apple.com/us/podcast/ramachandra-guha-on-gandhis-extraordinary-life-and-legacy/id1430315931?i=1000567672214&uo=4",
+   "show": "The Daily Stoic",
+   "d": "2022-06-25"
+  },
+  {
+   "t": "Gandhi, Indian Architecture",
+   "u": "https://podcasts.apple.com/us/podcast/gandhi-indian-architecture/id140685432?i=1000562291663&uo=4",
+   "show": "Free Thinking",
+   "d": "2022-05-18"
+  },
+  {
+   "t": "Madame Gandhi: Tiny Desk (Home) Concert",
+   "u": "https://podcasts.apple.com/us/podcast/madame-gandhi-tiny-desk-home-concert/id657476401?i=1000535513410&uo=4",
+   "show": "Tiny Desk Concerts - Audio",
+   "d": "2021-09-16"
+  },
+  {
+   "t": "Mahatma Gandhi Ki Jai!",
+   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi-ki-jai/id1039714402?i=1000535077248&uo=4",
+   "show": "The History of the Twentieth Century",
+   "d": "2021-09-12"
+  },
+  {
+   "t": "Mahatma Gandhi on the Law of Love",
+   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi-on-the-law-of-love/id1524862716?i=1000509477933&uo=4",
+   "show": "Speaking of Gandhi",
+   "d": "2021-02-17"
+  },
+  {
+   "t": "#253 COVID-19 Vaccines with Dr Monica Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/253-covid-19-vaccines-with-dr-monica-gandhi/id1198732014?i=1000506722866&uo=4",
+   "show": "The Curbsiders Internal Medicine Podcast",
+   "d": "2021-01-27"
+  },
+  {
+   "t": "9. Assassination of Mahatma Gandhi - India",
+   "u": "https://podcasts.apple.com/us/podcast/9-assassination-of-mahatma-gandhi-india/id1518305061?i=1000645296785&uo=4",
+   "show": "The Desi Crime Podcast",
+   "d": "2020-10-03"
+  },
+  {
+   "t": "BONUS BUGLE: Gaddafi, Gandhi and randy",
+   "u": "https://podcasts.apple.com/us/podcast/bonus-bugle-gaddafi-gandhi-and-randy/id265799883?i=1000490085560&uo=4",
+   "show": "The Bugle",
+   "d": "2020-09-04"
+  },
+  {
+   "t": "032 | Jia Jiang: \"People Like Martin Luther King Jr, Like Mahatma Gandhi, Nelson Mandela Or Even Jesus Christ, These People Did Not Let Rejection Define Them.\"",
+   "u": "https://podcasts.apple.com/us/podcast/032-jia-jiang-people-like-martin-luther-king-jr-like/id1239816008?i=1000487881751&uo=4",
+   "show": "Depression Detox Show | Daily Inspirational Talks",
+   "d": "2020-08-12"
+  },
+  {
+   "t": "Biggest Murder Mystery of Independent India (Mahatma Gandhi Murder Mystery)",
+   "u": "https://podcasts.apple.com/us/podcast/biggest-murder-mystery-of-independent-india-mahatma/id1519678050?i=1000478946690&uo=4",
+   "show": "Biggest Murder Mystery Of Independent India (Murder Mystery Of Mahatma Gandhi)",
+   "d": "2020-06-20"
+  },
+  {
+   "t": "Boys Gone Wild | Episode 17: Mahatma Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/boys-gone-wild-episode-17-mahatma-gandhi/id1530467231?i=1000490009928&uo=4",
+   "show": "Boys Gone Wild",
+   "d": "2020-05-04"
+  },
+  {
+   "t": "Series 1: Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/series-1-gandhi/id1356142765?i=1000409122226&uo=4",
+   "show": "Evil Genius with Russell Kane",
+   "d": "2018-04-18"
+  },
+  {
+   "t": "#31: Skeery Talks To Gandhi - Brody Rants At The Hotel Staff!",
+   "u": "https://podcasts.apple.com/us/podcast/31-skeery-talks-to-gandhi-brody-rants-at-the-hotel-staff/id1220206951?i=1000406474188&uo=4",
+   "show": "The Brooklyn Boys Podcast",
+   "d": "2018-03-15"
+  },
+  {
+   "t": "Mahatma Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi/id1155392992?i=1000406157821&uo=4",
+   "show": "Bedtime History: Inspirational Stories for Kids and Families",
+   "d": "2018-03-13"
+  },
+  {
+   "t": "Listen to The Teachings of Gandhi: 300 Days of Inspiration and Growth by Mahatma Gandhi by Mahatma Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/listen-to-the-teachings-of-gandhi-300-days/id6812937737?i=1000790254789&uo=4",
+   "show": "Download Full Top-Rated Alternative Health Audiobooks on a long contemplative walk with a Free Trial",
+   "d": "2016-06-14"
+  },
+  {
+   "t": "Aishwary Kumar on Gandhi and Ambedkar – Part 2",
+   "u": "https://podcasts.apple.com/us/podcast/aishwary-kumar-on-gandhi-and-ambedkar-part-2/id81415836?i=1000607622405&uo=4",
+   "show": "Entitled Opinions (about Life and Literature)",
+   "d": "2016-04-06"
+  },
+  {
+   "t": "Aishwary Kumar on Gandhi and Ambedkar- Part 1",
+   "u": "https://podcasts.apple.com/us/podcast/aishwary-kumar-on-gandhi-and-ambedkar-part-1/id81415836?i=1000605046150&uo=4",
+   "show": "Entitled Opinions (about Life and Literature)",
+   "d": "2016-04-06"
+  },
+  {
+   "t": "Richard Sorabji on Mahatma Gandhi as Philosopher",
+   "u": "https://podcasts.apple.com/us/podcast/richard-sorabji-on-mahatma-gandhi-as-philosopher/id257042117?i=1000121684288&uo=4",
+   "show": "Philosophy Bites",
+   "d": "2012-09-28"
+  },
+  {
+   "t": "Mahatma Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi/id1650930781?i=1000798319117&uo=4",
+   "show": "Pasajes de la historia",
+   "d": "2006-04-10"
+  }
+ ]
+}
