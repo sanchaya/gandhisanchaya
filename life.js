@@ -18,6 +18,7 @@ const writings = n => (n === 1 ? t('life_writing1') : t('life_writings', { n: nu
 const SHAPE = { land: { stroke: false, fillColor: '#f1efe8', fillOpacity: 1 }, border: { color: '#c9c6bd', weight: 0.7, fill: false },
   claimed: { stroke: false, fillColor: '#f1efe8', fillOpacity: 1 }, outline: { color: '#7d7a72', weight: 1.1, fill: false }, state: { color: '#dad7cf', weight: 0.6, fill: false } };
 // A life event's photo is a Wikimedia Commons file name in milestones.json ("photo"); Commons serves it at any width.
+const when = x => `${x.d.length > 4 ? fmt(x.d) + ' ' : ''}${x.d.slice(0, 4)}`;
 const commons = name => `https://commons.wikimedia.org/wiki/${encodeURIComponent(`File:${name}`.replace(/ /g, '_'))}`;
 const photo = (name, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(name.replace(/ /g, '_'))}?width=${w}`;
 const img = (name, w) => { const i = el('img', { src: photo(name, w), alt: '', loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' }); i.onerror = () => (i.closest('figure') || i).remove(); return i; };
@@ -31,7 +32,8 @@ document.title = t('life_title');
 nav('life');
 
 const get = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
-const [l, m, p, world, india, states, visit] = await Promise.all(['data/life.json', 'data/milestones.json', 'data/places.json', 'data/world.geojson', 'data/india-boundary.geojson', 'data/south-asia-states.geojson', 'data/visit.json'].map(get));
+const [l, m, p, world, india, states, visit, games] = await Promise.all(['data/life.json', 'data/milestones.json', 'data/places.json', 'data/world.geojson', 'data/india-boundary.geojson', 'data/south-asia-states.geojson', 'data/visit.json', 'data/games.json'].map(get));
+const pname = x => games?.places?.[x]?.[lang] || x; // life-event places in Kannada and Hindi, from the games' place list
 if (!m || !p) { $('status').textContent = t('life_failed'); throw new Error('life data did not load'); }
 if (l) life = l;
 milestones = m.map(x => ({ ...x, t: x[lang] || x.t, at: at(x.d) }));
@@ -58,7 +60,7 @@ const showVisit = () => { const k = $('visit').value; visitLayer.clearLayers(); 
 $('visit').addEventListener('change', showVisit);
 showVisit();
 // The ruler, tools and cards float over the full-screen map: fit places into the part left clear.
-const fitOpts = () => { const r = $('map').getBoundingClientRect(), top = $('status').getBoundingClientRect().bottom - r.top, bottom = r.bottom - $('rail').getBoundingClientRect().top;
+const fitOpts = () => { const r = $('map').getBoundingClientRect(), top = $('yearev').getBoundingClientRect().bottom - r.top, bottom = r.bottom - $('rail').getBoundingClientRect().top;
   return { paddingTopLeft: [40, Math.max(40, top + 20)], paddingBottomRight: [40, Math.max(40, bottom + 20)], maxZoom: 6 }; };
 let lastFit = null; // the map's box settles after fonts and the ruler load: fit the year's places again when it does
 new ResizeObserver(() => { map.invalidateSize(); if (lastFit && !picked) map.fitBounds(lastFit, fitOpts()); }).observe($('map'));
@@ -185,6 +187,7 @@ function render(fit) {
   const counts = Object.groupBy(events.filter(e => e[1] && places[e[1]]), e => e[1]);
   $('status').textContent = !life.events.length ? t('life_first')
     : `${t('life_status', { n: num(events.length), p: num(Object.keys(counts).length) })} · ${t('life_source', { n: num(life.volumes.length) })}`;
+  drawEvents(ms);
   drawMap(st, counts, ms, fit);
   drawRail(st, ms);
 }
@@ -201,16 +204,23 @@ function drawMap(st, counts, ms, fit) {
       .bindPopup(() => popup(p, list.length, list[0][0], list.at(-1)[0])).addTo(layer);
     if (top.has(p) || picked?.p === p) label(places[p], p, [Math.min(4 + Math.sqrt(list.length) * 1.4, 26), 0]);
   }
+  // Life events: red pins above every other pin, named on the map when the year has few (on phones the card above names them).
   for (const x of ms) if (places[x.p]) {
     pts.push(places[x.p]);
-    L.circleMarker(places[x.p], { radius: x.photo ? 6 : 4.5, color: '#fff', weight: 1.5, fillColor: '#b3261e', fillOpacity: 1 })
-      .bindTooltip(el('div', {}, x.photo ? img(x.photo, 320) : null, `${x.d.length > 4 ? fmt(x.d) + ' ' : ''}${x.d.slice(0, 4)}: ${x.t}`), { direction: 'top' })
+    const m = L.marker(places[x.p], { zIndexOffset: 1000, keyboard: false, icon: L.divIcon({ className: 'mspin', iconSize: [14, 14] }) })
       .on('click', () => { picked = { ms: x, p: x.p }; render(false); }).addTo(layer);
-    if (!counts[x.p] && (!whole || ms.length < 12)) label(places[x.p], x.p, [5, 0]);
+    if (!whole && ms.length <= 4 && innerWidth > 640) m.bindTooltip(`${when(x)} · ${x.t}`, { permanent: true, direction: 'top', offset: [0, -8], className: 'mslabel' });
+    else m.bindTooltip(el('div', {}, x.photo ? img(x.photo, 320) : null, `${when(x)} · ${x.t}`), { direction: 'top' });
   }
   const focus = picked && (picked.visit?.ll || places[picked.p]);
   if (focus) map.setView(focus, Math.max(map.getZoom(), 5));
   else if (fit && pts.length) { lastFit = pts; map.invalidateSize().fitBounds(pts, fitOpts()); }
+}
+
+// The year's life events, in large type over the map: what happened, where, with its photo.
+function drawEvents(ms) {
+  $('yearev').replaceChildren(...(whole ? [] : ms.slice(0, 3)).map(x => el('button', { type: 'button', className: 'ev', ariaPressed: String(picked?.ms === x), onclick: () => { picked = { ms: x, p: x.p }; render(false); } },
+    x.photo ? img(x.photo, 160) : null, el('span', {}, el('span', { className: 'when', textContent: when(x) }), el('strong', { textContent: x.t }), x.p ? el('em', { textContent: pname(x.p) }) : null))));
 }
 
 function popup(p, n, from, to) {
@@ -231,7 +241,7 @@ function drawRail(st, ms) {
 function card({ ms, s }) {
   const on = !!picked && (ms ? picked.ms === ms : picked === s);
   if (ms) return el('button', { type: 'button', className: 'ms', role: 'listitem', ariaPressed: String(on), onclick: () => { picked = { ms, p: ms.p }; render(false); } },
-    ms.photo ? img(ms.photo, 320) : null, el('span', { className: 'when', textContent: `${fmt(ms.d)}${ms.d.length > 4 ? ' ' + ms.d.slice(0, 4) : ''}` }), el('strong', { textContent: ms.t }), ms.p ? el('em', { textContent: ms.p }) : null);
+    ms.photo ? img(ms.photo, 320) : null, el('span', { className: 'when', textContent: `${fmt(ms.d)}${ms.d.length > 4 ? ' ' + ms.d.slice(0, 4) : ''}` }), el('strong', { textContent: ms.t }), ms.p ? el('em', { textContent: pname(ms.p) }) : null);
   const when = s.from === s.to ? fmt(s.from) : `${fmt(s.from)} – ${fmt(s.to)}`;
   return el('button', { type: 'button', role: 'listitem', ariaPressed: String(on), onclick: () => { picked = s; render(false); } },
     el('span', { className: 'when', textContent: `${when} ${s.from.slice(0, 4)}` }), el('strong', { textContent: s.p || '—' }), el('em', { textContent: writings(s.list.length) }));
@@ -248,7 +258,7 @@ function showDetail() {
     el('p', { className: 'links' }, ...[link(v.url, t('visit_site')), link(local(v.wiki), t('visit_wiki')) || link(`https://www.wikidata.org/wiki/${v.id}`, 'Wikidata'), link(`https://www.openstreetmap.org/?mlat=${v.ll[0]}&mlon=${v.ll[1]}#map=16/${v.ll[0]}/${v.ll[1]}`, t('visit_map'))].filter(Boolean).flatMap((a, i) => (i ? [' · ', a] : [a]))));
   const ms = picked.ms;
   if (ms) return fill(close, ms.photo ? el('figure', {}, el('a', { href: commons(ms.photo), target: '_blank', rel: 'noopener' }, img(ms.photo, 760)), el('figcaption', {}, el('a', { href: commons(ms.photo), target: '_blank', rel: 'noopener', textContent: t('life_photo') }))) : null,
-    el('h3', { textContent: `${fmt(ms.d)}${ms.d.length > 4 ? ' ' + ms.d.slice(0, 4) : ''} · ${ms.t}` }), ms.p ? el('p', { className: 'when', textContent: ms.p }) : null,
+    el('h3', { textContent: `${fmt(ms.d)}${ms.d.length > 4 ? ' ' + ms.d.slice(0, 4) : ''} · ${ms.t}` }), ms.p ? el('p', { className: 'when', textContent: pname(ms.p) }) : null,
     ms.d.length === 10 ? el('a', { className: 'chip', href: `day#${ms.d}/${milestones.filter(x => x.d === ms.d).indexOf(ms)}`, textContent: t('share') }) : null);
   const s = picked, vols = life.volumes;
   fill(close, el('h3', { textContent: `${s.p || '—'} · ${writings(s.list.length)}` }), el('ul', {}, ...s.list.map(e => {
