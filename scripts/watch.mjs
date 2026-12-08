@@ -77,7 +77,7 @@ async function entities(params) {
 
 // A hand-listed link, and its page's share picture: gone (404, 410, no such host) is hidden; other failures are kept, as in check-links.mjs.
 async function look(u) {
-  try { const html = await fetchText(u, 30000); return { ok: true, about: /gandhi|गांधी|ಗಾಂಧಿ/i.test(html), i: pagePicture(html, u) }; } catch (e) {
+  try { const html = await fetchText(u, 30000); return { ok: true, about: /gandhi|गांधी|ಗಾಂಧಿ/i.test(html), i: pagePicture(html, u) || /"avatar":\{"thumbnails":\[\{"url":"(https:\/\/yt3\.[\w.]+\/[\w\/=-]+)/.exec(html)?.[1] }; // YouTube may leave out og:image: its avatar then } catch (e) {
     return { ok: !gone(/ENOTFOUND/.test(e.cause?.code || '') ? 'nohost' : e.status), why: e.status || e.cause?.code || e.message };
   }
 }
