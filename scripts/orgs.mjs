@@ -21,8 +21,8 @@ const slug = s => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').
 export const SPARQL = `SELECT DISTINCT ?item WHERE {
   { ?item wdt:P112 wd:Q1001 } UNION { ?item wdt:P138 wd:Q1001 ; wdt:P31 ?t .
     VALUES ?t { wd:Q43229 wd:Q157031 wd:Q163740 wd:Q79913 wd:Q708676 wd:Q33506 wd:Q31855 wd:Q7075 wd:Q166118 wd:Q1664720 wd:Q2085381 } }
-  ?item wdt:P17 [] .
-}`;
+  ?item wdt:P17 ?country . ?country wdt:P31 wd:Q3624078 .
+}`; // a country that exists today, so events of the British Raj stay out
 
 // Pure: walks "located in" (P131) up from an entity. get(qid) gives a fetched entity or undefined.
 // The top of the chain below the country is the state, the one under it (or one called "... district") the district.
@@ -49,11 +49,14 @@ export function fromList(o, e, get) {
     ...(o.place ? { place: { en: o.place } } : w.place.en && { place: w.place }), list: true, _regions: [w.country, w.state, w.district] };
 }
 
+// founded by or named after Gandhi on Wikidata, but not a Gandhian organisation
+const NOT_ORG = /hospital|medical|college|school|satyagraha|movement|march/i;
+
 // Pure: an entity Wikidata found -> an organisation, or null without an English name or a country.
 export function fromWikidata(e, get) {
   const o = fromList({ name: bare(e.labels?.en?.value) }, e, get);
   delete o.list;
-  return o.name.en && o.loc[0] ? o : null;
+  return o.name.en && o.loc[0] && !NOT_ORG.test(o.name.en) ? o : null;
 }
 
 // Pure: English region name -> its Kannada and Hindi names, the hand-made ones winning over Wikidata's.
@@ -131,7 +134,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const ids = (await getJson(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(SPARQL)}`, 'application/sparql-results+json')).results.bindings
       .map(b => b.item.value.split('/').pop()).filter(id => /^Q\d+$/.test(id) && !seen.has(id));
     await withPlaces(ids);
-    const found = ids.map(id => get(id) && fromWikidata(get(id), get)).filter(o => o && !urls.has(o.url));
+    const names = new Set(orgs.map(o => o.name.en.toLowerCase()));
+    const found = ids.map(id => get(id) && fromWikidata(get(id), get)).filter(o => o && !urls.has(o.url) && !names.has(o.name.en.toLowerCase()));
     orgs.push(...found);
     console.log(`from Wikidata: ${found.length} more`);
   } catch (err) {

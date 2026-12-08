@@ -26,6 +26,7 @@ assert.equal(o.photo, 'Hriday Kunj.jpg', 'picture from Commons');
 assert.deepEqual(o.about, { en: 'ashram in Ahmedabad' });
 assert.equal(o.list, undefined);
 assert.equal(fromWikidata({ ...ashram, claims: {} }, get), null, 'no country, not shown');
+assert.equal(fromWikidata({ ...ashram, labels: { en: { value: 'Kamala Nehru Memorial Hospital' } } }, get), null, 'hospitals left out');
 
 const l = fromList({ name: 'Kaba Gandhi No Delo', country: 'India', state: 'Gujarat', district: 'Rajkot', place: 'Rajkot', url: 'javascript:alert(1)' }, undefined, get);
 assert.deepEqual([l.id, l.loc, l.url, l.list], ['list-kaba-gandhi-no-delo', ['India', 'Gujarat', 'Rajkot'], undefined, true], 'hand-made entry without Wikidata; bad link dropped');
