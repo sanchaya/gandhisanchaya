@@ -66,5 +66,6 @@ assert.deepEqual(Object.keys(life.places).sort(), ['Ahmedabad', 'Durban', 'Motih
 for (const m of JSON.parse(readFileSync(new URL('../data/milestones.json', import.meta.url)))) {
   assert.match(m.d, /^1[89]\d\d(-\d\d){0,2}$/, m.t);
   assert.ok(!m.p || Array.isArray(places[m.p]), `${m.p}: not in places.json`);
+  assert.ok(!m.photo || /^[^/:]+\.(jpe?g|png|gif|tiff?|webp)$/i.test(m.photo), `${m.photo}: a Commons file name, not a link`);
 }
 console.log('ok');

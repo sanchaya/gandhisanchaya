@@ -24,9 +24,9 @@ Every source also has `id`, `name`, `org`, `home`, optional `type` (`book, manus
 
 ## Life & travels
 
-`life.html` shows where Gandhi was, on a map and a timeline. Two files feed it:
+`life.html` shows where Gandhi was, on a map and a timeline. It is the home page: `index.html` opens it when there is no `#tab` or search in the address, and the collection opens from the tabs (`#all`, `#book` and so on). Two files feed it:
 
-- `data/milestones.json`, the main events of his life, written by hand.
+- `data/milestones.json`, the main events of his life, written by hand. An event can carry a photo: add `"photo": "<Wikimedia Commons file name>"` (for example `"Marche sel.jpg"`). The page loads it from Commons at the size it needs and links to the file's page for its licence.
 - `data/life.json`, built by `scripts/life.mjs` (Action `.github/workflows/life.yml`, monthly and when the script or the place list changes). It reads the OCR text of every public scan of *The Collected Works of Mahatma Gandhi* on Internet Archive and takes each document's header (number, title, place, date) as one dated event. When several scans of one volume exist, the one that yields the most dated documents is kept.
 
 Places are matched against `data/places.json` (name, latitude, longitude, other spellings). The run log and `life.json`'s `unmatched` list name the places it could not match, most common first; add a line to `places.json` for each and they appear on the map at the next run. Test: `node test/life.test.mjs`.
