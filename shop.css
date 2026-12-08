@@ -1,0 +1,12 @@
+/* Book shop: one screen like the rest of the site; the list scrolls inside its panel. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.chip { font: inherit; font-size: .85rem; padding: 4px 13px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--mute); cursor: pointer; min-height: 40px; }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.books { flex: 1; min-height: 0; overflow: auto; margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; align-content: start; }
+.book { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.book h2 { font: 600 1.02rem/1.35 var(--serif); margin: 0; }
+.book p { margin: 0; color: var(--mute); font-size: .88rem; }
+.book small { font: 11px var(--mono); color: var(--mute); text-transform: uppercase; letter-spacing: .06em; }
+.book a { margin-top: auto; align-self: flex-start; padding: 6px 14px; border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: .88rem; }
+.book a:hover { background: var(--ink); color: #fff; }
+.disclose { margin: 10px 0 0; text-align: center; font-size: .8rem; color: var(--mute); }
