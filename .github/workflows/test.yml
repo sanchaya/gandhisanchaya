@@ -15,4 +15,4 @@ jobs:
         with:
           node-version: 22
       - run: for t in test/*.test.mjs; do echo "$t"; node "$t" || exit 1; done
-      - run: node --check app.js && node --check games.js
+      - run: for f in *.js; do node --check "$f" || exit 1; done

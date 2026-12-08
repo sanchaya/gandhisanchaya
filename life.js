@@ -28,7 +28,7 @@ let year = Math.min(MAX, Math.max(MIN, +location.hash.slice(1) || 1930)), whole 
 
 apply(); switcher();
 document.title = t('life_title');
-$('tabs').replaceChildren(el('a', { href: 'life.html', ariaCurrent: 'page' }, t('tab_life'), el('small', {}, '1869–1948')), el('a', { href: 'games.html' }, t('tab_games'), el('small', {}, '')),
+$('tabs').replaceChildren(el('a', { href: 'life.html', ariaCurrent: 'page' }, t('tab_life'), el('small', {}, '1869–1948')), el('a', { href: 'day.html' }, t('tab_day'), el('small', {}, '')), el('a', { href: 'games.html' }, t('tab_games'), el('small', {}, '')),
   ...TABS.map(id => el('a', { href: './#' + (id || 'all') }, t(`tab_${id || 'all'}`), el('small', {}, ''))));
 $('tabs').querySelector('[aria-current]').scrollIntoView({ inline: 'center', block: 'nearest' });
 
@@ -216,10 +216,14 @@ function showDetail() {
   const close = el('button', { type: 'button', className: 'close', ariaLabel: t('life_close'), textContent: '×', onclick: () => { picked = null; render(false); } });
   const ms = picked.ms;
   if (ms) return d.replaceChildren(close, ms.photo ? el('figure', {}, el('a', { href: commons(ms.photo), target: '_blank', rel: 'noopener' }, img(ms.photo, 760)), el('figcaption', {}, el('a', { href: commons(ms.photo), target: '_blank', rel: 'noopener', textContent: t('life_photo') }))) : null,
-    el('h3', { textContent: `${fmt(ms.d)}${ms.d.length > 4 ? ' ' + ms.d.slice(0, 4) : ''} · ${ms.t}` }), ms.p ? el('p', { className: 'when', textContent: ms.p }) : null);
+    el('h3', { textContent: `${fmt(ms.d)}${ms.d.length > 4 ? ' ' + ms.d.slice(0, 4) : ''} · ${ms.t}` }), ms.p ? el('p', { className: 'when', textContent: ms.p }) : null,
+    ms.d.length === 10 ? el('a', { className: 'chip', href: `day.html#${ms.d}/${milestones.filter(x => x.d === ms.d).indexOf(ms)}`, textContent: t('share') }) : null);
   const s = picked, vols = life.volumes;
   d.replaceChildren(close, el('h3', { textContent: `${s.p || '—'} · ${writings(s.list.length)}` }), el('ul', {}, ...s.list.map(e => {
     const v = vols[e[3]], href = v && `https://archive.org/details/${encodeURIComponent(v.id)}/mode/1up?q=${encodeURIComponent(`"${e[2]}"`)}`;
-    return el('li', {}, el('span', { className: 'when', textContent: `${fmt(e[0])} ${e[0].slice(0, 4)}` }), href ? el('a', { href, target: '_blank', rel: 'noopener', textContent: e[2], title: v.title }) : e[2]);
+    // the share card's place among that date's entries, counted the way day.js counts them
+    const n = e[0].length === 10 && milestones.filter(x => x.d === e[0]).length + life.events.filter(x => x[0] === e[0]).indexOf(e);
+    return el('li', {}, el('span', { className: 'when', textContent: `${fmt(e[0])} ${e[0].slice(0, 4)}` }), href ? el('a', { href, target: '_blank', rel: 'noopener', textContent: e[2], title: v.title }) : e[2],
+      n !== false ? el('a', { className: 'share', href: `day.html#${e[0]}/${n}`, title: t('share'), ariaLabel: t('share'), textContent: ' ↗' }) : null);
   })));
 }

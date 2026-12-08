@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>On this day with Gandhi – Gandhi Sanchaya</title>
+<meta name="description" content="Where Mahatma Gandhi was and what he wrote on this day, from The Collected Works of Mahatma Gandhi, as a card to share.">
+<meta property="og:title" content="On this day with Gandhi – Gandhi Sanchaya">
+<meta property="og:image" content="img/charkha.svg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/charkha.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Kannada:wght@500;700&family=Noto+Serif+Devanagari:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+<link rel="alternate" type="application/rss+xml" title="On this day with Gandhi" href="feed.xml">
+<link rel="alternate" type="application/feed+json" title="On this day with Gandhi" href="feed.json">
+<link rel="stylesheet" href="day.css?v=1">
+</head>
+<body>
+<div class="rule"></div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Gandhi Sanchaya home">
+    <img src="img/charkha.svg" alt="" width="40" height="40">
+    <span>
+      <span class="name" data-i18n="name">Gandhi Sanchaya</span>
+      <span class="deva quote"><span data-i18n="quote">“My life is my message.”</span> <span class="by" data-i18n="quote_by">— M. K. Gandhi</span></span>
+    </span>
+  </a>
+  <p class="tagline" data-i18n="eyebrow">Gandhian resources from many archives, in one place</p>
+  <nav class="langs" data-langs></nav>
+</header>
+
+<nav class="tabs" aria-label="Sections" id="tabs"></nav>
+
+<main id="main">
+  <h1 class="sr-only" data-i18n="tab_day">On this day</h1>
+  <nav class="daynav" aria-label="Days">
+    <button id="prevday" class="btn" type="button" data-i18n-attr="aria-label:day_prev">‹</button>
+    <strong id="dayname"></strong>
+    <button id="nextday" class="btn" type="button" data-i18n-attr="aria-label:day_next">›</button>
+    <a id="today" class="chip" href="day.html" data-i18n="day_today">Today</a>
+  </nav>
+  <div class="daybody" id="daybody">
+    <article id="card" class="daycard" aria-live="polite"></article>
+    <ol id="others" class="others"></ol>
+  </div>
+  <div class="sharebar">
+    <button id="share" class="btn" type="button" data-i18n="share">Share</button>
+    <a id="wa" class="chip" target="_blank" rel="noopener" data-i18n="share_wa">WhatsApp</a>
+    <button id="copy" class="chip" type="button" data-i18n="share_copy">Copy link</button>
+    <button id="png" class="chip" type="button" data-i18n="share_image">Download image</button>
+    <button id="embed" class="chip" type="button" data-i18n="share_embed">Embed on your site</button>
+    <a class="chip" href="feed.xml" data-i18n="day_feed">Daily feed</a>
+  </div>
+</main>
+
+<footer>
+  <span data-i18n-html="footer_by"></span>
+</footer>
+
+<script src="day.js?v=2" type="module"></script>
+</body>
+</html>

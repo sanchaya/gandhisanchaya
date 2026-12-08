@@ -1,6 +1,7 @@
 // Gandhi Sanchaya: loads data/catalog.json (built by scripts/harvest.mjs) and data/news.json (scripts/news.mjs) and lets people browse them.
 // Catalogue text is untrusted, so it only ever goes into the page as text, and links only as http(s).
 import { t, num, date, apply, switcher } from './i18n/i18n.js';
+import { itemId } from './id.js';
 const $ = id => document.getElementById(id);
 const TABS = ['', 'news', 'book', 'manuscript', 'audio', 'video', 'photo', 'stamp', 'article', 'orgs', 'contribute'];
 const safe = u => (/^https:\/\//.test(u || '') ? u : null);
@@ -38,7 +39,7 @@ function route() {
   const counts = Object.groupBy(cat.items, i => i.k);
   $('tabs').replaceChildren(...TABS.map(id => el('a', { href: '#' + (id || 'all'), ...(id === tab && { ariaCurrent: 'page' }) }, t(`tab_${id || 'all'}`),
     el('small', {}, id === '' ? num(cat.items.length) : counts[id] ? num(counts[id].length) : ''))));
-  $('tabs').prepend(el('a', { href: 'life.html' }, t('tab_life'), el('small', {}, '1869–1948')), el('a', { href: 'games.html' }, t('tab_games'), el('small', {}, '')));
+  $('tabs').prepend(el('a', { href: 'life.html' }, t('tab_life'), el('small', {}, '1869–1948')), el('a', { href: 'day.html' }, t('tab_day'), el('small', {}, '')), el('a', { href: 'games.html' }, t('tab_games'), el('small', {}, '')));
   $('browse').hidden = tab === 'orgs' || tab === 'contribute';
   $('orgs').hidden = tab !== 'orgs';
   $('contribute').hidden = tab !== 'contribute';
@@ -124,7 +125,7 @@ function card(i) {
   return el('li', { className: 'card' }, cover(i),
     el('h3', {}, el('a', { href, target: '_blank', rel: 'noopener', textContent: i.t })),
     el('p', { className: 'meta' }, el('span', { className: 'tag', textContent: t(`kind_${i.k}`) }), (i.d ? [i.d.length > 4 ? date(i.d + 'T12:00:00') : i.d, i.c, i.l] : [i.c, i.y, i.l]).filter(Boolean).join(' · ')),
-    el('p', { className: 'meta', textContent: s?.org || s?.name || '' }));
+    el('p', { className: 'meta' }, i.k === 'news' ? null : el('a', { className: 'share', href: `day.html#c/${itemId(i.u)}`, textContent: t('share') }), s?.org || s?.name || ''));
 }
 
 function showOrgs() {
