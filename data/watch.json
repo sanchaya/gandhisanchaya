@@ -4,7 +4,8 @@
   {
    "name": "mkgandhi.org",
    "url": "https://www.mkgandhi.org/",
-   "about": "The complete site on Mahatma Gandhi: his writings, photographs, articles and the Collected Works, by Bombay Sarvodaya Mandal and Gandhi Research Foundation."
+   "about": "The complete site on Mahatma Gandhi: his writings, photographs, articles and the Collected Works, by Bombay Sarvodaya Mandal and Gandhi Research Foundation.",
+   "i": "https://www.mkgandhi.org/layersite/mkgadhi_write.gif"
   },
   {
    "name": "Gandhi Heritage Portal",
@@ -34,7 +35,8 @@
   {
    "name": "GandhiServe – The Gandhi Archives",
    "url": "https://gandhiserve.net/",
-   "about": "Photographs, films, sound recordings and documents of his life, kept by the GandhiServe Foundation."
+   "about": "Photographs, films, sound recordings and documents of his life, kept by the GandhiServe Foundation.",
+   "i": "https://image.jimcdn.com/app/cms/image/transf/dimension=4096x4096:format=jpg/path/s0dea93469ea73c20/image/i769b54b2f75514fc/version/1770784491/image.jpg"
   },
   {
    "name": "Films Division – Mahatma",
@@ -53,7 +55,8 @@
    "name": "Bharat Ek Khoj",
    "url": "https://en.wikipedia.org/wiki/Bharat_Ek_Khoj",
    "y": "1988",
-   "about": "Shyam Benegal's Doordarshan series from Nehru's The Discovery of India; its last episodes cover Gandhi and the freedom movement."
+   "about": "Shyam Benegal's Doordarshan series from Nehru's The Discovery of India; its last episodes cover Gandhi and the freedom movement.",
+   "i": "https://upload.wikimedia.org/wikipedia/en/c/c5/Bharat_ek_khoj_DVD_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
   }
  ],
  "podcasts": [
@@ -73,36 +76,42 @@
    "name": "Gandhi: The Final Years",
    "url": "https://podcasts.apple.com/podcast/id1667748868",
    "show": "Tushar Gandhi on 1942–1948, in six episodes (Ideabrew Studios)",
-   "y": "2023"
+   "y": "2023",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/0c/0f/33/0c0f3372-ef50-322d-83ef-4ff7a339d0b9/mza_2322012720742730190.jpg/1200x1200bf-60.jpg"
   },
   {
    "name": "Incarnations: India in 50 Lives – Gandhi: In the Palm of Our Hands",
    "url": "https://www.bbc.co.uk/programmes/b072mvvr",
    "show": "Sunil Khilnani, BBC Radio 4",
-   "y": "2016"
+   "y": "2016",
+   "i": "https://ichef.bbci.co.uk/images/ic/1200x675/p03l8nth.jpg"
   },
   {
    "name": "Start the Week – Gandhi's Early Years",
    "url": "https://www.bbc.co.uk/programmes/b03hng16",
    "show": "BBC Radio 4, with Ramachandra Guha",
-   "y": "2013"
+   "y": "2013",
+   "i": "https://ichef.bbci.co.uk/images/ic/1200x675/p01lhd0k.jpg"
   },
   {
    "name": "Talking Politics – Gandhi's Politics",
    "url": "https://shows.acast.com/talkingpolitics/episodes/gandhispolitics",
    "show": "David Runciman with Ramachandra Guha",
-   "y": "2018"
+   "y": "2018",
+   "i": "https://open-images.acast.com/shows/6195701f2eacc3a36070252a/619570bccb3c660012e3d31e.jpg?height=315"
   },
   {
    "name": "Grand Tamasha – Why We Still Argue About Gandhi",
    "url": "https://carnegieendowment.org/podcasts/grand-tamasha/why-we-still-argue-about-gandhi",
-   "show": "Milan Vaishnav, Carnegie Endowment"
+   "show": "Milan Vaishnav, Carnegie Endowment",
+   "i": "https://assets.carnegieendowment.org/_/eyJrZXkiOiJzdGF0aWMvbWVkaWEvaW1hZ2VzL0dUX1NpbXBsZWNhc3QtTkVXLnBuZyJ9"
   },
   {
    "name": "LSE – Gandhi: The Years that Changed the World",
    "url": "https://www.lse.ac.uk/ideas/podcasts/guha",
    "show": "Ramachandra Guha at the London School of Economics",
-   "y": "2018"
+   "y": "2018",
+   "i": "https://www.lse.ac.uk/lse-information/assets/images/banners/LSE-logo-and-signage-on-building.jpg"
   }
  ],
  "youtube": [
@@ -110,25 +119,29 @@
    "name": "British Pathé",
    "yt": "@BritishPathe",
    "about": "Newsreels of Gandhi from the 1920s to 1948.",
-   "url": "https://www.youtube.com/@BritishPathe"
+   "url": "https://www.youtube.com/@BritishPathe",
+   "i": "https://yt3.googleusercontent.com/_x4OxZHFyys6g3HZ5S-KBZ4s82W5jO2p8KhmqL1KwU9qjiJJLN2Ovg9RVc9GzD1O3K01Ujl4lDQ=s900-c-k-c0x00ffffff-no-rj"
   },
   {
    "name": "AP Archive",
    "yt": "@APArchive",
    "about": "Associated Press newsreels, including the Salt March, the Round Table Conference and his funeral.",
-   "url": "https://www.youtube.com/@APArchive"
+   "url": "https://www.youtube.com/@APArchive",
+   "i": "https://yt3.googleusercontent.com/utUiVrREp3A9X7rjRtb5rQoXXvu-l_hnhEkL6YanHs8TGrXqX6XXDixyGsQHdd1SYVujj3m5aw=s900-c-k-c0x00ffffff-no-rj"
   },
   {
    "name": "Prasar Bharati Archives",
    "yt": "c/DDARCHIVES",
    "about": "Doordarshan and All India Radio archives: his prayer speeches and programmes about him.",
-   "url": "https://www.youtube.com/c/DDARCHIVES"
+   "url": "https://www.youtube.com/c/DDARCHIVES",
+   "i": "https://yt3.googleusercontent.com/PoC8m3HspQMechGhGxv-hpb9V_KMoUb2V0-MX56pRYQpk8XVtUcz1j7olVadfULj-HnCOH2z=s900-c-k-c0x00ffffff-no-rj"
   },
   {
    "name": "Films Division",
    "yt": "@FilmsDivision",
    "about": "Government of India documentaries, among them several on Gandhi.",
-   "url": "https://www.youtube.com/@FilmsDivision"
+   "url": "https://www.youtube.com/@FilmsDivision",
+   "i": "https://yt3.googleusercontent.com/ytc/AIdro_mV82WI3-ZtL7vAxos3aurwpwKrdahgNTl9slWz9BouOMA=s900-c-k-c0x00ffffff-no-rj"
   }
  ],
  "films": [
@@ -142,7 +155,8 @@
    },
    "y": "1963",
    "wiki": "https://en.wikipedia.org/wiki/Nine_Hours_to_Rama",
-   "imdb": "https://www.imdb.com/title/tt0057362/"
+   "imdb": "https://www.imdb.com/title/tt0057362/",
+   "i": "https://upload.wikimedia.org/wikipedia/en/8/8b/Nine_Hours_to_Rama_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
   },
   {
    "id": "Q6733475",
@@ -171,7 +185,8 @@
    },
    "y": "1982",
    "wiki": "https://en.wikipedia.org/wiki/Gandhi_(film)",
-   "imdb": "https://www.imdb.com/title/tt0083987/"
+   "imdb": "https://www.imdb.com/title/tt0083987/",
+   "i": "https://upload.wikimedia.org/wikipedia/en/1/10/Gandhi-poster.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
   },
   {
    "id": "Q7423672",
@@ -185,7 +200,8 @@
    },
    "y": "1993",
    "wiki": "https://en.wikipedia.org/wiki/Sardar_(1993_film)",
-   "imdb": "https://www.imdb.com/title/tt0240879/"
+   "imdb": "https://www.imdb.com/title/tt0240879/",
+   "i": "https://upload.wikimedia.org/wikipedia/en/4/49/Sardar%28film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
   },
   {
    "id": "Q12125978",
@@ -197,7 +213,8 @@
    },
    "y": "1996",
    "wiki": "https://en.wikipedia.org/wiki/The_Making_of_the_Mahatma",
-   "imdb": "https://www.imdb.com/title/tt0200441/"
+   "imdb": "https://www.imdb.com/title/tt0200441/",
+   "i": "https://upload.wikimedia.org/wikipedia/en/1/19/Making_of_mahatma.gif?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
   },
   {
    "id": "Q3234769",
@@ -213,7 +230,8 @@
    },
    "y": "1998",
    "wiki": "https://en.wikipedia.org/wiki/Jinnah_(film)",
-   "imdb": "https://www.imdb.com/title/tt0183306/"
+   "imdb": "https://www.imdb.com/title/tt0183306/",
+   "i": "https://upload.wikimedia.org/wikipedia/en/1/15/Jinnah_movie_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
   },
   {
    "id": "Q188991",
@@ -226,7 +244,8 @@
    },
    "y": "2000",
    "wiki": "https://en.wikipedia.org/wiki/Dr._Babasaheb_Ambedkar_(film)",
-   "imdb": "https://www.imdb.com/title/tt0270321/"
+   "imdb": "https://www.imdb.com/title/tt0270321/",
+   "i": "https://upload.wikimedia.org/wikipedia/en/4/4b/Dr._Babasaheb_Ambedkar_%28film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
   },
   {
    "id": "Q760266",
@@ -242,7 +261,8 @@
    },
    "y": "2000",
    "wiki": "https://en.wikipedia.org/wiki/Hey_Ram",
-   "imdb": "https://www.imdb.com/title/tt0222012/"
+   "imdb": "https://www.imdb.com/title/tt0222012/",
+   "i": "https://upload.wikimedia.org/wikipedia/en/c/ce/Hey_Ram.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
   },
   {
    "id": "Q3141206",
@@ -257,7 +277,8 @@
    },
    "y": "2005",
    "wiki": "https://en.wikipedia.org/wiki/Maine_Gandhi_Ko_Nahin_Mara",
-   "imdb": "https://www.imdb.com/title/tt0454504/"
+   "imdb": "https://www.imdb.com/title/tt0454504/",
+   "i": "https://upload.wikimedia.org/wikipedia/en/6/6e/Maine_Gandhi_Ko_Nahin_Mara_%28DVD_box_art%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
   },
   {
    "id": "Q980677",
@@ -272,7 +293,8 @@
    },
    "y": "2006",
    "wiki": "https://en.wikipedia.org/wiki/Lage_Raho_Munna_Bhai",
-   "imdb": "https://www.imdb.com/title/tt0456144/"
+   "imdb": "https://www.imdb.com/title/tt0456144/",
+   "i": "https://upload.wikimedia.org/wikipedia/en/3/35/Lage_raho_munna_bhai.JPG?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
   },
   {
    "id": "Q1343328",
@@ -287,7 +309,8 @@
    },
    "y": "2007",
    "wiki": "https://en.wikipedia.org/wiki/Gandhi,_My_Father",
-   "imdb": "https://www.imdb.com/title/tt0459293/"
+   "imdb": "https://www.imdb.com/title/tt0459293/",
+   "i": "https://upload.wikimedia.org/wikipedia/en/4/47/Gandhimyfather.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
   },
   {
    "id": "Q7339557",
@@ -301,7 +324,8 @@
    },
    "y": "2009",
    "wiki": "https://en.wikipedia.org/wiki/Road_to_Sangam",
-   "imdb": "https://www.imdb.com/title/tt1471247/"
+   "imdb": "https://www.imdb.com/title/tt1471247/",
+   "i": "https://upload.wikimedia.org/wikipedia/en/d/de/Road_to_Sangam_Movie_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
   },
   {
    "id": "Q5246862",
@@ -316,7 +340,8 @@
    },
    "y": "2011",
    "wiki": "https://en.wikipedia.org/wiki/Dear_Friend_Hitler",
-   "imdb": "https://www.imdb.com/title/tt1980970/"
+   "imdb": "https://www.imdb.com/title/tt1980970/",
+   "i": "https://upload.wikimedia.org/wikipedia/en/7/7b/Dear_Friend_Hitler_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
   },
   {
    "id": "Q20950016",
@@ -332,7 +357,8 @@
    },
    "y": "2017",
    "wiki": "https://en.wikipedia.org/wiki/Viceroy%27s_House_(film)",
-   "imdb": "https://www.imdb.com/title/tt4977530/"
+   "imdb": "https://www.imdb.com/title/tt4977530/",
+   "i": "https://upload.wikimedia.org/wikipedia/en/f/f3/Viceroy%27s_House_%28film%29.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
   },
   {
    "id": "Q116675748",
@@ -345,7 +371,8 @@
    },
    "y": "2023",
    "wiki": "https://en.wikipedia.org/wiki/Gandhi_Godse_%E2%80%93_Ek_Yudh",
-   "imdb": "https://www.imdb.com/title/tt13801462/"
+   "imdb": "https://www.imdb.com/title/tt13801462/",
+   "i": "https://upload.wikimedia.org/wikipedia/en/8/86/Gandhi_Godse_-_Ek_Yudh_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
   }
  ],
  "wdSeries": [
@@ -359,7 +386,8 @@
     "en": "Indian web series"
    },
    "wiki": "https://en.wikipedia.org/wiki/Freedom_at_Midnight_(TV_series)",
-   "imdb": "https://www.imdb.com/title/tt28102595/"
+   "imdb": "https://www.imdb.com/title/tt28102595/",
+   "i": "https://upload.wikimedia.org/wikipedia/en/9/92/Freedom_at_Midnight.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
   }
  ],
  "play": [],
@@ -377,199 +405,232 @@
    "t": "Gandhi Never Said “Be the Change”",
    "u": "https://podcasts.apple.com/us/podcast/gandhi-never-said-be-the-change/id1376577202?i=1000796208233&uo=4",
    "show": "Decoder Ring",
-   "d": "2026-10-14"
+   "d": "2026-10-14",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/80/c8/c3/80c8c340-6eda-3c5e-2bc1-01836fbeb118/mza_16713731444041295485.jpeg/160x160bb.jpg"
   },
   {
    "t": "NationalInterest: India has always been a hard state under Gandhian cover. Nehru to Modi, leaders have reinforced it",
    "u": "https://podcasts.apple.com/us/podcast/nationalinterest-india-has-always-been-a-hard-state/id1488735954?i=1000793262925&uo=4",
    "show": "ThePrint",
-   "d": "2026-10-05"
+   "d": "2026-10-05",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f7/5a/6c/f75a6cdc-6a06-4ef2-f851-5bd1b6394c42/mza_3081384054916592906.jpg/160x160bb.jpg"
   },
   {
    "t": "A Different Drumcree, Gandhi’s Legacy, Pádraig Ó Tuama",
    "u": "https://podcasts.apple.com/us/podcast/a-different-drumcree-gandhis-legacy-p%C3%A1draig-%C3%B3-tuama/id263166592?i=1000793067398&uo=4",
    "show": "Everyday Ethics",
-   "d": "2026-10-04"
+   "d": "2026-10-04",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/b5/55/bf/b555bf85-a40a-8325-91e4-6230459ff309/mza_9010082363905479255.jpg/160x160bb.jpg"
   },
   {
    "t": "EP-451 l Mahatma Gandhi, India’s History, Leftist Historians, Savarkar & Tipu Sultan | Vikram Sampath",
    "u": "https://podcasts.apple.com/us/podcast/ep-451-l-mahatma-gandhi-indias-history-leftist/id1646927006?i=1000790702720&uo=4",
    "show": "ANI Podcast with Smita Prakash",
-   "d": "2026-09-19"
+   "d": "2026-09-19",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/70/60/3b/70603bf7-a982-1c94-d134-576d10cb6ef8/mza_12038099117276086906.jpg/160x160bb.jpg"
   },
   {
    "t": "Why Gandhi's vision for an inclusive India never materialized",
    "u": "https://podcasts.apple.com/us/podcast/why-gandhis-vision-for-an-inclusive-india-never/id151485663?i=1000785798267&uo=4",
    "show": "Ideas",
-   "d": "2026-08-25"
+   "d": "2026-08-25",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/94/fe/a5/94fea51f-9e41-b60f-b5f2-3549407ef6fc/mza_4140352385670983274.jpg/160x160bb.jpg"
   },
   {
    "t": "Gandhi's Salt March",
    "u": "https://podcasts.apple.com/us/podcast/gandhis-salt-march/id1591095413?i=1000753120827&uo=4",
    "show": "History Daily",
-   "d": "2026-03-12"
+   "d": "2026-03-12",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/d5/68/41/d56841ce-7de9-418f-00d7-65cd13ff46e9/mza_11563891843324810278.jpg/160x160bb.jpg"
   },
   {
    "t": "Mahatma Gandhi",
    "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi/id1843406704?i=1000751582843&uo=4",
    "show": "Biographies for Sleep",
-   "d": "2026-02-25"
+   "d": "2026-02-25",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ed/13/4b/ed134b36-de93-e890-24d4-e14ec36bb3ae/mza_1800012823663924787.jpeg/160x160bb.jpg"
   },
   {
    "t": "Mahatma Gandhi",
    "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi/id1758917860?i=1000748367357&uo=4",
    "show": "Eine kurze Geschichte über...",
-   "d": "2026-02-24"
+   "d": "2026-02-24",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/f1/a9/88/f1a98812-245c-a575-6563-f14cfb2c5b6a/mza_7599039445729398830.jpg/160x160bb.jpg"
   },
   {
    "t": "Who Was Mahatma Gandhi The Peace Hero?",
    "u": "https://podcasts.apple.com/us/podcast/who-was-mahatma-gandhi-the-peace-hero/id1852047160?i=1000747312007&uo=4",
    "show": "History for Kids / History's Not Boring: The Kids History Podcast",
-   "d": "2026-01-30"
+   "d": "2026-01-30",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c9/9b/49/c99b496d-0a5a-bde7-b788-ead7497a2468/mza_3828315144184494084.jpg/160x160bb.jpg"
   },
   {
    "t": "Mahatma Gandhi The Voice of Truth and Nonviolence",
    "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi-the-voice-of-truth-and-nonviolence/id6804216259?i=1000785119044&uo=4",
    "show": "Biography",
-   "d": "2025-08-20"
+   "d": "2025-08-20",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/8e/dd/f8/8eddf832-291d-ab42-d9aa-a3428b06f276/mza_8731775444969860056.png/160x160bb.jpg"
   },
   {
    "t": "Mahatma Gandhi (1869-1948)",
    "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi-1869-1948/id1707004110?i=1000709898059&uo=4",
    "show": "Sleep With History",
-   "d": "2025-06-16"
+   "d": "2025-06-16",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/0d/ed/13/0ded1311-ff6e-0d2f-bd09-7c9c8f757580/mza_5193720359299432796.jpg/160x160bb.jpg"
   },
   {
    "t": "Mahatma Gandhi",
    "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi/id1773203948?i=1000698646998&uo=4",
    "show": "Stuff For Kids",
-   "d": "2025-03-10"
+   "d": "2025-03-10",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/1f/40/2b/1f402b9e-2fd9-9b33-6d95-88cbb2775ccb/mza_16405434452552641638.jpeg/160x160bb.jpg"
   },
   {
    "t": "Gandhi - The Beginning Trailer",
    "u": "https://podcasts.apple.com/us/podcast/gandhi-the-beginning-trailer/id1771180063?i=1000671074297&uo=4",
    "show": "Gandhi - The Beginning",
-   "d": "2024-09-28"
+   "d": "2024-09-28",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/6c/b9/76/6cb97690-80a9-866f-a8fa-afff710be4eb/mza_3045582320516011295.jpeg/160x160bb.jpg"
   },
   {
    "t": "Mahatma Gandhi",
    "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi/id1579040306?i=1000654056930&uo=4",
    "show": "Short History Of...",
-   "d": "2024-05-19"
+   "d": "2024-05-19",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/57/9e/e8/579ee81e-be15-4b29-1d13-26abd9296e88/mza_9274260941010613844.jpeg/160x160bb.jpg"
   },
   {
    "t": "Mahatma Gandhi",
    "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi/id1567515589?i=1000615118151&uo=4",
    "show": "Déjame contarte la Historia : History Stories in Spanish for Kids & Families",
-   "d": "2023-05-31"
+   "d": "2023-05-31",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/53/3e/05/533e0523-a33c-555a-0b0f-3bc47c2926a7/mza_5783442532433741471.jpg/160x160bb.jpg"
   },
   {
    "t": "Mahatma Gandhi: Die Vision der großen Seele",
    "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi-die-vision-der-gro%C3%9Fen-seele/id1756494712?i=1000661774673&uo=4",
    "show": "GEO Epoche - Menschen, die Geschichte machten",
-   "d": "2023-04-17"
+   "d": "2023-04-17",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/51/b8/55/51b85588-c9ff-1d73-af82-ae15917bbf9e/mza_8774801642257558771.jpg/160x160bb.jpg"
   },
   {
    "t": "Mahatma Gandhi's Vision For India #DailyWisdom",
    "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhis-vision-for-india-dailywisdom/id347854569?i=1000596732137&uo=4",
    "show": "The Sadhguru Podcast - Of Mystics and Mistakes",
-   "d": "2023-01-26"
+   "d": "2023-01-26",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/39/f9/00/39f900a6-b553-3239-0745-3ac8fdbe6eb8/mza_13123615235879072501.jpg/160x160bb.jpg"
   },
   {
    "t": "Gandhi: The Final Years",
    "u": "https://podcasts.apple.com/us/podcast/gandhi-the-final-years/id1667748868?i=1000596443303&uo=4",
    "show": "Gandhi: The Final Years",
-   "d": "2023-01-24"
+   "d": "2023-01-24",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/d5/b0/0a/d5b00ae5-7ba5-efe8-3e54-da28130c72db/mza_3302163905326170981.jpg/160x160bb.jpg"
   },
   {
    "t": "Mahatma Gandhi & Marie Antoinette",
    "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi-marie-antoinette/id1612489478?i=1000581640952&uo=4",
    "show": "The Who Was? Podcast",
-   "d": "2022-10-05"
+   "d": "2022-10-05",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/1a/2c/f5/1a2cf5d6-0491-6904-3aba-b3336b5ab74d/mza_110544143739903931.jpg/160x160bb.jpg"
   },
   {
    "t": "7. Mahatma Gandhi",
    "u": "https://podcasts.apple.com/us/podcast/7-mahatma-gandhi/id1639561921?i=1000579998562&uo=4",
    "show": "Empire: World History",
-   "d": "2022-09-20"
+   "d": "2022-09-20",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/4e/14/2a/4e142a60-af0d-3f39-8cd3-5bf1ae485c77/mza_2027185649371574312.jpg/160x160bb.jpg"
   },
   {
    "t": "Mahatma Gandhi",
    "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi/id1629903765?i=1000579897743&uo=4",
    "show": "Respect The Dead",
-   "d": "2022-09-19"
+   "d": "2022-09-19",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/5d/5d/aa/5d5daa5e-90ac-1d95-5786-672e107d55e1/mza_12046347645314701170.png/160x160bb.jpg"
   },
   {
    "t": "Episode 220: Mahatma Gandhi, the Revolutionary Pacifist - Part 2",
    "u": "https://podcasts.apple.com/us/podcast/episode-220-mahatma-gandhi-the-revolutionary-pacifist/id1352327304?i=1000579093162&uo=4",
    "show": "Half-Arsed History",
-   "d": "2022-09-11"
+   "d": "2022-09-11",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/28/1c/1e/281c1eac-1298-9378-f27b-68164cc6b646/mza_177299890883658309.jpg/160x160bb.jpg"
   },
   {
    "t": "Episode 219: Mahatma Gandhi, the Revolutionary Pacifist - Part 1",
    "u": "https://podcasts.apple.com/us/podcast/episode-219-mahatma-gandhi-the-revolutionary-pacifist/id1352327304?i=1000578320532&uo=4",
    "show": "Half-Arsed History",
-   "d": "2022-09-04"
+   "d": "2022-09-04",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/8c/af/22/8caf220c-71d6-c211-7e3a-1eec71da84d1/mza_7341936204792463745.jpg/160x160bb.jpg"
   },
   {
    "t": "Gandhi, Indian Architecture",
    "u": "https://podcasts.apple.com/us/podcast/gandhi-indian-architecture/id140685432?i=1000562291663&uo=4",
    "show": "Free Thinking",
-   "d": "2022-05-18"
+   "d": "2022-05-18",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/63/41/49/634149e0-7f10-b9fe-f1b0-e3b43313f6fc/mza_9030102327919586774.jpg/160x160bb.jpg"
   },
   {
    "t": "Mahatma Gandhi Ki Jai!",
    "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi-ki-jai/id1039714402?i=1000535077248&uo=4",
    "show": "The History of the Twentieth Century",
-   "d": "2021-09-12"
+   "d": "2021-09-12",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/40/3d/d2/403dd2bc-8a4f-0e46-23dc-9a916db59aca/mza_4693288323543191131.jpg/160x160bb.jpg"
   },
   {
    "t": "Mahatma Gandhi on the Law of Love",
    "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi-on-the-law-of-love/id1524862716?i=1000509477933&uo=4",
    "show": "Speaking of Gandhi",
-   "d": "2021-02-17"
+   "d": "2021-02-17",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/79/58/e0/7958e002-7c35-0780-88e3-eb5b7148ba90/mza_7970404568535412081.jpeg/160x160bb.jpg"
   },
   {
    "t": "9. Assassination of Mahatma Gandhi - India",
    "u": "https://podcasts.apple.com/us/podcast/9-assassination-of-mahatma-gandhi-india/id1518305061?i=1000645296785&uo=4",
    "show": "The Desi Crime Podcast",
-   "d": "2020-10-03"
+   "d": "2020-10-03",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/ec/03/9d/ec039d63-cd4c-cd64-c383-4fc5f2d52ba2/mza_9043652444527747789.png/160x160bb.jpg"
   },
   {
    "t": "Biggest Murder Mystery of Independent India (Mahatma Gandhi Murder Mystery)",
    "u": "https://podcasts.apple.com/us/podcast/biggest-murder-mystery-of-independent-india-mahatma/id1519678050?i=1000478946690&uo=4",
    "show": "Biggest Murder Mystery Of Independent India (Murder Mystery Of Mahatma Gandhi)",
-   "d": "2020-06-20"
+   "d": "2020-06-20",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/49/79/62/497962d9-6831-be92-9f83-7e6caef92a13/mza_12318711650601841644.jpg/160x160bb.jpg"
   },
   {
    "t": "Mahatma Gandhi",
    "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi/id1155392992?i=1000406157821&uo=4",
    "show": "Bedtime History: Inspirational Stories for Kids and Families",
-   "d": "2018-03-13"
+   "d": "2018-03-13",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/75/b4/3c/75b43c02-ccfd-05a5-4c01-1a70de5bdbb9/mza_15334670906233179651.jpg/160x160bb.jpg"
   },
   {
    "t": "Aishwary Kumar on Gandhi and Ambedkar – Part 2",
    "u": "https://podcasts.apple.com/us/podcast/aishwary-kumar-on-gandhi-and-ambedkar-part-2/id81415836?i=1000607622405&uo=4",
    "show": "Entitled Opinions (about Life and Literature)",
-   "d": "2016-04-06"
+   "d": "2016-04-06",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/e1/f8/3d/e1f83d20-b11e-09c3-6793-d2170ca151f4/mza_880346959779143250.jpg/160x160bb.jpg"
   },
   {
    "t": "Aishwary Kumar on Gandhi and Ambedkar- Part 1",
    "u": "https://podcasts.apple.com/us/podcast/aishwary-kumar-on-gandhi-and-ambedkar-part-1/id81415836?i=1000605046150&uo=4",
    "show": "Entitled Opinions (about Life and Literature)",
-   "d": "2016-04-06"
+   "d": "2016-04-06",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/e1/f8/3d/e1f83d20-b11e-09c3-6793-d2170ca151f4/mza_880346959779143250.jpg/160x160bb.jpg"
   },
   {
    "t": "Richard Sorabji on Mahatma Gandhi as Philosopher",
    "u": "https://podcasts.apple.com/us/podcast/richard-sorabji-on-mahatma-gandhi-as-philosopher/id257042117?i=1000121684288&uo=4",
    "show": "Philosophy Bites",
-   "d": "2012-09-28"
+   "d": "2012-09-28",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/4b/46/9c/4b469ca0-6e1c-80fd-a654-09a21cfc0cc7/mza_14359361872834352420.jpg/160x160bb.jpg"
   },
   {
    "t": "Mahatma Gandhi",
    "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi/id1650930781?i=1000798319117&uo=4",
    "show": "Pasajes de la historia",
-   "d": "2006-04-10"
+   "d": "2006-04-10",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/bf/76/8d/bf768d0f-5614-5331-abd0-30582cd5b0af/mza_9784320050248377253.jpeg/160x160bb.jpg"
   }
  ]
 }

@@ -6,7 +6,7 @@
 // Run: node scripts/watch.mjs
 import { readFile, writeFile } from 'node:fs/promises';
 import { text, httpUrl } from './sources.mjs';
-import { relevant } from './news.mjs';
+import { relevant, pagePicture } from './news.mjs';
 import { gone } from './check-links.mjs';
 
 const UA = 'GandhiSanchaya/1.0 (+https://github.com/sanchaya/gandhisanchaya)';
@@ -28,9 +28,10 @@ export function fromWikidata(e) {
   if (!name.en && mul) name.en = mul; // Wikidata keeps a name shared by many languages, such as "Gandhi", only under "mul"
   if (!name.en) return null;
   const year = values(e, 'P577').map(v => +/^[+-]?(\d{4})/.exec(v.time)?.[1]).filter(Boolean).sort()[0];
-  const imdb = values(e, 'P345')[0], ia = values(e, 'P724')[0], commons = values(e, 'P10')[0], yt = values(e, 'P1651')[0];
+  const pic = values(e, 'P18')[0], imdb = values(e, 'P345')[0], ia = values(e, 'P724')[0], commons = values(e, 'P10')[0], yt = values(e, 'P1651')[0];
   const about = tr(e, 'descriptions', 200), wiki = https(e.sitelinks?.enwiki?.url);
-  return { id: e.id, name, ...(Object.keys(about).length && { about }), ...(year && { y: String(year) }), ...(wiki && { wiki }), ...(/^tt\d+$/.test(imdb || '') && { imdb: `https://www.imdb.com/title/${imdb}/` }),
+  return { id: e.id, name, ...(Object.keys(about).length && { about }), ...(year && { y: String(year) }), ...(typeof pic === 'string' && { i: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(pic.replace(/ /g, '_'))}?width=400` }),
+    ...(wiki && { wiki }), ...(/^tt\d+$/.test(imdb || '') && { imdb: `https://www.imdb.com/title/${imdb}/` }),
     ...(/^[\w.-]+$/.test(ia || '') && { ia: `https://archive.org/details/${ia}` }),
     ...(typeof commons === 'string' && { commons: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(commons.replace(/ /g, '_'))}` }),
     ...(/^[\w-]{11}$/.test(yt || '') && { yt: `https://www.youtube.com/watch?v=${yt}` }) };
@@ -53,7 +54,7 @@ const CRUDE = /boner|vulva|\bnut\b|scumbag|sex|f\*ck|dark true story/i;
 // Pure: an Apple Podcasts search answer -> Gandhi episodes, without the shows or episodes in skip.
 export const episodes = (j, skip = []) => (j?.results || []).map(r => {
   const t = text(r.trackName).slice(0, 200), u = https(r.trackViewUrl), show = text(r.collectionName).slice(0, 120);
-  return t && u && relevant(t) && MAHATMA.test(t) && !CRUDE.test(t) && !skip.includes(show) && !skip.includes(t) ? { t, u, show, d: String(r.releaseDate || '').slice(0, 10) } : null;
+  return t && u && relevant(t) && MAHATMA.test(t) && !CRUDE.test(t) && !skip.includes(show) && !skip.includes(t) ? { t, u, show, d: String(r.releaseDate || '').slice(0, 10), ...(https(r.artworkUrl160) && { i: https(r.artworkUrl160) }) } : null;
 }).filter(Boolean);
 
 // Pure: this run's items over last run's, newest first, one per link, at most KEEP.
@@ -74,9 +75,14 @@ async function entities(params) {
   return found;
 }
 
-// A hand-listed link: gone (404, 410, no such host) is hidden; other failures are kept, as in check-links.mjs.
+// A hand-listed link, and its page's share picture: gone (404, 410, no such host) is hidden; other failures are kept, as in check-links.mjs.
 async function look(u) {
-  try { return { ok: true, about: /gandhi|गांधी|ಗಾಂಧಿ/i.test(await fetchText(u, 30000)) }; } catch (e) {
+  try {
+    const html = await fetchText(u, 30000);
+    // without og:image (YouTube may leave it out), a channel's avatar
+    const avatar = /"avatar":\{"thumbnails":\[\{"url":"(https:\/\/yt3\.[\w.]+\/[\w\/=-]+)/.exec(html)?.[1];
+    return { ok: true, about: /gandhi|गांधी|ಗಾಂಧಿ/i.test(html), i: pagePicture(html, u) || avatar };
+  } catch (e) {
     return { ok: !gone(/ENOTFOUND/.test(e.cause?.code || '') ? 'nohost' : e.status), why: e.status || e.cause?.code || e.message };
   }
 }
@@ -92,7 +98,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     for (const x of hand[sec]) {
       const url = x.url || `https://www.youtube.com/${x.yt}`, r = await look(url);
       console.log(`${sec}: ${x.name}: ${r.ok ? (r.about === false ? 'up, but the page does not say Gandhi' : 'ok') : 'GONE'} ${r.why || ''}`);
-      out[sec].push({ ...x, url, ...(!r.ok && { gone: 1 }) });
+      out[sec].push({ ...x, url, ...(r.i && { i: r.i.replace(/^http:/, 'https:') }), ...(!r.ok && { gone: 1 }) });
     }
   }
 
@@ -116,6 +122,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     out.films = old.films || []; out.wdSeries = old.wdSeries || [];
     console.log(`Wikidata FAILED ${err.message}; kept last time's ${out.films.length} films`);
   }
+  for (const f of [...out.films, ...out.wdSeries]) if (!f.i && f.wiki) f.i = (await look(f.wiki)).i || old.films?.find(o => o.id === f.id)?.i;
   out.play = playable(out.films);
 
   // New Gandhi videos from the YouTube channels' feeds
