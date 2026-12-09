@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preview – Gandhi Sanchaya</title>
+<meta name="description" content="Gandhi Sanchaya links to items kept elsewhere. Rights holders can ask for an entry to be removed.">
+<meta property="og:title" content="Copyright and takedown requests – Gandhi Sanchaya">
+<meta property="og:image" content="https://sanchaya.github.io/gandhisanchaya/img/og.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Kannada:wght@500;700&family=Noto+Serif+Devanagari:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=13">
+</head>
+<body class="soon">
+<div class="rule"></div>
+<header class="top">
+  <a class="brand" href="soon"><img src="img/logo.svg" alt="" width="40" height="40"><span><span class="name" data-i18n="name">Gandhi Sanchaya</span></span></a>
+  <nav class="langs" data-langs></nav>
+</header>
+<main id="main" class="page soonmain">
+  <h1 data-i18n="login_h">Preview</h1>
+  <p data-i18n="login_p"></p>
+  <form id="f" class="loginform">
+    <label for="pw" data-i18n="login_pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit" data-i18n="login_go">Open the preview</button>
+    <p id="msg" role="status"></p>
+  </form>
+  <p id="out" hidden><button class="btn" type="button" id="signout" data-i18n="login_out">Sign out of the preview</button></p>
+</main>
+<script type="module">
+// A light gate for the preview, not security: the site is public on GitHub Pages and anyone can read its files.
+import { t, apply, switcher } from './i18n/i18n.js';
+const HASH = '5685a29dedf4c9913316d89d073587b74bb0dbfcc2a8d85e9fe2f793a3930078'; // SHA-256 of the preview password
+apply(); switcher(); document.title = `${t('login_h')} – ${t('name')}`;
+const $ = id => document.getElementById(id);
+const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+if (localStorage.getItem('gs-preview')) $('out').hidden = false;
+$('signout').addEventListener('click', () => { localStorage.removeItem('gs-preview'); location.replace('soon'); });
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (await sha($('pw').value.trim()) !== HASH) { $('msg').textContent = t('login_wrong'); return; }
+  localStorage.setItem('gs-preview', '1');
+  location.replace('./');
+});
+</script>
+</body>
+</html>

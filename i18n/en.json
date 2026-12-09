@@ -273,5 +273,14 @@
  "support_larger": "Larger gifts · a sponsor can be credited on the work they make possible",
  "support_flagship": "Flagship project",
  "support_goal": "Goal",
- "support_contact": "Contact us to sponsor"
+ "support_contact": "Contact us to sponsor",
+ "soon_h": "Coming soon",
+ "soon_p": "Books, letters, photographs, films, recordings and news about Mahatma Gandhi from many archives, in English, Kannada and Hindi. We are getting the portal ready.",
+ "login_link": "Preview",
+ "login_h": "Preview",
+ "login_p": "The portal is open to invited reviewers before its launch.",
+ "login_pw": "Password",
+ "login_go": "Open the preview",
+ "login_wrong": "That password is not right.",
+ "login_out": "Sign out of the preview"
 }

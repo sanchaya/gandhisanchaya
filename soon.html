@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gandhi Sanchaya – coming soon</title>
+<meta name="description" content="Gandhi Sanchaya links to items kept elsewhere. Rights holders can ask for an entry to be removed.">
+<meta property="og:title" content="Copyright and takedown requests – Gandhi Sanchaya">
+<meta property="og:image" content="https://sanchaya.github.io/gandhisanchaya/img/og.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Kannada:wght@500;700&family=Noto+Serif+Devanagari:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=13">
+</head>
+<body class="soon">
+<div class="rule"></div>
+<header class="top">
+  <span class="brand"><img src="img/logo.svg" alt="" width="40" height="40"><span><span class="name" data-i18n="name">Gandhi Sanchaya</span>
+    <span class="deva quote"><span data-i18n="quote">“My life is my message.”</span> <span class="by" data-i18n="quote_by">— M. K. Gandhi</span></span></span></span>
+  <nav class="langs" data-langs></nav>
+</header>
+<main id="main" class="page soonmain">
+  <img src="img/logo.svg" alt="" width="120" height="120">
+  <h1 data-i18n="soon_h">Coming soon</h1>
+  <p class="lead" data-i18n="eyebrow"></p>
+  <p data-i18n="soon_p"></p>
+</main>
+<footer>
+  <span data-i18n="name">Gandhi Sanchaya</span> · <span data-i18n-html="footer_by"></span> · <a href="takedown" data-i18n="takedown_link">Takedown requests</a> · <a href="login" data-i18n="login_link">Preview</a>
+</footer>
+<script type="module">
+import { t, apply, switcher } from './i18n/i18n.js';
+apply(); switcher(); document.title = `${t('name')} – ${t('soon_h')}`;
+</script>
+</body>
+</html>

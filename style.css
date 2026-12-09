@@ -245,3 +245,11 @@ main.page h1 { font: 700 1.5rem var(--serif); margin: 8px 0 10px; }
 .ways .goal { font-size: .8rem; color: var(--mute); margin-top: auto; }
 .ways .btn { align-self: flex-start; padding: 7px 14px; border: 1px solid var(--ink); border-radius: 999px; text-decoration: none; color: var(--ink); font-size: .9rem; }
 .ways .btn:hover { background: var(--ink); color: #fff; }
+/* Coming soon and preview login */
+.soonmain { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; max-width: 640px; margin: 0 auto; }
+.soonmain h1 { font: 700 2.2rem var(--serif); margin: 10px 0 0; }
+.soonmain .lead { font-size: 1.1rem; }
+.soonmain p { color: var(--mute); }
+.loginform { display: flex; flex-direction: column; gap: 10px; width: min(320px, 100%); text-align: left; }
+.loginform input { font: inherit; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; }
+.loginform .btn, #out .btn { font: inherit; padding: 9px 16px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: #fff; cursor: pointer; }
