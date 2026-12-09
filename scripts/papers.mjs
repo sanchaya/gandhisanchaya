@@ -17,7 +17,7 @@ export const PAPERS = [
       kn: 'ಗಾಂಧೀಜಿ 1903ರಲ್ಲಿ ಡರ್ಬನ್‌ನಲ್ಲಿ ಆರಂಭಿಸಿ ಫೀನಿಕ್ಸ್ ವಸಾಹತಿನಲ್ಲಿ ಮುದ್ರಿಸಿದ ವಾರಪತ್ರಿಕೆ: ದಕ್ಷಿಣ ಆಫ್ರಿಕಾದ ಸತ್ಯಾಗ್ರಹದ ಪತ್ರಿಕೆ.',
       hi: 'गांधीजी ने 1903 में डरबन में शुरू किया और फ़ीनिक्स आश्रम में छापा साप्ताहिक: दक्षिण अफ़्रीका के सत्याग्रह का पत्र।' },
     ghp: [['Part 1', GHP('Mg=='), 604], ['Part 2', GHP('MzU='), 1525]],
-    q: 'title:("indian opinion")', is: named('indian\\s+opinion') },
+    q: 'title:("indian opinion") OR collection:(IndianOpinion)', is: t => named('indian\\s+opinion')(t) || /^opinion,\s*vol/i.test(t) }, // the IndianOpinion collection titles issues "Opinion, Vol20, No. 35"
   { id: 'young-india', from: 1919, to: 1932, lang: 'English', place: 'Bombay · Ahmedabad',
     name: { en: 'Young India', kn: 'ಯಂಗ್ ಇಂಡಿಯಾ', hi: 'यंग इंडिया' },
     about: { en: 'The English weekly Gandhi edited from 1919 to 1932, the voice of non-cooperation and the Salt March.',
@@ -72,7 +72,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const { q, is, ...p } of PAPERS) {
     let items;
     try {
-      const found = await READERS.ia({ q: `${q} AND mediatype:texts AND NOT collection:(tvarchive)`, max: 2000 });
+      const found = await READERS.ia({ q: `(${q}) AND mediatype:texts AND NOT collection:(tvarchive)`, max: 2000 });
       items = scans(found, { ...p, is });
       const left = found.filter(i => !is(i.t, i.l)).slice(0, 8).map(i => i.t);
       console.log(`${p.id}: ${items.length} of ${found.length}${left.length ? ` · left out e.g. ${left.join(' | ')}` : ''}`);
