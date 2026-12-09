@@ -1,0 +1,43 @@
+name: Add your event
+description: Tell Gandhi Sanchaya about a Gandhian event, regular programme or yearly observance, to list on the Events page.
+title: "Add event: "
+labels: ["event-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For prayer meetings, padayatras, melas, lectures, film screenings, camps and yearly observances held by Gandhian organisations anywhere. A maintainer reads each one and adds it to the Events page.
+  - type: input
+    id: event
+    attributes:
+      label: Event name
+      placeholder: Sarvodaya Mela, Srirangapatna
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: When
+      description: A date, or how often it happens (every day, every Friday, every year on 12 February).
+      placeholder: Every year, 11–12 February
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Place
+      placeholder: Paschimavahini, Srirangapatna, Karnataka
+  - type: input
+    id: organiser
+    attributes:
+      label: Organiser
+  - type: input
+    id: link
+    attributes:
+      label: Web page
+      description: Optional. A public https:// address with details.
+  - type: textarea
+    id: about
+    attributes:
+      label: About the event
+      description: A few lines, in any language.

@@ -5,7 +5,7 @@ import { t } from './i18n/i18n.js';
 import { icon } from './icons.js';
 
 const MENUS = [ // [label key, icon, items]; an item is [href, label key, icon]
-  ['menu_life', 'life', [['life', 'tab_life', 'map'], ['photos', 'tab_photos', 'years'], ['day', 'tab_day', 'calendar']]],
+  ['menu_life', 'life', [['life', 'tab_life', 'map'], ['photos', 'tab_photos', 'years'], ['day', 'tab_day', 'calendar'], ['events', 'tab_events', 'calendar']]],
   ['menu_library', 'library', [['./#all', 'tab_all', 'all'], ['./#book', 'tab_book', 'book'], ['./#manuscript', 'tab_manuscript', 'letter'], ['papers', 'tab_papers', 'paper'], ['./#photo', 'tab_photo', 'photo'], ['./#stamp', 'tab_stamp', 'stamp'], ['./#article', 'tab_article', 'article']]],
   ['menu_watch', 'watch', [['tv', 'tv', 'tv'], ['#radio', 'radio', 'radio'], ['./#audio', 'tab_audio', 'audio'], ['./#video', 'tab_video', 'video'], ['watch', 'menu_films', 'film']]],
   ['tab_news', 'news', './#news'],

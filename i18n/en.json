@@ -282,5 +282,17 @@
  "login_pw": "Password",
  "login_go": "Open the preview",
  "login_wrong": "That password is not right.",
- "login_out": "Sign out of the preview"
+ "login_out": "Sign out of the preview",
+ "tab_events": "Gandhian events",
+ "events_title": "Gandhian events · Gandhi Sanchaya",
+ "events_h": "Gandhian events",
+ "events_p": "Days kept every year in Gandhi's memory, the next one first, and events held regularly.",
+ "events_note": "Dates and places can change from year to year. Check with the organisers before you travel.",
+ "events_year": "Every year",
+ "events_regular": "Regular events and awards",
+ "events_find": "Where to find upcoming programmes",
+ "events_in": "in {n} days",
+ "events_today": "today",
+ "events_day": "What happened on this day",
+ "events_add": "Add your event"
 }
