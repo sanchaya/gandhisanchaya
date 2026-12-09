@@ -5,6 +5,12 @@
 // Clean addresses: GitHub Pages serves day.html at /day, so an old .html link shows without it.
 if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
 
+// Links that leave the portal open in a new tab, wherever they come from (markup, scripts, translations).
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('a[href]');
+  if (a && !a.target && /^https?:$/.test(a.protocol) && a.origin !== location.origin) { a.target = '_blank'; a.rel = (a.rel + ' noopener').trim(); }
+}, true);
+
 export const LANGS = { en: 'English', kn: 'ಕನ್ನಡ', hi: 'हिन्दी' };
 const LOCALE = { en: 'en-IN', kn: 'kn-IN', hi: 'hi-IN' };
 const base = new URL('.', import.meta.url);
