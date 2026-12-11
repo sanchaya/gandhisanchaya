@@ -294,5 +294,7 @@
  "events_in": "in {n} days",
  "events_today": "today",
  "events_day": "What happened on this day",
- "events_add": "Add your event"
+ "events_add": "Add your event",
+ "view_list": "Show as a list",
+ "view_icons": "Show as icons"
 }

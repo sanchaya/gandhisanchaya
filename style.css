@@ -184,6 +184,29 @@ footer { padding: 6px 16px 8px; line-height: 1.5; }
   .strip .cover.wide { width: 105px; }
   .panels { gap: 10px; }
 }
+/* List or icon view (the button beside the filters): list rows on wide screens, icons on phones */
+.cards.rows { grid-template-columns: 1fr; gap: 0; }
+.cards.rows .card { display: grid; grid-template-columns: 112px 1fr; column-gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.cards.rows .card .cover, .cards.rows .card .cover.wide { grid-row: 1 / 4; height: 76px; width: 112px; }
+.cards.rows .card h3 { margin: 0; }
+.cards.rows .card .ph { font-size: .6rem; padding: 4px; }
+@media (max-width: 640px) {
+  .cards.icons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .cards.icons .card { display: block; padding: 0; border: 0; }
+  .cards.icons .card .cover, .cards.icons .card .cover.wide { height: 84px; width: auto; }
+  .cards.icons .card h3 { margin-top: 6px; }
+}
+.toolbar .viewbtn { flex: none; width: 44px; min-height: 40px; padding: 0; font-size: 1.05rem; }
+@media (max-width: 640px) {
+  #browse .toolbar { grid-template-columns: repeat(3, minmax(0, 1fr)) 44px; }
+  #browse .toolbar input { grid-column: 1 / 4; }
+  #browse .toolbar .viewbtn { grid-column: 4; grid-row: 1; }
+}
+/* A news story without its own picture shows its publisher's logo over the headline */
+.cover .logo { position: absolute; left: 50%; top: 14%; transform: translateX(-50%); width: 40px; height: 40px; object-fit: contain; background: none; }
+.cover.haslogo .ph { padding-top: 38%; }
+.cards.rows .cover .logo, .card .cover .logo { width: 28px; height: 28px; top: 10%; }
+
 /* Very short screens or big zoom: let the page scroll rather than hide anything. */
 @media (max-height: 480px) {
   body { height: auto; overflow: auto; }

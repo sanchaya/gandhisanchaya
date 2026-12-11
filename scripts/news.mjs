@@ -26,12 +26,15 @@ export function day(v) {
 
 export const relevant = t => MUST.test(t) && !OFF.test(t) && !NAMED.test(t);
 
+const site = u => { try { return new URL(u).hostname.replace(/^www\./, '') || undefined; } catch { return undefined; } };
+
 // o: { t, u, d, c (publisher), l, i }. Returns a catalogue item of kind "news" with d (date), h: 1 if historical.
 export function newsItem(o, src, today = new Date().toISOString().slice(0, 10)) {
   const it = item({ t: o.t, u: o.u, c: o.c, l: o.l, i: o.i });
   if (!it || (!src.old && !relevant(it.t))) return null;
   const d = day(o.d) || (src.old ? undefined : today);
-  return { ...it, k: 'news', ...(d && { d, y: +d.slice(0, 4) }), ...(src.old && { h: 1 }) };
+  const w = site(o.w) || (/^https:\/\/news\.google\.com\//.test(it.u) ? undefined : site(it.u)); // publisher, for a logo when there is no picture
+  return { ...it, k: 'news', ...(d && { d, y: +d.slice(0, 4) }), ...(src.old && { h: 1 }), ...(!src.old && w && { w }) };
 }
 
 // News search RSS from Google (no pictures) and Bing (a thumbnail, and the publisher's own link).
@@ -42,7 +45,7 @@ export function rssItems(xml, src) {
     let t = tag('title'), u = tag('link');
     if (pub && t.endsWith(` - ${pub}`)) t = t.slice(0, -pub.length - 3);
     try { const l = new URL(u); if (l.pathname === '/news/apiclick.aspx') u = l.searchParams.get('url') || u; } catch { /* item() drops a bad link */ }
-    return newsItem({ t, u, d: tag('pubDate'), c: pub, l: src.l, i: tag('News:Image') }, src);
+    return newsItem({ t, u, d: tag('pubDate'), c: pub, l: src.l, i: tag('News:Image'), w: /<source[^>]*\burl="([^"]+)"/.exec(x)?.[1] }, src);
   }).filter(Boolean);
 }
 // Bing News search RSS, past week, three pages. src: { q, mkt, l }
