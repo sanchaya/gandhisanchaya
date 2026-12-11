@@ -230,7 +230,7 @@ footer { padding: 6px 16px 8px; line-height: 1.5; }
 /* Text pages (takedown): the text scrolls inside, the header stays */
 main.page { display: block; overflow: auto; }
 main.page h1 { font: 700 1.5rem var(--serif); margin: 8px 0 10px; }
-/* Phones: the licence line shrinks to its "CC BY 4.0" link, so the footer stays short */
+/* Phones: the licence line shrinks to its "CC BY-SA 4.0" link, so the footer stays short */
 @media (max-width: 640px) {
   footer [data-i18n-html="footer_license"] { font-size: 0; }
   footer [data-i18n-html="footer_license"] a { font-size: 11px; }
