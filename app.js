@@ -79,7 +79,7 @@ function render() {
   const home = !tab && !words.length && !src && !lang && !sort;
   if (home) { const by = Object.groupBy(shown, i => i.k); pool = TABS.filter(k => by[k]).map(k => [k, by[k]]); make = panel; }
   else { pool = shown; make = card; }
-  $('list').className = home ? 'panels' : 'cards';
+  $('list').className = home ? 'panels' : `cards ${listView() ? 'rows' : 'icons'}`;
   start = 0; back = [];
   fill();
 }
@@ -112,6 +112,8 @@ function cover(i, mini) {
   const a = el('a', { className: 'cover' + (['photo', 'stamp', 'video', 'audio', 'news'].includes(i.k) ? ' wide' : ''), href, target: '_blank', rel: 'noopener',
     ...(mini ? { title: i.t, ariaLabel: i.t } : { tabIndex: -1, ariaHidden: 'true' }) },
     el('span', { className: 'ph', textContent: ((!mini && i.k === 'news' && i.c) || i.t).slice(0, 90) }));
+  const site = !img && /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(i.w || '') && i.w; // news without a picture: the publisher's logo
+  if (site) { a.classList.add('haslogo'); a.append(el('img', { className: 'logo', src: `https://www.google.com/s2/favicons?domain=${site}&sz=128`, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', onerror() { this.remove(); } })); }
   if (img) {
     const im = el('img', { src: img, alt: '', loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' });
     im.onerror = () => im.remove(); // the title placeholder underneath shows instead
@@ -197,6 +199,11 @@ function showOrgs() {
 let timer;
 $('q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 200); });
 for (const id of ['source', 'lang', 'sort']) $(id).addEventListener('change', render);
+// List or icon view, kept for next time; without a choice, phones get the list and wider screens the icons.
+const listView = () => { try { const v = localStorage.getItem('gs-view'); if (v) return v === 'list'; } catch { /* private mode */ } return matchMedia('(max-width: 640px)').matches; };
+function viewButton() { const l = listView(); Object.assign($('view'), { textContent: l ? '▦' : '☰', title: t(l ? 'view_icons' : 'view_list'), ariaLabel: t(l ? 'view_icons' : 'view_list') }); }
+$('view').addEventListener('click', () => { try { localStorage.setItem('gs-view', listView() ? 'icons' : 'list'); } catch { /* the choice lasts for this page only */ } viewButton(); render(); });
+viewButton();
 for (const id of ['country', 'state', 'district']) $(id).addEventListener('change', showOrgs);
 $('orgq').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(showOrgs, 200); });
 $('prev').addEventListener('click', () => page(-1));

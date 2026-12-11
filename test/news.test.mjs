@@ -21,19 +21,19 @@ assert.equal(newsItem({ t: 'x', u: 'javascript:alert(1)' }, now), null);
 assert.equal(newsItem({ t: 'Om Birla inaugurates batch', u: 'https://n.in/7' }, now), null, 'headline must name Gandhi');
 assert.equal(newsItem({ t: 'महात्मा गांधी स्कूल में शिविर', u: 'https://n.in/8' }, now), null, 'named-after places are not news about him');
 assert.ok(newsItem({ t: 'ಗಾಂಧೀಜಿ ಕನಸಿನ ಗ್ರಾಮ ಸ್ವರಾಜ್ಯ', u: 'https://n.in/9' }, now));
-assert.deepEqual(newsItem({ t: 'Gandhi’s Sabarmati Ashram reopens', u: 'https://n.in/6' }, now, '2026-12-08'), { t: 'Gandhi’s Sabarmati Ashram reopens', u: 'https://n.in/6', k: 'news', d: '2026-12-08', y: 2026 });
+assert.deepEqual(newsItem({ t: 'Gandhi’s Sabarmati Ashram reopens', u: 'https://n.in/6' }, now, '2026-12-08'), { t: 'Gandhi’s Sabarmati Ashram reopens', u: 'https://n.in/6', k: 'news', d: '2026-12-08', y: 2026, w: 'n.in' });
 
 const rss = `<rss><channel><title>x</title><item><title><![CDATA[Gandhi Jayanti &amp; peace march - The Hindu]]></title><link>https://news.google.com/rss/articles/ABC?oc=5</link><pubDate>Sun, 07 Dec 2026 10:00:00 GMT</pubDate><source url="https://www.thehindu.com">The Hindu</source></item><item><title>Sonia Gandhi speaks - X</title><link>https://n.in/s</link></item></channel></rss>`;
-assert.deepEqual(rssItems(rss, { l: 'en' }), [{ t: 'Gandhi Jayanti & peace march', u: 'https://news.google.com/rss/articles/ABC?oc=5', k: 'news', c: 'The Hindu', l: 'English', d: '2026-12-07', y: 2026 }]);
+assert.deepEqual(rssItems(rss, { l: 'en' }), [{ t: 'Gandhi Jayanti & peace march', u: 'https://news.google.com/rss/articles/ABC?oc=5', k: 'news', c: 'The Hindu', l: 'English', d: '2026-12-07', y: 2026, w: 'thehindu.com' }]);
 
 const bingRss = `<rss xmlns:News="https://www.bing.com/news/search?q=x&amp;format=rss"><channel><item><title>Gandhi statue unveiled in Durban</title><link>http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=1&amp;url=https%3a%2f%2fwww.iol.co.za%2fnews%2fgandhi&amp;c=1&amp;mkt=en-za</link><pubDate>Mon, 08 Dec 2026 07:00:00 GMT</pubDate><News:Source>IOL</News:Source><News:Image>http://www.bing.com/th?id=OVFT.abc&amp;pid=News</News:Image></item></channel></rss>`;
-assert.deepEqual(rssItems(bingRss, { l: 'en' }), [{ t: 'Gandhi statue unveiled in Durban', u: 'https://www.iol.co.za/news/gandhi', k: 'news', i: 'https://www.bing.com/th?id=OVFT.abc&pid=News', c: 'IOL', l: 'English', d: '2026-12-08', y: 2026 }]);
+assert.deepEqual(rssItems(bingRss, { l: 'en' }), [{ t: 'Gandhi statue unveiled in Durban', u: 'https://www.iol.co.za/news/gandhi', k: 'news', i: 'https://www.bing.com/th?id=OVFT.abc&pid=News', c: 'IOL', l: 'English', d: '2026-12-08', y: 2026, w: 'iol.co.za' }]);
 assert.equal(pagePicture('<meta name="x" content="y"><meta content="/img/a.jpg?w=1&amp;h=2" property="og:image">', 'https://p.in/story/1'), 'https://p.in/img/a.jpg?w=1&h=2');
 assert.equal(pagePicture(`<meta name='twitter:image' content='https://c.in/t.png'>`, 'https://p.in/'), 'https://c.in/t.png');
 assert.equal(pagePicture('<meta property="og:image" content="javascript:alert(1)">', 'https://p.in/'), undefined);
 
 assert.deepEqual(gdeltItems({ articles: [{ url: 'https://lemonde.fr/a', title: 'Gandhi, la non-violence', seendate: '20261208T103000Z', socialimage: '', domain: 'lemonde.fr', language: 'French', sourcecountry: 'France' }] }, {}),
-  [{ t: 'Gandhi, la non-violence', u: 'https://lemonde.fr/a', k: 'news', c: 'lemonde.fr · France', l: 'French', d: '2026-12-08', y: 2026 }]);
+  [{ t: 'Gandhi, la non-violence', u: 'https://lemonde.fr/a', k: 'news', c: 'lemonde.fr · France', l: 'French', d: '2026-12-08', y: 2026, w: 'lemonde.fr' }]);
 
 assert.deepEqual(locItems({ results: [{ title: 'Image 2 of Evening star. March 12, 1930, Page 2', url: 'https://www.loc.gov/resource/sn83045462/1930-03-12/ed-1/?sp=2', date: '1930-03-12', partof_title: ['Evening star'], language: ['english'], image_url: ['//tile.loc.gov/x.jpg'] }] }, old),
   [{ t: 'Evening star. March 12, 1930, Page 2', u: 'https://www.loc.gov/resource/sn83045462/1930-03-12/ed-1/?sp=2', k: 'news', i: 'https://tile.loc.gov/x.jpg', c: 'Evening star', l: 'English', d: '1930-03-12', y: 1930, h: 1 }]);
