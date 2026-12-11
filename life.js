@@ -233,7 +233,7 @@ function drawMap(st, counts, ms, fit) {
 
 // The year's life events, in large type over the map: what happened, where, with its photo.
 function drawEvents(ms) {
-  $('yearev').replaceChildren(...(whole ? [] : story.on ? [picked.ms] : ms.slice(0, 3)).map(x => el('button', { type: 'button', className: 'ev', ariaPressed: String(picked?.ms === x), onclick: () => { picked = { ms: x, p: x.p }; render(false); } },
+  $('yearev').replaceChildren(...(whole ? [] : story.on ? [picked.ms] : ms).map(x => el('button', { type: 'button', className: 'ev', ariaPressed: String(picked?.ms === x), onclick: () => { picked = { ms: x, p: x.p }; render(false); } },
     x.photo ? img(x.photo, story.on ? 480 : 160) : null, el('span', {}, el('span', { className: 'when', textContent: when(x) }), el('strong', { textContent: x.t }), x.p ? el('em', { textContent: pname(x.p) }) : null))));
 }
 
