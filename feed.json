@@ -6,6 +6,13 @@
  "language": "en-IN",
  "items": [
   {
+   "id": "gandhisanchaya-day-2026-12-30",
+   "url": "https://sanchaya.github.io/gandhisanchaya/day#12-30",
+   "title": "On this day, 30 December · 1907: Letter to the Star",
+   "content_text": "1907, Johannesburg: Letter to the Star\n1917, Calcutta: Resolution at All-India Social Service Conference!\n1920, Nagpur: Speech Ojv Non-Co-Operation Resolution\n1927, Bombay: Interview to Indian Daily Mail\n1928, Sabarmati: Letter to M. T. Walawalker\n1946, Srirampur: Note to Pyarelal",
+   "date_published": "2026-12-30T00:30:00.000Z"
+  },
+  {
    "id": "gandhisanchaya-day-2026-12-29",
    "url": "https://sanchaya.github.io/gandhisanchaya/day#12-29",
    "title": "On this day, 29 December · 1906: Cable to S.a.b.l Committee",
@@ -46,13 +53,6 @@
    "title": "On this day, 24 December · 1900: Petition to Natal Governor",
    "content_text": "1900, Durban: Petition to Natal Governor\n1909: Letter to A. H. West\n1921, Ahmedabad: Ijorerview to Associated Press Oji Vicerors Speech\n1928, Calcutta: Letter to Mirabehn\n1939, Sevagram: Letter to Manvbehn S. Mashruwala\n1940, Sevagram: Letter to Mipesdra Nath Sircar",
    "date_published": "2026-12-24T00:30:00.000Z"
-  },
-  {
-   "id": "gandhisanchaya-day-2026-12-23",
-   "url": "https://sanchaya.github.io/gandhisanchaya/day#12-23",
-   "title": "On this day, 23 December · 1921: Letter to Mahadev Desat",
-   "content_text": "1921: Letter to Mahadev Desat\n1927, Sabarmati: Letter to Subhadra Tuljapurker\n1927, Madras: Letter to Pichappa Subramaniam Chettiar\n1927, Sabarmati: Letter to Kamala Devi\n1931: Telegram to Revashankar Jhaverp\n1940, Sevagram: Letter to Satis Chandra Das Gupta",
-   "date_published": "2026-12-23T00:30:00.000Z"
   }
  ]
 }
