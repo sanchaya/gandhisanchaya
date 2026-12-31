@@ -6,6 +6,13 @@
  "language": "en-IN",
  "items": [
   {
+   "id": "gandhisanchaya-day-2027-01-01",
+   "url": "https://sanchaya.github.io/gandhisanchaya/day#01-01",
+   "title": "On this day, 1 January · 1911: Letter to Lo W. Ritch",
+   "content_text": "1911: Letter to Lo W. Ritch\n1918, Ahmedabad: Letter to 7. L. Maffey\n1926: Letter to Satis Chandra Das Gupta\n1929, Calcutta: Speech on Constructive Programme\n1932: Mote Imtroducimg Edmomd Privat Amd Madame Privat\n1946, Sodepur: Letter to Pramila",
+   "date_published": "2027-01-01T00:30:00.000Z"
+  },
+  {
    "id": "gandhisanchaya-day-2026-12-31",
    "url": "https://sanchaya.github.io/gandhisanchaya/day#12-31",
    "title": "On this day, 31 December · 1929: Congress resolves on Purna Swaraj, complete independence",
@@ -46,13 +53,6 @@
    "title": "On this day, 26 December · 1927: Letter to Fulchand K. Shah",
    "content_text": "1927, Madras: Letter to Fulchand K. Shah\n1927: Letter to C. F. Andrews\n1928, Calcutta: Letter to V. G. Jamardan Rao\n1935, Wardha: Letter to Padmavatifl\n1939, Sevagram: Letter to G, V. Gurjale\n1946: Answers to Questions’",
    "date_published": "2026-12-26T00:30:00.000Z"
-  },
-  {
-   "id": "gandhisanchaya-day-2026-12-25",
-   "url": "https://sanchaya.github.io/gandhisanchaya/day#12-25",
-   "title": "On this day, 25 December · 1920: Speech at Weavers' Conference, Nagpur",
-   "content_text": "1920, Nagpur: Speech at Weavers' Conference, Nagpur\n1921, Ahmedabad: Speech at Subjects Committee Meeting\n1925: Speech on Resolution on South African\n1927: Letter to Dr. M. A. Ansar1\n1939, Sevagram: Letter to Milni Ranjak Sarkar\n1939, Sevagram: Letter to Jethalal G. Sampat",
-   "date_published": "2026-12-25T00:30:00.000Z"
   }
  ]
 }
