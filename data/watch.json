@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24",
+ "built": "2026-12-31",
  "sites": [
   {
    "name": "mkgandhi.org",
@@ -402,6 +402,20 @@
  ],
  "episodes": [
   {
+   "t": "Mahatma Gandhi",
+   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi/id1896679312?i=1000803557012&uo=4",
+   "show": "Biography",
+   "d": "2026-12-31",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/71/58/94/715894f4-7d5b-15a0-cc79-34b1ea1aa5b0/mza_18352779553045325118.jpeg/160x160bb.jpg"
+  },
+  {
+   "t": "Gandhi's Secret Pact with the British Empire",
+   "u": "https://podcasts.apple.com/us/podcast/gandhis-secret-pact-with-the-british-empire/id1895445793?i=1000808544991&uo=4",
+   "show": "Gandhi: The Leader Who Changed the World Without War — Fexingo History",
+   "d": "2026-12-20",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5d/3b/ff/5d3bffdd-28fd-2b55-d627-398ee25bbb8f/mza_214190450466527197.png/160x160bb.jpg"
+  },
+  {
    "t": "Gandhi's Keys to Good Health",
    "u": "https://podcasts.apple.com/us/podcast/gandhis-keys-to-good-health/id1064413273?i=1000801372486&uo=4",
    "show": "Inspirational Living: Life Lessons for Success & Happiness",
@@ -500,6 +514,13 @@
    "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/69/31/8b/69318b43-0488-2379-4a21-ba351e01b354/mza_18243774374267976488.jpg/160x160bb.jpg"
   },
   {
+   "t": "Mahatma Gandhi - Revolution ohne Gewalt",
+   "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi-revolution-ohne-gewalt/id257719552?i=1000400949961&uo=4",
+   "show": "Radiowissen",
+   "d": "2025-10-01",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fe/70/1f/fe701fc4-b27b-c3e2-6992-42f2b5ff0014/mza_12260068837224863861.jpeg/160x160bb.jpg"
+  },
+  {
    "t": "Mahatma Gandhi The Voice of Truth and Nonviolence",
    "u": "https://podcasts.apple.com/us/podcast/mahatma-gandhi-the-voice-of-truth-and-nonviolence/id6804216259?i=1000785119044&uo=4",
    "show": "Biography",
@@ -561,6 +582,13 @@
    "show": "GEO Epoche - Menschen, die Geschichte machten",
    "d": "2023-04-17",
    "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/51/b8/55/51b85588-c9ff-1d73-af82-ae15917bbf9e/mza_8774801642257558771.jpg/160x160bb.jpg"
+  },
+  {
+   "t": "Gandhi – The Final Years, Episode 1: Of love, loss and the shattering of a dream",
+   "u": "https://podcasts.apple.com/us/podcast/gandhi-the-final-years-episode-1-of-love-loss/id1667748868?i=1000597144402&uo=4",
+   "show": "Gandhi: The Final Years",
+   "d": "2023-01-29",
+   "i": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9a/09/5e/9a095e17-8e51-2c0e-e486-01a1de1e36c8/mza_11149855780856926129.jpg/160x160bb.jpg"
   },
   {
    "t": "Mahatma Gandhi's Vision For India #DailyWisdom",
