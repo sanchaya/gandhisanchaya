@@ -6,6 +6,13 @@
  "language": "en-IN",
  "items": [
   {
+   "id": "gandhisanchaya-day-2027-01-02",
+   "url": "https://sanchaya.github.io/gandhisanchaya/day#01-02",
+   "title": "On this day, 2 January · 1947: Sets out barefoot through Noakhali's villages",
+   "content_text": "1947, Srirampur: Sets out barefoot through Noakhali's villages\n1907: Speech at Dinner\n1926: Letter to Mathuradas Trikumji\n1929, Calcutta: Speech at Chittarahjan Seva Sad an, Calcutta\n1932, Bombay: Telegram to Prabhashamkar Pattami\n1932: Letter to Naraffdas Gandhi",
+   "date_published": "2027-01-02T00:30:00.000Z"
+  },
+  {
    "id": "gandhisanchaya-day-2027-01-01",
    "url": "https://sanchaya.github.io/gandhisanchaya/day#01-01",
    "title": "On this day, 1 January · 1911: Letter to Lo W. Ritch",
@@ -46,13 +53,6 @@
    "title": "On this day, 27 December · 1899: Letter to P. F. Clarence",
    "content_text": "1899, Durban: Letter to P. F. Clarence\n1907: Speech at Hamidia Islamic Society!\n1921, Ahmedabad: Speeches at Subjects Committee Meeting\n1925: Patriots Wait\n1928, Ahmedabad: Telegram to Labour Union, Ahmedabad\n1935: Foreword to Satyagraha in",
    "date_published": "2026-12-27T00:30:00.000Z"
-  },
-  {
-   "id": "gandhisanchaya-day-2026-12-26",
-   "url": "https://sanchaya.github.io/gandhisanchaya/day#12-26",
-   "title": "On this day, 26 December · 1927: Letter to Fulchand K. Shah",
-   "content_text": "1927, Madras: Letter to Fulchand K. Shah\n1927: Letter to C. F. Andrews\n1928, Calcutta: Letter to V. G. Jamardan Rao\n1935, Wardha: Letter to Padmavatifl\n1939, Sevagram: Letter to G, V. Gurjale\n1946: Answers to Questions’",
-   "date_published": "2026-12-26T00:30:00.000Z"
   }
  ]
 }
